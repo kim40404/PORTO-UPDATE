@@ -4,8 +4,9 @@ import { cn } from "../utils/cn";
 
 const SECTIONS = [
   { id: "top", label: "Index" },
+  { id: "portals", label: "3 Portals" },
   { id: "manifesto", label: "Approach" },
-  { id: "work", label: "Work" },
+  { id: "work", label: "Systems" },
   { id: "method", label: "Method" },
   { id: "about", label: "About" },
   { id: "writing", label: "Writing" },
@@ -18,23 +19,34 @@ export default function SectionRail({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const triggers = SECTIONS.map((s, i) => {
-      const el = document.getElementById(s.id);
-      if (!el) return null;
-      return ScrollTrigger.create({
-        trigger: el,
-        start: "top 50%",
-        end: "bottom 50%",
-        onToggle: (self) => self.isActive && setActive(i),
+    const bind = () =>
+      SECTIONS.map((s, i) => {
+        const el = document.getElementById(s.id);
+        if (!el) return null;
+        return ScrollTrigger.create({
+          trigger: el,
+          start: "top 50%",
+          end: "bottom 50%",
+          onToggle: (self) => self.isActive && setActive(i),
+        });
       });
-    });
-    return () => triggers.forEach((t) => t?.kill());
+
+    let triggers = bind();
+    const timer = window.setTimeout(() => {
+      triggers.forEach((t) => t?.kill());
+      triggers = bind();
+    }, 950);
+
+    return () => {
+      window.clearTimeout(timer);
+      triggers.forEach((t) => t?.kill());
+    };
   }, []);
 
   useEffect(() => {
     if (!ready || !ref.current) return;
     if (reduceMotion()) gsap.set(ref.current, { opacity: 1 });
-    else gsap.to(ref.current, { opacity: 1, duration: 1.1, ease: EASE, delay: 1.1 });
+    else gsap.to(ref.current, { opacity: 1, duration: 0.9, ease: EASE, delay: 0.35 });
   }, [ready]);
 
   return (

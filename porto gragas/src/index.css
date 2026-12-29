@@ -31,12 +31,12 @@
   --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --text-label: 0.6875rem;
 
-  /* rhythm */
-  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
-  --section: clamp(6rem, 13vw, 13rem);
-  --nav-h: 5rem;
+  /* rhythm — compact, cohesive vertical cadence */
+  --gutter: clamp(1.25rem, 4.2vw, 4.25rem);
+  --section: clamp(4.25rem, 7.8vw, 7rem);
+  --nav-h: 4.5rem;
 
-  --theme-duration: 600ms;
+  --theme-duration: 420ms;
 }
 
 html[data-theme="dark"] {

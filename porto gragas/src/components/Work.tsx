@@ -162,9 +162,9 @@ export default function Work() {
             <span className="opacity-50">02</span>
             <span>Selected work</span>
           </div>
-          <h2 className="h1 mt-6" data-mask>
+          <h2 className="h1 mt-5" data-mask>
             <span className="mask">
-              <span className="line">Ten projects,</span>
+              <span className="line">{projects.length} systems,</span>
             </span>
             <span className="mask">
               <span className="line">
@@ -201,10 +201,9 @@ export default function Work() {
       </div>
 
       {/* grid */}
-      <ul className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-x-5 gap-y-9 sm:grid-cols-2 xl:grid-cols-4">
         {list.map((p) => {
           const n = projects.indexOf(p) + 1;
-          const shots = p.shots?.length ?? 0;
           return (
             <li key={p.id} className="card-in min-w-0">
               <button
@@ -213,22 +212,19 @@ export default function Work() {
                 className="work-card group block w-full text-left"
                 aria-label={`Open ${p.title}`}
               >
-                <FigurePlate kind={p.figures[0].kind} fig={`${n}.a`} meta={p.year} compact className="aspect-[4/5]" />
-                <div className="mt-5 flex items-start justify-between gap-4">
+                <FigurePlate kind={p.figures[0].kind} fig={`${n}.a`} meta={p.metric.value} compact className="aspect-[16/11]" />
+                <div className="mt-4 flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <span className="label block truncate opacity-50">
                       {p.index} · {p.group}
                     </span>
-                    <h3 className="mt-2 text-[1.2rem] font-medium leading-tight tracking-[-0.02em]">
+                    <h3 className="mt-1.5 text-[1.15rem] font-medium leading-tight tracking-[-0.02em]">
                       <span className="work-title">{p.title}</span>
                     </h3>
-                    <span className="label mt-2.5 block opacity-40">
-                      {p.figures.length} fig{p.figures.length > 1 ? "s" : ""}
-                      {shots > 0 && ` · ${shots} shot${shots > 1 ? "s" : ""}`}
-                    </span>
+                    <p className="mt-1 line-clamp-1 text-[0.84rem] text-muted">{p.subtitle}</p>
                   </div>
-                  <span className="work-arrow label mt-6 shrink-0" aria-hidden="true">
-                    ↗
+                  <span className="label num mt-0.5 shrink-0 text-accent">
+                    {p.metric.value} ↗
                   </span>
                 </div>
               </button>
@@ -237,7 +233,7 @@ export default function Work() {
         })}
       </ul>
 
-      <Drawer open={!!open} onClose={() => setOpenId(null)} label={open ? `Project ${open.index} / 10` : ""}>
+      <Drawer open={!!open} onClose={() => setOpenId(null)} label={open ? `System ${open.index} / ${projects.length}` : ""}>
         {open && <ProjectDetail key={open.id} p={open} n={openIdx + 1} />}
       </Drawer>
     </section>

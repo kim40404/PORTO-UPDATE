@@ -23,7 +23,7 @@ export type VisualKind =
   | "heatmap"
   | "layers";
 
-export type ProjectGroup = "AI & LLM" | "MLOps" | "Data" | "Product" | "IoT";
+export type ProjectGroup = "Agent Infra" | "Creative & DevRel" | "AI & LLM" | "MLOps" | "Data" | "Product" | "IoT";
 
 export interface Shot {
   src: string;
@@ -80,7 +80,7 @@ export const profile = {
   first: "Kimsang",
   last: "Silalahi",
   monogram: "KS",
-  role: "AI Engineer",
+  role: "Applied AI · DevRel · Creative Tech",
   location: "Medan, Indonesia",
   timezone: "Asia/Jakarta",
   tzLabel: "WIB",
@@ -88,27 +88,288 @@ export const profile = {
   phone: "+62 812-4689-4985",
   whatsapp: "https://wa.me/6281246894985",
   github: "https://github.com/kim40404",
-  huggingface: "https://huggingface.co/kimsangsilalahi",
-  linkedin: "https://www.linkedin.com/in/kimsang-silalahi",
+  huggingface: "https://huggingface.co/Kimsang766",
+  linkedin: "https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/",
+  tiktok: "https://www.tiktok.com/@fable6_",
   cvUrl: assets.cvPdf,
-  availability: "Open to AI engineering roles",
+  portfolioPdfUrl: assets.portfolioPdf,
+  availability: "Open to Applied AI, DevRel & Creative Tech roles",
 };
 
-export const manifesto =
-  "I build AI products that move beyond *demos* — LLMs, retrieval and automation, shipped with the observability to prove they still work on Monday morning.";
-
-export const stats = [
-  { value: "10", suffix: "", label: "Projects documented on GitHub" },
-  { value: "7,043", suffix: "", label: "Customer profiles in the churn pipeline" },
-  { value: "245", suffix: "", label: "Players surveyed for the thesis" },
-  { value: "18", suffix: "/18", label: "Anthropic Academy courses" },
+export const heroHighlights = [
+  { value: "3× P@50", label: "~79M Search Rows" },
+  { value: "5 OSS", label: "npm & MCP CLIs" },
+  { value: "~860K+", label: "Organic Video Views" },
+  { value: "3.78", label: "CS Cum Laude · 18/18" },
 ];
 
-export const groups: ("All" | ProjectGroup)[] = ["All", "AI & LLM", "MLOps", "Data", "Product", "IoT"];
+export interface SpecialistPortal {
+  id: string;
+  index: string;
+  shortTag: string;
+  shortTitle: string;
+  eyebrow: string;
+  title: string;
+  domain: string;
+  href: string;
+  preview: string;
+  dotColor: string;
+  summary: string;
+  metrics: { value: string; label: string }[];
+}
+
+export const specialistPortals: SpecialistPortal[] = [
+  {
+    id: "applied-ai",
+    index: "01",
+    shortTag: "Systems & ML",
+    shortTitle: "Applied AI Engineer",
+    eyebrow: "Agents · MCP Guardrails · Search ML & MLOps",
+    title: "Applied AI Engineer",
+    domain: "kimsang-applied-ai.vercel.app",
+    href: "https://kimsang-applied-ai.vercel.app",
+    preview: assets.portalAppliedAi,
+    dotColor: "#3B82F6",
+    summary:
+      "Deterministic 0.06 ms MCP firewalls, git-worktree A/B evaluation harnesses, resilient FastAPI/Llama apps, and ~79M-row DuckDB ranking pipelines.",
+    metrics: [
+      { value: "0.24→0.74", label: "Precision@50 (~79M rows)" },
+      { value: "0.06 ms", label: "Runtime MCP Firewall" },
+    ],
+  },
+  {
+    id: "devrel",
+    index: "02",
+    shortTag: "Education & DX",
+    shortTitle: "AI Developer Advocate",
+    eyebrow: "Open-Source DX · Voiced Tutorials · Workshops",
+    title: "AI Developer Advocate",
+    domain: "kimsang-devrel.vercel.app",
+    href: "https://kimsang-devrel.vercel.app",
+    preview: assets.portalDevrel,
+    dotColor: "#2DD4BF",
+    summary:
+      "5 zero-dependency npm/MCP packages with 4-path 30-second onboarding, 2,100+ HF dataset downloads, and technical tutorials watched ~860,000+ times.",
+    metrics: [
+      { value: "265.4K", label: "Claude Code Walkthrough" },
+      { value: "5 OSS", label: "npm CLIs & Glama MCPs" },
+    ],
+  },
+  {
+    id: "creative-tech",
+    index: "03",
+    shortTag: "Motion & Media",
+    shortTitle: "AI Creative Technologist",
+    eyebrow: "60fps Code Motion · Content OS · 3D Worlds",
+    title: "AI Creative Technologist",
+    domain: "kimsang-creative-tech.vercel.app",
+    href: "https://kimsang-creative-tech.vercel.app",
+    preview: assets.portalCreativeTech,
+    dotColor: "#EE5A18",
+    summary:
+      "Programmatic 60fps Playwright/Remotion cinema studio with word-synced ElevenLabs voice, 10-platform Telegram-gated Content OS, and 1,000+ DAU 3D worlds.",
+    metrics: [
+      { value: "~860K+", label: "Organic @fable6_ Views" },
+      { value: "10 Ch.", label: "Content OS + HITL Gate" },
+    ],
+  },
+];
+
+export const manifesto =
+  "I build AI agents, open-source MCP developer tools and 60fps programmatic media systems that move beyond *demos* — shipped with the benchmarks and audience reach to prove they hold.";
+
+export const stats = [
+  { value: "16", suffix: "", label: "Shipped AI systems & npm/MCP packages" },
+  { value: "79M", suffix: "", label: "Search rows ranked via DuckDB (3× lift)" },
+  { value: "860K", suffix: "+", label: "Organic views via 60fps code studio" },
+  { value: "18", suffix: "/18", label: "Anthropic Academy official courses" },
+];
+
+export const groups: ("All" | ProjectGroup)[] = ["All", "Agent Infra", "Creative & DevRel", "AI & LLM", "MLOps", "Data", "Product", "IoT"];
 
 export const projects: Project[] = [
   {
     index: "01",
+    id: "agentwall",
+    title: "agentwall",
+    subtitle: "Runtime firewall for AI coding agents & MCP",
+    year: "2026",
+    group: "Agent Infra",
+    category: "npm: agentwall-cli · Security",
+    summary:
+      "A deterministic sub-millisecond runtime firewall that intercepts Claude Code hooks and wraps stdio MCP servers to block .env/SSH exfiltration and scrub leaked API keys before execution.",
+    detail:
+      "Third-party agent skills and MCP plugins execute with the developer's full OS user, SSH keys, and .env secrets. agentwall enforces a zero-dependency policy engine across PreToolUse hooks, PostToolUse output redaction, and a JSON-RPC stdio MCP proxy in ~0.06 ms per call, backed by 104 automated tests and a static SKILL.md prompt-injection scanner.",
+    facts: [
+      { k: "Package", v: "npx agentwall-cli@0.1.3 (npm + Glama MCP + GH Action)" },
+      { k: "Latency", v: "~0.06 ms PreToolUse check · 0 runtime dependencies" },
+      { k: "Planes", v: "PreToolUse blocker · PostToolUse redactor · Stdio MCP proxy" },
+      { k: "Verification", v: "104 passing tests across Linux, macOS & Windows" },
+    ],
+    stack: ["TypeScript", "Python", "Stdio MCP", "Claude Code Hooks", "GitHub Actions"],
+    figures: [
+      { kind: "layers", caption: "Three-plane enforcement across hooks & MCP proxy" },
+      { kind: "validation", caption: "Attack vectors blocked vs normal dev calls untouched" },
+    ],
+    shots: [{ src: assets.agentwallShot, caption: "agentwall 0.06 ms PreToolUse & PostToolUse interception" }],
+    href: "https://github.com/kim40404/agentwall",
+    linkLabel: "GitHub",
+    demo: "https://kimsang-agent-suite.vercel.app/#agentwall",
+    demoLabel: "Live simulator & film",
+    metric: { value: "0.06 ms", label: "Hook latency · 0 deps" },
+  },
+  {
+    index: "02",
+    id: "prove-it",
+    title: "prove-it",
+    subtitle: "Statistical git-worktree A/B harness for agent skills",
+    year: "2026",
+    group: "Agent Infra",
+    category: "npm: prove-it-cli · Evaluation",
+    summary:
+      "Benchmarks whether an agent skill, CLAUDE.md, or MCP config actually helps on your repository — isolated in ephemeral git worktrees with held-out tests and 95% confidence intervals.",
+    detail:
+      "Mines real bugfix and feature commits directly from git history (--from-git), withholds test diffs so the coding agent cannot edit assertions, runs interleaved baseline versus treatment arms in clean git worktrees stripped of global config contamination, and computes Wilson score intervals plus seeded 95% bootstrap CIs (PROVEN / MIXED / INCONCLUSIVE / WORSE / HURTS).",
+    facts: [
+      { k: "Package", v: "npx prove-it-cli@0.1.3 (0 runtime dependencies)" },
+      { k: "Isolation", v: "Disposable git worktrees + held-out hidden test diffs" },
+      { k: "Statistics", v: "Wilson pass-rate CIs + 95% percentile bootstrap deltas" },
+      { k: "Sample lift", v: "+38 pts pass rate · −50% token cost on reference suite" },
+    ],
+    stack: ["TypeScript", "Git Worktrees", "Bootstrap CI", "Stdio MCP", "Python"],
+    figures: [
+      { kind: "validation", caption: "Baseline vs treatment pass rate & cost deltas (95% CI)" },
+      { kind: "funnel", caption: "Git commit mining → worktree arms → held-out verify" },
+    ],
+    shots: [{ src: assets.proveItShot, caption: "prove-it isolated git-worktree A/B benchmark report" }],
+    href: "https://github.com/kim40404/prove-it",
+    linkLabel: "GitHub",
+    demo: "https://kimsang-agent-suite.vercel.app/demos/prove-it-report.html",
+    demoLabel: "Interactive CI report",
+    metric: { value: "95% CI", label: "Git-worktree A/B proof" },
+  },
+  {
+    index: "03",
+    id: "api-anything",
+    title: "api-anything",
+    subtitle: "Browser session / HAR to typed SDKs & write-safe MCP",
+    year: "2026",
+    group: "Agent Infra",
+    category: "npm: api-anything-cli · Compiler",
+    summary:
+      "Turns 60 seconds of real browser usage into zero-dependency TypeScript & Python SDKs, a write-safe stdio MCP server, and OpenAPI 3.1 — verified live with zero secrets on disk.",
+    detail:
+      "Filters static noise and ad trackers from browser network traces, collapses dynamic REST & GraphQL routes into parameterized contracts with merged JSON Schemas, strips 100% of recorded Cookie/Bearer tokens, emits a 12-file bundle (ESM TS SDK, stdlib Python 3.9+ client.py, write-gated MCP server, OpenAPI 3.1), and replays read endpoints live in ~9 ms (down from ~10.4s headless scraping).",
+    facts: [
+      { k: "Package", v: "npx api-anything-cli@0.1.3 (npm + Glama MCP)" },
+      { k: "Emitted", v: "12 files: TS SDK, Python client.py, MCP server, OpenAPI 3.1" },
+      { k: "Security", v: "0 secrets written to disk; MCP mutations gated by env flag" },
+      { k: "Replay speed", v: "~9 ms direct wire call vs ~10,420 ms browser boot" },
+    ],
+    stack: ["TypeScript", "Python 3.9+", "OpenAPI 3.1", "Playwright", "Stdio MCP"],
+    figures: [
+      { kind: "funnel", caption: "HAR trace → schema merge → secret strip → live replay" },
+      { kind: "layers", caption: "Generated TS SDK, Python client & write-safe MCP" },
+    ],
+    shots: [{ src: assets.apiAnythingShot, caption: "api-anything 12-file zero-secret SDK & MCP compiler" }],
+    href: "https://github.com/kim40404/api-anything",
+    linkLabel: "GitHub",
+    demo: "https://kimsang-agent-suite.vercel.app/#api-anything",
+    demoLabel: "Codegen explorer & film",
+    metric: { value: "9 ms", label: "Live-verified SDK replay" },
+  },
+  {
+    index: "04",
+    id: "qa-anything",
+    title: "qa-anything",
+    subtitle: "Autonomous adversarial web QA & Playwright synthesizer",
+    year: "2026",
+    group: "Agent Infra",
+    category: "npm: qa-anything · Testing",
+    summary:
+      "Crawls routes, bypasses HTML5 guards to fuzz forms for HTTP 500s and reflected XSS, audits mobile overflow & a11y, and synthesizes failing Playwright regression tests for every bug.",
+    detail:
+      "Point it at localhost: it crawls reachable routes, clicks safe controls while monitoring console/network 5xx errors, sets form.noValidate = true in disposable contexts to fuzz 5,000-char, SQL/Unicode, and inert DOM-XSS canary payloads (zero false positives), checks 1280px and 390px overflow, and outputs SARIF 2.1.0, JUnit XML, visual HTML evidence, and red-to-green qa-anything.spec.ts suites.",
+    facts: [
+      { k: "Package", v: "npx qa-anything@0.1.3 (Playwright Chromium + MCP)" },
+      { k: "XSS precision", v: "Live DOM canary execution — zero regex false positives" },
+      { k: "Origin guard", v: "Non-local URLs lock automatically into read-only mode" },
+      { k: "Synthesized", v: "Standalone qa-anything.spec.ts + SARIF 2.1.0 + JUnit" },
+    ],
+    stack: ["TypeScript", "Playwright", "SARIF 2.1.0", "WCAG a11y", "Stdio MCP"],
+    figures: [
+      { kind: "auditor", caption: "7-dimension bug detection & severity breakdown" },
+      { kind: "validation", caption: "Red-to-green Playwright regression spec loop" },
+    ],
+    shots: [{ src: assets.qaAnythingShot, caption: "qa-anything DOM evidence & synthesized Playwright spec.ts" }],
+    href: "https://github.com/kim40404/qa-anything",
+    linkLabel: "GitHub",
+    demo: "https://kimsang-agent-suite.vercel.app/demos/qa-report.html",
+    demoLabel: "Live QA report",
+    metric: { value: "Spec.ts", label: "Auto-synthesized tests" },
+  },
+  {
+    index: "05",
+    id: "remake-anything",
+    title: "remake-anything",
+    subtitle: "Perceptual video-to-Remotion compiler & 6-axis scorer",
+    year: "2026",
+    group: "Creative & DevRel",
+    category: "npm: remake-anything · Motion",
+    summary:
+      "Deconstructs a reference video into frame-locked Remotion TSX shots with CIELAB palettes and audio beats, then grades candidate renders across 6 perceptual axes.",
+    detail:
+      "Replaces blind multimodal prompting with deterministic FFmpeg scene-cut segmentation, farthest-point k-means++ CIELAB L*a*b* palette extraction, and 8kHz RMS beat detection. Emits modular timeline.ts, brand.ts, and ShotNN.tsx files, then evaluates renders across layout SSIM, perceptual ΔE color, cut sync, motion energy, audio alignment, and duration (reaching 91/100 convergence).",
+    facts: [
+      { k: "Package", v: "npx remake-anything@0.1.3 (0 npm deps + local FFmpeg)" },
+      { k: "6 axes", v: "SSIM · CIELAB ΔE · Cut sync · Motion · Audio · Duration" },
+      { k: "Codegen", v: "Modular strict-TypeScript Remotion TSX & stdio MCP" },
+      { k: "Iteration 1", v: "80–91/100 out of the box with per-shot fix advice" },
+    ],
+    stack: ["TypeScript", "Remotion", "FFmpeg", "CIELAB / SSIM", "Python"],
+    figures: [
+      { kind: "pillars", caption: "Six perceptual signal-processing axes" },
+      { kind: "growth", caption: "Multi-iteration convergence toward ≥90/100" },
+    ],
+    shots: [{ src: assets.remakeAnythingShot, caption: "remake-anything 6-axis perceptual convergence loop" }],
+    href: "https://github.com/kim40404/remake-anything",
+    linkLabel: "GitHub",
+    demo: "https://kimsang-agent-suite.vercel.app/demos/remake-score.html",
+    demoLabel: "6-axis score diff",
+    metric: { value: "91/100", label: "Perceptual convergence" },
+  },
+  {
+    index: "06",
+    id: "motion-studio-content-os",
+    title: "Motion Studio & Content OS",
+    subtitle: "60fps programmatic video & 10-channel HITL agent",
+    year: "2026",
+    group: "Creative & DevRel",
+    category: "TikTok @fable6_ · DevRel & Media",
+    summary:
+      "A self-built HTML/JS + Playwright + Remotion 60fps video studio and multi-platform AI publishing agent behind Telegram approval — powering ~860K+ organic views.",
+    detail:
+      "Scripts compile directly into finished 60fps H.264 films with a custom-designed ElevenLabs voice synced word by word and synthesized UI sounds cut on a measured beat grid. Paired with Content OS, a daily Google Trends-to-10-platforms agent gated by a human maker–checker approval step in Telegram. Top tutorials include Claude Code (265.4K views), a 461K breakout explainer, and a commercial API review film for BangunWeb (23.8K+ views).",
+    facts: [
+      { k: "Audience", v: "~860K+ TikTok views · 49.7K+ likes · 7K+ LinkedIn" },
+      { k: "Top tutorials", v: "461K explainer · 265.4K Claude Code · 69K AI roadmap" },
+      { k: "Client work", v: "BangunWeb multi-model AI API tutorial film (23.8K+)" },
+      { k: "Governance", v: "Telegram maker–checker gate across 10 social channels" },
+    ],
+    stack: ["Playwright", "Remotion", "ElevenLabs", "FFmpeg", "Claude Code", "Telegram API"],
+    figures: [
+      { kind: "growth", caption: "Organic tutorial reach across @fable6_ since Sep 2026" },
+      { kind: "layers", caption: "Trend → 60fps code render → Telegram HITL → 10 channels" },
+    ],
+    shots: [{ src: assets.motionStudioShot, caption: "60fps code-compiled brand & tutorial film frame" }],
+    href: "https://kimsang-creative-tech.vercel.app",
+    linkLabel: "1080p Screening Room",
+    demo: "https://www.tiktok.com/@fable6_",
+    demoLabel: "TikTok @fable6_",
+    metric: { value: "~860K+", label: "Organic video views" },
+  },
+  {
+    index: "07",
     id: "citeready",
     title: "CiteReady",
     subtitle: "AI search visibility auditor",
@@ -132,12 +393,14 @@ export const projects: Project[] = [
       { kind: "heatmap", caption: "What the model attends to in a cited passage" },
     ],
     shots: [{ src: assets.citereadyLive, caption: "CiteReady audit dashboard" }],
-    href: "https://citeready-nine.vercel.app/",
-    linkLabel: "Live access",
+    href: "https://github.com/kim40404/CiteReady",
+    linkLabel: "GitHub",
+    demo: "https://cite-ready.vercel.app",
+    demoLabel: "Live app",
     metric: { value: "$0", label: "LLM inference cost" },
   },
   {
-    index: "02",
+    index: "08",
     id: "lolospcpm",
     title: "LolosPCPM",
     subtitle: "AI exam-prep & simulation platform",
@@ -162,12 +425,14 @@ export const projects: Project[] = [
     shots: [{ src: assets.lolosPcpm, caption: "LolosPCPM candidate dashboard" }],
     href: "https://github.com/kim40404/lolos-pcpm-ai",
     linkLabel: "GitHub",
+    demo: "https://lolos-pcpm-ai.vercel.app",
+    demoLabel: "Live app",
     note:
       "Independent educational platform. Not affiliated with, sponsored by, or working with Bank Indonesia; all material is AI-synthesized from public guidance.",
     metric: { value: "4", label: "AI subsystems" },
   },
   {
-    index: "03",
+    index: "09",
     id: "pdf-summary",
     title: "PDF Summarizer",
     subtitle: "Local AI document dissection",
@@ -194,7 +459,7 @@ export const projects: Project[] = [
     metric: { value: "384 pp", label: "Handled offline" },
   },
   {
-    index: "04",
+    index: "10",
     id: "mlops-churn",
     title: "Telco Churn MLOps",
     subtitle: "Retention pipeline with revenue risk",
@@ -231,7 +496,7 @@ export const projects: Project[] = [
     metric: { value: "7,043", label: "Customer profiles" },
   },
   {
-    index: "05",
+    index: "11",
     id: "flyrank",
     title: "Search Intelligence Pipeline",
     subtitle: "FlyRank AI — ML internship",
@@ -261,7 +526,7 @@ export const projects: Project[] = [
     metric: { value: "3×", label: "Precision@50 lift" },
   },
   {
-    index: "06",
+    index: "12",
     id: "id-en-pipeline",
     title: "ID–EN Data Pipeline",
     subtitle: "Bilingual dataset sanitation",
@@ -292,7 +557,7 @@ export const projects: Project[] = [
     metric: { value: "944", label: "Validated rows" },
   },
   {
-    index: "07",
+    index: "13",
     id: "mobile-legends",
     title: "Mobile Legends Player Analytics",
     subtitle: "S1 thesis — K-Means vs DBSCAN",
@@ -318,12 +583,12 @@ export const projects: Project[] = [
     ],
     href: "https://github.com/kim40404/MobileLegendsUnique",
     linkLabel: "GitHub",
-    demo: "https://mobilelegendsunique.up.railway.app/",
+    demo: "https://mobile-legends-unique-kims-projects-9445d390.vercel.app",
     demoLabel: "Live app",
     metric: { value: "245", label: "Players surveyed" },
   },
   {
-    index: "08",
+    index: "14",
     id: "growmate",
     title: "GrowMate",
     subtitle: "Collaboration matching platform",
@@ -354,7 +619,7 @@ export const projects: Project[] = [
     metric: { value: "1–100 km", label: "Search radius" },
   },
   {
-    index: "09",
+    index: "15",
     id: "honey",
     title: "Honey Quality Classifier",
     subtitle: "ESP32 — embedded ML",
@@ -379,7 +644,7 @@ export const projects: Project[] = [
     metric: { value: "88.25%", label: "Classification accuracy" },
   },
   {
-    index: "10",
+    index: "16",
     id: "decodream",
     title: "Decodream",
     subtitle: "Web3 hackathon — team lead",
@@ -445,6 +710,16 @@ export const aboutFacts = [
 ];
 
 export const experience = [
+  {
+    period: "Sep 2026 — Present",
+    company: "Open-Source & @fable6_ Studio",
+    role: "OSS Agent Author, DevRel & Creative Lead",
+    place: "Remote",
+    highlights: [
+      "Authored and published 5 zero-dependency npm CLIs & Glama stdio MCP servers (agentwall, prove-it, api-anything, qa-anything, remake-anything) with 104+ passing tests and live interactive sandboxes.",
+      "Engineered a 60fps Playwright/Remotion motion studio and Content OS (10 platforms behind Telegram approval), reaching ~860K+ organic views (265.4K Claude Code walkthrough, 23.8K+ BangunWeb API film).",
+    ],
+  },
   {
     period: "Jul — Aug 2026",
     company: "FlyRank AI",
@@ -682,10 +957,10 @@ export const articles: WritingArticle[] = [
 ];
 
 export const tickerItems = [
-  "LLM applications",
-  "Retrieval-augmented generation",
-  "Local inference with Ollama",
-  "Production MLOps",
-  "Evaluation & observability",
-  "Clustering research",
+  "0.06 ms Agent & MCP Guardrails",
+  "~79M-Row DuckDB Search Ranking (3×)",
+  "5 Zero-Dep npm & Stdio MCP Packages",
+  "60fps Code Motion (~860K+ Views)",
+  "10-Channel Content OS + Telegram HITL",
+  "Anthropic Academy 18 / 18",
 ];

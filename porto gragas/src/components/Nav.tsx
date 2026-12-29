@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { EASE, ScrollTrigger, getLenis, gsap, reduceMotion, scramble, scrollTo } from "../lib/motion";
-import { profile } from "../data/content";
+import { profile, specialistPortals } from "../data/content";
 import { cn } from "../utils/cn";
 
 export const NAV_LINKS = [
-  { label: "Work", href: "#work", n: "02" },
+  { label: "3 Portals", href: "#portals", n: "01" },
+  { label: "Systems", href: "#work", n: "02" },
   { label: "Method", href: "#method", n: "03" },
   { label: "About", href: "#about", n: "04" },
   { label: "Writing", href: "#writing", n: "05" },
@@ -19,9 +20,7 @@ interface Props {
 export default function Nav({ ready }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [menu, setMenu] = useState(false);
-  /** solid bar + border once the page has moved at all */
   const [solid, setSolid] = useState(false);
-  /** the hero already shows the name huge — only show the wordmark after it */
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
@@ -52,7 +51,7 @@ export default function Nav({ ready }: Props) {
       gsap.set(ref.current, { opacity: 1, y: 0 });
       return;
     }
-    gsap.fromTo(ref.current, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 1.3, ease: EASE, delay: 0.8 });
+    gsap.fromTo(ref.current, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.9, ease: EASE, delay: 0.15 });
   }, [ready]);
 
   useEffect(() => {
@@ -62,7 +61,7 @@ export default function Nav({ ready }: Props) {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
     window.addEventListener("keydown", onKey);
     if (!reduceMotion()) {
-      gsap.fromTo(".menu-item", { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: EASE, stagger: 0.05 });
+      gsap.fromTo(".menu-item", { yPercent: 110 }, { yPercent: 0, duration: 0.75, ease: EASE, stagger: 0.04 });
     }
     return () => {
       window.removeEventListener("keydown", onKey);
@@ -98,7 +97,7 @@ export default function Nav({ ready }: Props) {
                 <a
                   href={l.href}
                   onClick={(e) => go(e, l.href)}
-                  onMouseEnter={(e) => scramble(e.currentTarget, l.label, 0.4)}
+                  onMouseEnter={(e) => scramble(e.currentTarget, l.label, 0.35)}
                   className="nav-link"
                 >
                   {l.label}
@@ -108,6 +107,9 @@ export default function Nav({ ready }: Props) {
           </ul>
 
           <div className="nav-actions">
+            <a href={profile.portfolioPdfUrl} target="_blank" rel="noreferrer" className="nav-btn nav-cv">
+              Portfolio PDF <span aria-hidden="true">↗</span>
+            </a>
             <a href={profile.cvUrl} target="_blank" rel="noreferrer" className="nav-btn nav-cv">
               CV <span aria-hidden="true">↗</span>
             </a>
@@ -131,7 +133,7 @@ export default function Nav({ ready }: Props) {
               </button>
             </div>
             <ul className="nav-overlay-list">
-              {[{ label: "Index", href: "#top", n: "01" }, ...NAV_LINKS].map((l) => (
+              {[{ label: "Index", href: "#top", n: "00" }, ...NAV_LINKS].map((l) => (
                 <li key={l.href}>
                   <a href={l.href} onClick={(e) => go(e, l.href)} className="menu-item">
                     <span>{l.label}</span>
@@ -140,11 +142,18 @@ export default function Nav({ ready }: Props) {
                 </li>
               ))}
             </ul>
-            <div className="nav-overlay-foot label">
+            <div className="nav-overlay-foot label flex-wrap gap-4">
+              {specialistPortals.map((p) => (
+                <a key={p.id} href={p.href} target="_blank" rel="noreferrer">
+                  {p.shortTitle} ↗
+                </a>
+              ))}
+              <a href={profile.portfolioPdfUrl} target="_blank" rel="noreferrer">
+                Portfolio PDF ↗
+              </a>
               <a href={profile.cvUrl} target="_blank" rel="noreferrer">
                 CV ↗
               </a>
-              <a href={`mailto:${profile.email}`}>Email ↗</a>
             </div>
           </div>,
           document.body,

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { EASE_INOUT, gsap, reduceMotion } from "../lib/motion";
 import { profile } from "../data/content";
 
-const SEEN_KEY = "ks:intro";
+const SEEN_KEY = "ks:intro:v2";
 
 interface Props {
   onDone: () => void;
@@ -45,17 +45,18 @@ export default function Preloader({ onDone }: Props) {
       onComplete: () => setMounted(false),
     });
 
+    // Snappy ~0.85s total boot so visitors see the hero immediately without lag
     tl.to(state, {
       v: 100,
-      duration: 1.5,
-      ease: "power2.inOut",
+      duration: 0.55,
+      ease: "power2.out",
       onUpdate: () => {
         const v = Math.round(state.v);
         num.textContent = String(v).padStart(3, "0");
         bar.style.transform = `scaleX(${state.v / 100})`;
       },
     })
-      .to(body, { opacity: 0, y: -16, duration: 0.45, ease: "power2.in" }, "+=0.1")
+      .to(body, { opacity: 0, y: -12, duration: 0.22, ease: "power2.in" })
       .call(
         () => {
           try {
@@ -66,9 +67,9 @@ export default function Preloader({ onDone }: Props) {
           doneRef.current();
         },
         [],
-        "-=0.05",
+        "-=0.08",
       )
-      .to(root, { yPercent: -100, duration: 1.15, ease: EASE_INOUT }, "<+0.08");
+      .to(root, { yPercent: -100, duration: 0.55, ease: EASE_INOUT }, "<+0.04");
 
     return () => {
       tl.kill();
@@ -82,7 +83,7 @@ export default function Preloader({ onDone }: Props) {
       <div ref={bodyRef} className="grid h-full grid-rows-[auto_1fr_auto]">
         <div className="flex items-start justify-between">
           <span className="label">{profile.name}</span>
-          <span className="label opacity-60">{profile.location}</span>
+          <span className="label opacity-60">{profile.role}</span>
         </div>
 
         <div className="flex items-end">
@@ -95,7 +96,7 @@ export default function Preloader({ onDone }: Props) {
         </div>
 
         <div className="flex items-end justify-between gap-6">
-          <span className="label opacity-60">Fitting k = 4 — loading figures</span>
+          <span className="label opacity-60">Initializing flagship hub &amp; 3 specialist portals</span>
           <div className="h-px w-[min(40vw,16rem)] bg-fg/20">
             <div
               ref={barRef}

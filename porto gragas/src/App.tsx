@@ -1,19 +1,21 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
 import Nav from "./components/Nav";
 import SectionRail from "./components/SectionRail";
 import Hero from "./components/Hero";
 import Ticker from "./components/Ticker";
+import PortalsHub from "./components/PortalsHub";
 import Manifesto from "./components/Manifesto";
 import Work from "./components/Work";
 import Capabilities from "./components/Capabilities";
 import AboutStage from "./components/AboutStage";
-import SearchDiscovery from "./components/SearchDiscovery";
-import WritingSection from "./components/WritingSection";
-import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import { ScrollTrigger, destroyLenis, getLenis, gsap, initLenis } from "./lib/motion";
+
+const SearchDiscovery = lazy(() => import("./components/SearchDiscovery"));
+const WritingSection = lazy(() => import("./components/WritingSection"));
+const Experience = lazy(() => import("./components/Experience"));
 
 type Theme = "dark" | "light";
 const THEME_COLOR: Record<Theme, string> = { dark: "#121110", light: "#ece7dc" };
@@ -33,22 +35,31 @@ export default function App() {
     const lenis = initLenis();
     lenis?.stop();
 
-    const triggers = gsap.utils.toArray<HTMLElement>("[data-bg]").map((sec) =>
-      ScrollTrigger.create({
-        trigger: sec,
-        start: "top 50%",
-        end: "bottom 50%",
-        onToggle: (self) => self.isActive && applyTheme((sec.dataset.bg as Theme) || "dark"),
-      }),
-    );
+    const bindThemes = () =>
+      gsap.utils.toArray<HTMLElement>("[data-bg]").map((sec) =>
+        ScrollTrigger.create({
+          trigger: sec,
+          start: "top 50%",
+          end: "bottom 50%",
+          onToggle: (self) => self.isActive && applyTheme((sec.dataset.bg as Theme) || "dark"),
+        }),
+      );
 
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener("load", onLoad);
+    let triggers = bindThemes();
+    const rebind = () => {
+      triggers.forEach((t) => t.kill());
+      triggers = bindThemes();
+      ScrollTrigger.refresh();
+    };
+
+    document.fonts?.ready.then(rebind);
+    window.addEventListener("load", rebind);
+    const lazyTimer = window.setTimeout(rebind, 900);
 
     return () => {
+      window.clearTimeout(lazyTimer);
       triggers.forEach((t) => t.kill());
-      window.removeEventListener("load", onLoad);
+      window.removeEventListener("load", rebind);
       destroyLenis();
     };
   }, []);
@@ -61,8 +72,8 @@ export default function App() {
 
   return (
     <>
-      <a href="#work" className="skip-link label">
-        Skip to work
+      <a href="#portals" className="skip-link label">
+        Skip to portals &amp; work
       </a>
       <Preloader onDone={onDone} />
       <Cursor />
@@ -72,13 +83,16 @@ export default function App() {
       <main>
         <Hero ready={ready} />
         <Ticker />
+        <PortalsHub />
         <Manifesto />
         <Work />
         <Capabilities />
         <AboutStage />
-        <SearchDiscovery />
-        <WritingSection />
-        <Experience />
+        <Suspense fallback={null}>
+          <SearchDiscovery />
+          <WritingSection />
+          <Experience />
+        </Suspense>
       </main>
       <Contact />
 
