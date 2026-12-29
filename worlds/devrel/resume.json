@@ -1,0 +1,73 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Kimsang Silalahi",
+    "label": "AI Developer Advocate & DX Engineer · Open-Source MCP, Technical Education (~860K+ Views) & Bilingual DevRel (EN C1 / ID)",
+    "email": "kimsilalahi@gmail.com",
+    "phone": "+62 812-4689-4985",
+    "url": "https://kimsang-devrel.vercel.app",
+    "summary": "AI Developer Advocate and B.Sc. Computer Science Cum Laude (3.78) engineer who ships zero-dependency npm/MCP tools and teaches complex agentic workflows to ~860,000+ viewers (265.4K Claude Code walkthrough) and 7,077+ LinkedIn followers. Former full-time classroom teacher at KBRI Malaysia & INTI University fellow.",
+    "location": { "city": "Medan", "region": "North Sumatra", "countryCode": "ID" },
+    "profiles": [
+      { "network": "TikTok", "username": "@fable6_ (~860K+ views)", "url": "https://www.tiktok.com/@fable6_" },
+      { "network": "LinkedIn", "username": "kimsang-silalahi-3a8b13308 (7,077+ followers)", "url": "https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" },
+      { "network": "GitHub", "username": "kim40404", "url": "https://github.com/kim40404" },
+      { "network": "DEV.to", "username": "kimsang766", "url": "https://dev.to/kimsang766" },
+      { "network": "Hugging Face", "username": "Kimsang766 (2,100+ DLs)", "url": "https://huggingface.co/Kimsang766" }
+    ]
+  },
+  "work": [
+    {
+      "name": "@fable6_ & Open-Source MCP Suite",
+      "position": "AI Developer Educator & Open-Source Author",
+      "startDate": "2026-09",
+      "highlights": [
+        "Produced 30+ code-rendered 60fps technical films (~860K+ views, 265.4K Claude Code guide, 23.8K+ BangunWeb partner API launch) and published 5 zero-dep npm/MCP tools with 4-persona <30s DX onboarding."
+      ]
+    },
+    {
+      "name": "FlyRank AI",
+      "position": "AI Engineer Intern",
+      "startDate": "2026-07",
+      "endDate": "2026-08",
+      "highlights": [
+        "Authored documented ~79M-row DuckDB search ML starter repo (Precision@50: 0.24 -> 0.74) and Claude content workflows (-80% drafting time)."
+      ]
+    },
+    {
+      "name": "KBRI Kuala Lumpur & INTI International University Malaysia",
+      "position": "Full-Time Classroom Teacher & Cross-Cultural Digital Literacy Fellow",
+      "startDate": "2023-10",
+      "endDate": "2024-01",
+      "highlights": [
+        "Taught full-time at Sanggar Bimbingan KBRI Malaysia, led rural digital literacy outreach, and facilitated cross-cultural student tech workshops at INTI University."
+      ]
+    },
+    {
+      "name": "ICP HUB Indonesia",
+      "position": "Hackathon 11 Team Leader (Decodream) & Hackathon 16 Frontend Developer (CareerVerse)",
+      "startDate": "2025-02",
+      "endDate": "2025-09",
+      "highlights": [
+        "Led 3-person team building Motoko + AI APIs (100% deadline adherence) and shipped CareerVerse on DoraHacks (-40% initial load time)."
+      ]
+    },
+    {
+      "name": "Kemenkumham RI North Sumatra",
+      "position": "Staff Digital Trainer, PR & Software Intern",
+      "startDate": "2024-07",
+      "endDate": "2024-08",
+      "highlights": [
+        "Trained staff on new software applications, built internship web portal, created promo videos, and automated legal document workflows (-60% manual time)."
+      ]
+    }
+  ],
+  "education": [
+    { "institution": "Universitas Sumatera Utara", "area": "Computer Science", "studyType": "B.Sc.", "startDate": "2021-08", "endDate": "2025-08", "score": "3.78/4.00 (Cum Laude)" },
+    { "institution": "INTI International University, Malaysia", "area": "MBKM International Student Mobility", "studyType": "Exchange", "startDate": "2023-10", "endDate": "2024-01" }
+  ],
+  "languages": [
+    { "language": "English", "fluency": "C1 Advanced (EF SET 62/100)" },
+    { "language": "Indonesian", "fluency": "Native" }
+  ]
+}

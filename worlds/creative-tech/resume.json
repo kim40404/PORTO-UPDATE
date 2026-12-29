@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Kimsang Silalahi",
+    "label": "AI Creative Technologist · 60fps Code-Based Motion Studio, Content OS (10 Platforms) & 3D Spatial Worlds",
+    "email": "kimsilalahi@gmail.com",
+    "phone": "+62 812-4689-4985",
+    "url": "https://kimsang-creative-tech.vercel.app",
+    "summary": "AI Creative Technologist (B.Sc. CS Cum Laude 3.78) who built a deterministic 60fps H.264 (-14 LUFS) code-based motion studio (30+ finished films, ~860K+ organic TikTok views), Content OS (10-platform publishing behind Telegram human approval), remake-anything (91/100 perceptual video-to-Remotion compiler), and 1,000+ DAU 3D virtual worlds on Roblox.",
+    "location": { "city": "Medan", "region": "North Sumatra", "countryCode": "ID" },
+    "profiles": [
+      { "network": "TikTok", "username": "@fable6_ (~860K+ views · 30+ films)", "url": "https://www.tiktok.com/@fable6_" },
+      { "network": "HiJob", "username": "100% Verified Creative Profile", "url": "https://hijob.work/en/cv/kimsang-silalahi-NDg5ODctYmIzNGNiYzc" },
+      { "network": "LinkedIn", "username": "kimsang-silalahi-3a8b13308 (7,077+ followers)", "url": "https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" },
+      { "network": "GitHub", "username": "kim40404/remake-anything", "url": "https://github.com/kim40404/remake-anything" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Code-Based Motion Studio & @fable6_",
+      "position": "Founder & Creative Director",
+      "startDate": "2026-09",
+      "highlights": [
+        "Engineered headless Chromium + Remotion 60fps (-14 LUFS) motion studio producing 30+ finished films (~860K+ views, 459K top film, 23.8K+ BangunWeb client film) and Content OS (10 platforms behind Telegram approval)."
+      ]
+    },
+    {
+      "name": "FlyRank AI",
+      "position": "AI Marketing & Content Systems Intern",
+      "startDate": "2026-07",
+      "endDate": "2026-08",
+      "highlights": [
+        "Designed Claude workflows turning analytical reports into channel-native editorial content (-80% drafting time)."
+      ]
+    },
+    {
+      "name": "Exstore.id — Roblox",
+      "position": "3D Environment & Game Developer (BEST OUTFITS & GUNUNG GILA)",
+      "startDate": "2025-11",
+      "endDate": "2026-01",
+      "highlights": [
+        "Designed 3D store interiors & player wayfinding for BEST OUTFITS virtual mall and Lua gameplay systems for GUNUNG GILA (1,000+ daily active players)."
+      ]
+    },
+    {
+      "name": "ICP HUB Indonesia",
+      "position": "Frontend UI Specialist (CareerVerse) & Creative AI Lead (Decodream)",
+      "startDate": "2025-02",
+      "endDate": "2025-09",
+      "highlights": [
+        "Reduced initial UI load time by 40% (CareerVerse) and led 3-person team integrating AI dream analysis & generative imagery (Decodream)."
+      ]
+    },
+    {
+      "name": "Kemenkumham RI North Sumatra",
+      "position": "Promo Video, Web & Digital Media Intern",
+      "startDate": "2024-07",
+      "endDate": "2024-08",
+      "highlights": [
+        "Directed & edited promotional campaign videos, built internship web portal, and automated document workflows (-60% manual work)."
+      ]
+    }
+  ],
+  "education": [
+    { "institution": "Universitas Sumatera Utara", "area": "Computer Science", "studyType": "B.Sc.", "startDate": "2021-08", "endDate": "2025-08", "score": "3.78/4.00 (Cum Laude)" },
+    { "institution": "INTI International University, Malaysia", "area": "MBKM International Student Mobility", "studyType": "Exchange", "startDate": "2023-10", "endDate": "2024-01" }
+  ]
+}

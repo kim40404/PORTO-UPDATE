@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimsang Silalahi</title>
+  <meta name="description" content="Kimsang Silalahi — Interactive 3-world portfolio portal (AI Engineer, AI Developer Advocate, AI Creative Technologies)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+<body>
+  <!-- ONE UNIFIED PURE CIRCULAR CURSOR + 3 BESPOKE DOT-HOVER AURAS (HUD / STARBURST / CAUSTIC PLASMA) -->
+  <div id="cursor-circle" class="cursor-circle" aria-hidden="true">
+    <!-- Aura 01 (AI Engineer): Segmented Cyber-HUD Ring -->
+    <svg class="cursor-aura cursor-aura--hud" viewBox="0 0 100 100" fill="none">
+      <circle class="ca-hud-outer" cx="50" cy="50" r="44" stroke="#FFFFFF" stroke-width="3.6" stroke-dasharray="54 24 32 18 68 30" />
+      <circle class="ca-hud-mid" cx="50" cy="50" r="36" stroke="#FFFFFF" stroke-width="2.1" stroke-dasharray="40 20 72 28" />
+      <circle class="ca-hud-inner" cx="50" cy="50" r="29" stroke="rgba(255,255,255,0.75)" stroke-width="1.1" stroke-dasharray="18 14 26 14" />
+    </svg>
+
+    <!-- Aura 02 (AI Developer Advocate): Celestial 4-Point Diamond Starburst Crown -->
+    <svg class="cursor-aura cursor-aura--stars" viewBox="0 0 100 100" fill="none">
+      <g class="ca-stars-crown">
+        <path d="M50 2 Q51.6 10.4 56 12 Q51.6 13.6 50 22 Q48.4 13.6 44 12 Q48.4 10.4 50 2 Z" fill="#FFFFFF" />
+        <path d="M50 78 Q51.6 86.4 56 88 Q51.6 89.6 50 98 Q48.4 89.6 44 88 Q48.4 86.4 50 78 Z" fill="#FFFFFF" />
+        <path d="M2 50 Q10.4 48.4 12 44 Q13.6 48.4 22 50 Q13.6 51.6 12 56 Q10.4 51.6 2 50 Z" fill="#FFFFFF" />
+        <path d="M78 50 Q86.4 48.4 88 44 Q89.6 48.4 98 50 Q89.6 51.6 88 56 Q86.4 51.6 78 50 Z" fill="#FFFFFF" />
+        <g transform="rotate(45 50 50)">
+          <path d="M50 6 Q51.2 12.8 54.8 14 Q51.2 15.2 50 22 Q48.8 15.2 45.2 14 Q48.8 12.8 50 6 Z" fill="rgba(255,255,255,0.88)" />
+          <path d="M50 78 Q51.2 84.8 54.8 86 Q51.2 87.2 50 94 Q48.8 87.2 45.2 86 Q48.8 84.8 50 78 Z" fill="rgba(255,255,255,0.88)" />
+          <path d="M6 50 Q12.8 48.8 14 45.2 Q15.2 48.8 22 50 Q15.2 51.2 14 54.8 Q12.8 51.2 6 50 Z" fill="rgba(255,255,255,0.88)" />
+          <path d="M78 50 Q84.8 48.8 86 45.2 Q87.2 48.8 94 50 Q87.2 51.2 86 54.8 Q84.8 51.2 78 50 Z" fill="rgba(255,255,255,0.88)" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Aura 03 (AI Creative Technologies): Ethereal Caustic Liquid-Plasma Filaments -->
+    <svg class="cursor-aura cursor-aura--plasma" viewBox="0 0 100 100" fill="none">
+      <path class="ca-plasma-wisp ca-plasma-wisp--1" d="M50 8 C64 10, 77 15, 86 28 C94 40, 91 58, 84 71 C76 84, 62 93, 48 91 C33 89, 18 81, 12 67 C6 53, 10 35, 20 23 C30 11, 39 7, 50 8 Z" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" />
+      <path class="ca-plasma-wisp ca-plasma-wisp--2" d="M52 12 C67 16, 82 22, 87 37 C92 52, 85 69, 74 80 C63 90, 44 92, 30 84 C16 76, 9 59, 14 43 C19 27, 36 8, 52 12 Z" stroke="rgba(255,255,255,0.52)" stroke-width="2.2" />
+    </svg>
+  </div>
+
+  <!-- ==================== SMOOTH ABYSSAL ECLIPSE OPENING REACTOR (NO "ENTER" TEXT) ==================== -->
+  <div id="opening-gate" class="opening-gate" aria-label="Loading Kimsang Silalahi portfolio">
+    <canvas id="gate-canvas" class="gate-canvas" aria-hidden="true"></canvas>
+
+    <div class="gate-core-wrap">
+      <svg class="gate-svg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <g class="gate-hud-outer">
+          <circle cx="120" cy="120" r="102" stroke="rgba(245,245,247,0.22)" stroke-width="4.5" stroke-dasharray="84 36 52 28 110 42" />
+          <circle cx="120" cy="120" r="94" stroke="rgba(245,245,247,0.14)" stroke-width="1.8" stroke-dasharray="48 24 96 32" />
+        </g>
+
+        <g class="gate-hud-inner">
+          <circle cx="120" cy="120" r="84" stroke="rgba(245,245,247,0.16)" stroke-width="1" stroke-dasharray="4 8" />
+          <circle cx="120" cy="120" r="76" stroke="rgba(245,245,247,0.32)" stroke-width="2.4" stroke-dasharray="36 44 62 38" />
+        </g>
+
+        <g id="gate-star-crown" class="gate-star-crown">
+          <path class="gate-star" d="M120 4 Q121.6 11.4 126 13 Q121.6 14.6 120 22 Q118.4 14.6 114 13 Q118.4 11.4 120 4 Z" fill="#F5F5F7" />
+          <path class="gate-star" transform="rotate(45 120 120)" d="M120 7 Q121.2 12.8 124.5 14 Q121.2 15.2 120 21 Q118.8 15.2 115.5 14 Q118.8 12.8 120 7 Z" fill="#F5F5F7" />
+          <path class="gate-star" transform="rotate(90 120 120)" d="M120 4 Q121.6 11.4 126 13 Q121.6 14.6 120 22 Q118.4 14.6 114 13 Q118.4 11.4 120 4 Z" fill="#F5F5F7" />
+          <path class="gate-star" transform="rotate(135 120 120)" d="M120 7 Q121.2 12.8 124.5 14 Q121.2 15.2 120 21 Q118.8 15.2 115.5 14 Q118.8 12.8 120 7 Z" fill="#F5F5F7" />
+          <path class="gate-star" transform="rotate(180 120 120)" d="M120 4 Q121.6 11.4 126 13 Q121.6 14.6 120 22 Q118.4 14.6 114 13 Q118.4 11.4 120 4 Z" fill="#F5F5F7" />
+          <path class="gate-star" transform="rotate(225 120 120)" d="M120 7 Q121.2 12.8 124.5 14 Q121.2 15.2 120 21 Q118.8 15.2 115.5 14 Q118.8 12.8 120 7 Z" fill="#F5F5F7" />
+          <path class="gate-star" transform="rotate(270 120 120)" d="M120 4 Q121.6 11.4 126 13 Q121.6 14.6 120 22 Q118.4 14.6 114 13 Q118.4 11.4 120 4 Z" fill="#F5F5F7" />
+          <path class="gate-star" transform="rotate(315 120 120)" d="M120 7 Q121.2 12.8 124.5 14 Q121.2 15.2 120 21 Q118.8 15.2 115.5 14 Q118.8 12.8 120 7 Z" fill="#F5F5F7" />
+        </g>
+
+        <circle cx="120" cy="120" r="64" stroke="rgba(245,245,247,0.09)" stroke-width="1.4" />
+        <circle id="gate-progress-arc" class="gate-progress-arc" cx="120" cy="120" r="64" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" transform="rotate(-90 120 120)" />
+
+        <g id="gate-triad-marks" class="gate-triad-marks">
+          <circle cx="120" cy="56" r="2.8" fill="#FFFFFF" />
+          <circle cx="175.4" cy="152" r="2.5" fill="rgba(245,245,247,0.85)" />
+          <circle cx="64.6" cy="152" r="2.5" fill="rgba(245,245,247,0.85)" />
+        </g>
+      </svg>
+
+      <div id="gate-nucleus" class="gate-nucleus">
+        <span id="gate-counter" class="gate-counter">000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM-LEFT MUSIC ON/OFF & ANIMATION ON/OFF ICONS ==================== -->
+  <aside id="stage-controls" class="stage-controls" aria-label="Sound and animation controls">
+    <button type="button" id="btn-music" class="ctrl-icon-btn is-on" aria-pressed="true" aria-label="Toggle music and sound effects" title="Music &amp; SFX: On">
+      <!-- Music ON icon (animated equalizer waves) -->
+      <svg class="ic-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <line class="eq-bar eq-bar--1" x1="5" y1="16" x2="5" y2="9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <line class="eq-bar eq-bar--2" x1="9.5" y1="18" x2="9.5" y2="5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <line class="eq-bar eq-bar--3" x1="14" y1="17" x2="14" y2="8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <line class="eq-bar eq-bar--4" x1="18.5" y1="15" x2="18.5" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <!-- Music OFF icon -->
+      <svg class="ic-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <line x1="5" y1="14" x2="5" y2="11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.45" />
+        <line x1="9.5" y1="15" x2="9.5" y2="10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.45" />
+        <line x1="14" y1="14" x2="14" y2="11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.45" />
+        <line x1="18.5" y1="13" x2="18.5" y2="11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.45" />
+        <line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      </svg>
+      <span class="ctrl-tip">Music</span>
+    </button>
+
+    <button type="button" id="btn-motion" class="ctrl-icon-btn is-on" aria-pressed="true" aria-label="Toggle animations" title="Animation: On">
+      <!-- Animation ON icon (orbital star ring) -->
+      <svg class="ic-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle class="mot-ring" cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="16 7" />
+        <path d="M12 7.5 Q12.8 11.2 16.5 12 Q12.8 12.8 12 16.5 Q11.2 12.8 7.5 12 Q11.2 11.2 12 7.5 Z" fill="currentColor" />
+      </svg>
+      <!-- Animation OFF icon (paused static ring) -->
+      <svg class="ic-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.5" opacity="0.5" />
+        <line x1="10" y1="9.5" x2="10" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="14" y1="9.5" x2="14" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+      <span class="ctrl-tip">Motion</span>
+    </button>
+  </aside>
+
+  <!-- ==================== MINIMALIST ZERO-SCROLL 3-DOT ABYSSAL STAGE ==================== -->
+  <main id="triad-stage" class="triad-stage" aria-label="Kimsang Silalahi — Choose a discipline portal">
+    <!-- Top-Left Identity ONLY: Name + Gmail -->
+    <header id="identity-corner" class="identity-corner">
+      <h1 class="identity-name">Kimsang Silalahi</h1>
+      <a class="identity-mail" href="mailto:kimsilalahi@gmail.com">kimsilalahi@gmail.com</a>
+    </header>
+
+    <!-- Deep Abyssal Diagonal Waves, Black-Hole Suction & 3 Bespoke Hover Auras Canvas -->
+    <canvas id="triad-canvas" aria-hidden="true"></canvas>
+
+    <!-- 3 Pure Animated Monochrome Emblem Orbs (NO small web preview, NO Enter text!) -->
+    <div id="orbs-layer" class="orbs-layer">
+      <!-- DOT 01: TOP-LEFT — AI ENGINEER -->
+      <button type="button" class="orb-node" data-id="applied-ai" data-aura="hud" aria-label="Open AI Engineer portfolio">
+        <span class="orb-aura-ring" aria-hidden="true"></span>
+        <span class="orb-aura-ring orb-aura-ring--outer" aria-hidden="true"></span>
+
+        <span class="orb-circle">
+          <span class="orb-obsidian-core" aria-hidden="true"></span>
+          <span class="orb-sheen-sweep" aria-hidden="true"></span>
+
+          <!-- Animated Monochrome Emblem 01: Kinetic 4-Star Comet Vortex + Counter-Spinning Neural Core -->
+          <span class="orb-emblem" aria-hidden="true">
+            <svg class="emblem-svg emblem-svg--vortex" viewBox="0 0 100 100" fill="none">
+              <defs>
+                <linearGradient id="cometTailA" x1="41" y1="25" x2="20" y2="51" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+                  <stop offset="52%" stop-color="#D4D4D8" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#F5F5F7" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <circle class="vortex-guide" cx="50" cy="50" r="37" stroke="rgba(245,245,247,0.22)" stroke-width="1.2" stroke-dasharray="18 10 8 10" />
+              <g class="vortex-inner-core">
+                <rect x="44.5" y="44.5" width="11" height="11" rx="1.5" transform="rotate(45 50 50)" stroke="rgba(245,245,247,0.8)" stroke-width="1.3" />
+                <circle cx="50" cy="50" r="2.3" fill="#FFFFFF" />
+              </g>
+              <g class="vortex-rotor">
+                <g transform="rotate(0 50 50)">
+                  <path class="vortex-tail" d="M 41.2 24.8 C 27.5 23.8, 19.2 35.2, 21.8 50.2" stroke="url(#cometTailA)" stroke-width="2.6" stroke-linecap="round" />
+                  <path class="vortex-star vortex-star--1" d="M 50 13.8 Q 52.4 22.8 61.4 25.2 Q 52.4 27.6 50 36.6 Q 47.6 27.6 38.6 25.2 Q 47.6 22.8 50 13.8 Z" fill="#FFFFFF" />
+                </g>
+                <g transform="rotate(90 50 50)">
+                  <path class="vortex-tail" d="M 41.2 24.8 C 27.5 23.8, 19.2 35.2, 21.8 50.2" stroke="url(#cometTailA)" stroke-width="2.6" stroke-linecap="round" />
+                  <path class="vortex-star vortex-star--2" d="M 50 13.8 Q 52.4 22.8 61.4 25.2 Q 52.4 27.6 50 36.6 Q 47.6 27.6 38.6 25.2 Q 47.6 22.8 50 13.8 Z" fill="#FFFFFF" />
+                </g>
+                <g transform="rotate(180 50 50)">
+                  <path class="vortex-tail" d="M 41.2 24.8 C 27.5 23.8, 19.2 35.2, 21.8 50.2" stroke="url(#cometTailA)" stroke-width="2.6" stroke-linecap="round" />
+                  <path class="vortex-star vortex-star--3" d="M 50 13.8 Q 52.4 22.8 61.4 25.2 Q 52.4 27.6 50 36.6 Q 47.6 27.6 38.6 25.2 Q 47.6 22.8 50 13.8 Z" fill="#FFFFFF" />
+                </g>
+                <g transform="rotate(270 50 50)">
+                  <path class="vortex-tail" d="M 41.2 24.8 C 27.5 23.8, 19.2 35.2, 21.8 50.2" stroke="url(#cometTailA)" stroke-width="2.6" stroke-linecap="round" />
+                  <path class="vortex-star vortex-star--4" d="M 50 13.8 Q 52.4 22.8 61.4 25.2 Q 52.4 27.6 50 36.6 Q 47.6 27.6 38.6 25.2 Q 47.6 22.8 50 13.8 Z" fill="#FFFFFF" />
+                </g>
+              </g>
+            </svg>
+          </span>
+
+          <span class="orb-specular" aria-hidden="true"></span>
+          <span class="orb-glass-rim" aria-hidden="true"></span>
+        </span>
+
+        <span class="orb-label-wrap">
+          <span class="orb-kicker">01 · APPLIED SYSTEMS</span>
+          <span class="orb-heading">AI Engineer</span>
+          <span class="orb-sub">0.06 ms MCP Firewall · Git-Worktree CI · 79M Search ML</span>
+        </span>
+      </button>
+
+      <!-- DOT 02: TOP-RIGHT — AI DEVELOPER ADVOCATE -->
+      <button type="button" class="orb-node" data-id="devrel" data-aura="stars" aria-label="Open AI Developer Advocate portfolio">
+        <span class="orb-aura-ring" aria-hidden="true"></span>
+        <span class="orb-aura-ring orb-aura-ring--outer" aria-hidden="true"></span>
+
+        <span class="orb-circle">
+          <span class="orb-obsidian-core orb-obsidian-core--slate" aria-hidden="true"></span>
+          <span class="orb-sheen-sweep" aria-hidden="true"></span>
+
+          <!-- Animated Monochrome Emblem 02: Articulated Cyber-Sentinel + Broadcast Signal Waves -->
+          <span class="orb-emblem" aria-hidden="true">
+            <svg class="emblem-svg emblem-svg--sentinel" viewBox="0 0 100 100" fill="none">
+              <path class="sentinel-arc sentinel-arc--left" d="M 19 36 A 34 34 0 0 0 19 64" stroke="rgba(245,245,247,0.55)" stroke-width="1.6" stroke-linecap="round" />
+              <path class="sentinel-arc sentinel-arc--right" d="M 81 36 A 34 34 0 0 1 81 64" stroke="rgba(245,245,247,0.55)" stroke-width="1.6" stroke-linecap="round" />
+              <circle class="sentinel-wave" cx="50" cy="50" r="35" stroke="rgba(245,245,247,0.22)" stroke-width="1.1" />
+
+              <g class="sentinel-head">
+                <path
+                  d="M 50 77.5
+                     C 36.2 71.8, 25.8 62.2, 25.8 52.2
+                     C 25.8 48.2, 27.6 45.2, 30.2 42.8
+                     C 26.2 34.8, 25.2 24.8, 28.4 22.0
+                     C 31.4 19.5, 40.4 25.0, 45.2 31.8
+                     Q 50 30.2 54.8 31.8
+                     C 59.6 25.0, 68.6 19.5, 71.6 22.0
+                     C 74.8 24.8, 73.8 34.8, 69.8 42.8
+                     C 72.4 45.2, 74.2 48.2, 74.2 52.2
+                     C 74.2 62.2, 63.8 71.8, 50 77.5 Z"
+                  fill="#FFFFFF"
+                />
+                <g class="sentinel-optics">
+                  <path class="sentinel-eye" d="M 33.6 45.2 C 40.8 47.4, 45.8 53.2, 47.6 60.8 C 39.6 61.8, 32.8 56.8, 33.6 45.2 Z" fill="#0D0D12" />
+                  <path class="sentinel-eye" d="M 66.4 45.2 C 59.2 47.4, 54.2 53.2, 52.4 60.8 C 60.4 61.8, 67.2 56.8, 66.4 45.2 Z" fill="#0D0D12" />
+                  <circle class="sentinel-pupil" cx="40.5" cy="54.2" r="1.7" fill="#FFFFFF" />
+                  <circle class="sentinel-pupil" cx="59.5" cy="54.2" r="1.7" fill="#FFFFFF" />
+                </g>
+              </g>
+            </svg>
+          </span>
+
+          <span class="orb-specular" aria-hidden="true"></span>
+          <span class="orb-glass-rim" aria-hidden="true"></span>
+        </span>
+
+        <span class="orb-label-wrap">
+          <span class="orb-kicker">02 · DEVREL &amp; COMMUNITY</span>
+          <span class="orb-heading">AI Developer Advocate</span>
+          <span class="orb-sub">~860K+ Tutorial Views · 265K Claude Code · 5 OSS Tools</span>
+        </span>
+      </button>
+
+      <!-- DOT 03: BOTTOM-CENTER — AI CREATIVE TECHNOLOGIES -->
+      <button type="button" class="orb-node" data-id="creative-tech" data-aura="plasma" aria-label="Open AI Creative Technologies portfolio">
+        <span class="orb-aura-ring" aria-hidden="true"></span>
+        <span class="orb-aura-ring orb-aura-ring--outer" aria-hidden="true"></span>
+
+        <span class="orb-circle">
+          <span class="orb-obsidian-core" aria-hidden="true"></span>
+          <span class="orb-sheen-sweep" aria-hidden="true"></span>
+
+          <!-- Animated Monochrome Emblem 03: Counter-Shearing Sliced Planet, Orbit Ring & Streaking Craft -->
+          <span class="orb-emblem" aria-hidden="true">
+            <svg class="emblem-svg emblem-svg--trajectory" viewBox="0 0 100 100" fill="none">
+              <defs>
+                <linearGradient id="thrustBeam" x1="15" y1="71" x2="78" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F5F5F7" stop-opacity="0" />
+                  <stop offset="45%" stop-color="#F5F5F7" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+                </linearGradient>
+              </defs>
+              <ellipse class="planet-orbit-ring" cx="50" cy="52" rx="37" ry="13" transform="rotate(-31 50 52)" stroke="rgba(245,245,247,0.24)" stroke-width="1.15" stroke-dasharray="22 10" />
+
+              <g class="trajectory-mark">
+                <path
+                  class="planet-cap"
+                  d="M 62.8 38.8
+                     A 22.8 22.8 0 0 0 26.8 51.6
+                     C 26.8 56.6, 31.8 57.6, 38.2 54.0
+                     L 62.8 38.8 Z"
+                  fill="#FFFFFF"
+                />
+                <path
+                  class="planet-wake"
+                  d="M 18.5 68.2
+                     L 71.8 36.4
+                     L 66.6 42.0
+                     A 22.8 22.8 0 0 1 49.4 74.8
+                     C 58.2 70.6, 60.2 60.4, 52.8 57.8
+                     C 45.4 55.2, 31.8 62.4, 18.5 68.2 Z"
+                  fill="#FFFFFF"
+                />
+                <line class="trajectory-streak" x1="18" y1="66.2" x2="74.5" y2="31.8" stroke="url(#thrustBeam)" stroke-width="2.1" stroke-linecap="round" />
+                <line class="trajectory-streak trajectory-streak--2" x1="25" y1="64.5" x2="70.5" y2="36.8" stroke="url(#thrustBeam)" stroke-width="1.2" stroke-linecap="round" />
+                <g class="trajectory-craft">
+                  <path
+                    d="M 85.5 26.4
+                       L 72.2 28.6
+                       L 76.4 32.1
+                       L 77.9 38.6
+                       L 85.5 26.4 Z"
+                    fill="#FFFFFF"
+                  />
+                </g>
+              </g>
+            </svg>
+          </span>
+
+          <span class="orb-specular" aria-hidden="true"></span>
+          <span class="orb-glass-rim" aria-hidden="true"></span>
+        </span>
+
+        <span class="orb-label-wrap">
+          <span class="orb-kicker">03 · CODE CINEMA &amp; SYSTEMS</span>
+          <span class="orb-heading">AI Creative Technologies</span>
+          <span class="orb-sub">60fps Code Cinema · 10-Channel Content OS · 3D Worlds</span>
+        </span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== 60FPS DIMENSIONAL WARP & SHOCKWAVE VEIL ==================== -->
+  <canvas id="warp-canvas" class="warp-canvas" aria-hidden="true"></canvas>
+
+  <div id="iris-veil" class="iris-veil" aria-hidden="true">
+    <div id="shockwave-ring" class="shockwave-ring"></div>
+    <div id="convergence-flash" class="convergence-flash"></div>
+  </div>
+
+  <!-- ==================== ENTERED PORTFOLIO ECOSYSTEM LAYER (DEDICATED TOP 3-WEB SWITCHER + FRAMES) ==================== -->
+  <section id="portal-layer" class="portal-layer" aria-label="Entered portfolio world">
+    <!-- DEDICATED NON-OVERLAPPING TOP ECOSYSTEM BAR: ZERO CONFUSION WHEN INSIDE ANY WEB! -->
+    <nav id="triad-topbar" class="triad-topbar" aria-label="Switch between Kimsang Silalahi's 3 portfolios">
+      <div class="topbar-left">
+        <button type="button" id="dock-back" class="topbar-hub-btn" title="Return to 3 Dots Hub (Esc)">
+          <span class="triad-mini-icon" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span>3 Dots Hub</span>
+        </button>
+
+        <button type="button" id="dock-history-back" class="topbar-prev-btn" title="Back to previous view" aria-label="Back to previous view">
+          ← Back
+        </button>
+      </div>
+
+      <div class="topbar-center" role="group" aria-label="3 Connected Discipline Portfolios">
+        <span class="topbar-kicker">3 PORTFOLIOS:</span>
+
+        <button type="button" class="world-switch-btn" data-target="applied-ai">
+          <span class="ws-num">01</span>
+          <span class="ws-full">AI Engineer</span>
+          <span class="ws-short">AI Eng</span>
+        </button>
+
+        <button type="button" class="world-switch-btn" data-target="devrel">
+          <span class="ws-num">02</span>
+          <span class="ws-full">AI Developer Advocate</span>
+          <span class="ws-short">DevRel</span>
+        </button>
+
+        <button type="button" class="world-switch-btn" data-target="creative-tech">
+          <span class="ws-num">03</span>
+          <span class="ws-full">AI Creative Technologies</span>
+          <span class="ws-short">Creative</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <a id="dock-ext" class="topbar-ext" href="https://kimsang-applied-ai.vercel.app" target="_blank" rel="noopener">Standalone ↗</a>
+      </div>
+    </nav>
+
+    <div class="frames-stage">
+      <iframe id="frame-applied-ai" class="world-frame" title="AI Engineer World"></iframe>
+      <iframe id="frame-devrel" class="world-frame" title="AI Developer Advocate World"></iframe>
+      <iframe id="frame-creative-tech" class="world-frame" title="AI Creative Technologies World"></iframe>
+    </div>
+  </section>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>

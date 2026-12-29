@@ -1,45 +1,25 @@
-node_modules
-.next
-out
+# Dependencies & local env
+/node_modules/
+/.vercel/
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.vercel
+.env.*
 
-# Antigravity IDE agent config
-.agents/
+# Editor & agent local metadata
+/.agents/
+/.zed/
+/.antigravityignore
 
-# Unused / archive assets (not shown in the web)
-public/_unused/
-public/*.glb
-public/chess_set*.glb
-public/neural_networks*.glb
-public/great_mountain.glb
-
-# Personal files not part of the portfolio site
-Kimsang_Silalahi_CV.pdf
-Kimsang_Silalahi_CV_2026_Final.docx
-CV.MD
-*.pdf
-!develop-cinematic-3d-portfolio/public/Kimsang_Silalahi_CV.pdf
-!porto gragas/public/Kimsang_Silalahi_CV.pdf
-
-# Duplicate / unused hero variants
-public/hero\ -\ Copy*.png
-public/hero\ -\ Copy\ -\ Copy.png
-
-# Generated output for the Vite portfolios (porto gragas is the one deployed)
-/develop-cinematic-3d-portfolio/dist/
-/porto gragas/dist/
-
-# Remotion reel beside the site: its own git repo, not part of this one
+# Previous portfolio backups & local-only archives (preserved on local disk & backup branches)
+/BACKUP_*/
+/porto gragas/
+/develop-cinematic-3d-portfolio/
 /porto-reel/
-
-# Local-only archives (not for GitHub)
+/portfolio-web/
 /arsip/
 /github arsip/
-/portfolio-web/
-/workspace-*/
-/.zed/
+/job-agent*/
+
+# Root-only personal archives (does NOT ignore worlds/**/assets/*.mp4 or worlds/**/docs/*.pdf)
+/*.zip
+/*.mp4
+/*.pdf

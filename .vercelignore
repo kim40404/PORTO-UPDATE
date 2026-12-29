@@ -1,18 +1,15 @@
-arsip
-arsip/**
-github arsip
-github arsip/**
-develop-cinematic-3d-portfolio
-develop-cinematic-3d-portfolio/**
-porto-reel
-porto-reel/**
-job-agent*
-job-agent*/**
-portfolio-web
-portfolio-web/**
-BACKUP_ORIGINAL_2026-12-29
-BACKUP_ORIGINAL_2026-12-29/**
-node_modules
-**/node_modules
-*.mp4
-*.zip
+/node_modules
+/.agents
+/.zed
+/.antigravityignore
+/BACKUP_*
+/porto gragas
+/develop-cinematic-3d-portfolio
+/porto-reel
+/portfolio-web
+/arsip
+/github arsip
+/job-agent*
+/*.zip
+/*.mp4
+/*.pdf

@@ -1,0 +1,27 @@
+# Kimsang Silalahi — AI Developer Advocate & DX Engineer (Complete Dossier · llms.txt)
+> AI Developer Advocate, Open-Source MCP Author, and Technical Educator (~860,000+ organic tutorial views, 7,077+ LinkedIn followers, 5 zero-dependency npm/MCP packages, classroom teaching at KBRI Malaysia, bilingual in English C1 Advanced & Native Indonesian).
+
+- Location: Medan, North Sumatra, Indonesia (UTC+7 · Remote Worldwide)
+- Contact: kimsilalahi@gmail.com | +62 812-4689-4985
+- DevRel Portfolio: https://kimsang-devrel.vercel.app
+- 5-Package DX Workbench: https://kimsang-agent-suite.vercel.app
+- TikTok Educator Channel (~860K+ Views · 30+ 60fps Films): https://www.tiktok.com/@fable6_
+- LinkedIn (7,077+ Followers · Technical Articles): https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/
+- DEV.to: https://dev.to/kimsang766
+- GitHub: https://github.com/kim40404
+- Hugging Face (2,100+ Dataset Downloads): https://huggingface.co/Kimsang766
+
+## Developer Advocacy, Teaching & Engineering Track Record
+1. AI Developer Educator & Open-Source MCP Author (@fable6_ & GitHub, Sep 2026 – Present): Built a 60fps code-rendered video studio (30+ finished -14 LUFS technical films, ~860K+ views, 265.4K Claude Code guide, 459K top AI explainer, 23.8K+ BangunWeb partner API walkthrough) and published 5 zero-dep npm/MCP tools with 4-persona <30s onboarding (agentwall, prove-it, api-anything, qa-anything, remake-anything).
+2. AI Engineer Intern — FlyRank AI (Jul – Aug 2026, Remote): Authored documented ~79M-row DuckDB search ML starter repo (Precision@50: 0.24 -> 0.74) & Claude workflows (-80% drafting time). Verified Cert: https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang
+3. Classroom Teacher & Digital Literacy Fellow — KBRI Kuala Lumpur & INTI International University Malaysia (Oct 2023 – Jan 2024): Taught full-time classroom lessons at Sanggar Bimbingan KBRI Malaysia, led rural Malaysia digital literacy outreach, and facilitated cross-cultural tech workshops with INTI University students (Featured by USU International Affairs Office: https://iao.usu.ac.id/id/berita/mahasiswa-usu-berpartisipasi-dalam-program-kemanusiaan-di-malaysia).
+4. Hackathon Team Leader (Decodream) & Frontend Specialist (CareerVerse) — ICP HUB Indonesia (Feb – Sep 2025): Led 3-person team on Hackathon 11 (Motoko + AI APIs, 100% deadline adherence) and built CareerVerse on DoraHacks (-40% load time).
+5. Staff Digital Trainer, Web & PR Media Intern — Kemenkumham RI North Sumatra (Jul – Aug 2024): Delivered live software training for staff, built internship guide website, produced promo videos, and automated legal documents (-60% manual work).
+6. Open Data, Articles & Academic Foundation: Published 1,182-pair ID-EN Agentic AI Dataset (2,100+ HF downloads); authored "#BuildInPublic: Building an AI Web App in <24h for 120+ Users at $0 Budget"; presented PyTorch Conditional GAN + D3.js analytics to local football clubs; Certified Web Programmer (KEMNAKER RI, 260h); B.Sc. Computer Science Cum Laude (GPA 3.78/4.00, USU, led 25 volunteers across 500+ & 300+ attendee events).
+
+## Verified Certifications (18 Official Credentials)
+- EF SET English C1 Advanced (62/100 · IELTS 6.5–7.5 equivalent: https://cert.efset.org/en/SNNQEs)
+- Anthropic Academy (18/18 Courses, May 2026): Claude Code in Action (hfxf4vqwwny6), Model Context Protocol (kv9cdruvd4tx), Building with the Claude API (s9jnie5shj2h), Agent Skills & Subagents (v5p2x5rdnm3i), AI Fluency for Educators (+13 more)
+- Microsoft AI Skills Fest 2026 (Credly: 790af1fc-467a-4afe-ae5d-93e3fbafb13e)
+- FlyRank AI Fluency & AI Marketing (FR-D11-587CF-10A70 & FR-D11-AAA90-C5964)
+- OJK Institute KARISMA Scientific Research (05/Karisma/OJKI-IV/2023), KEMNAKER Web Programmer (260h), ICP HUB Hackathon 11, Kemenkumham RI (W.2-UM.01.01-26248), Kampus Merdeka MRPTNI, AWS AI, 8 Dicoding & 4 Udemy ML/DS/Web Bootcamps.

@@ -1,0 +1,32 @@
+# Kimsang Silalahi — Triad 3-Discipline Portfolio Ecosystem (llms.txt)
+> Applied AI Engineer, AI Developer Advocate, and AI Creative Technologist building sub-millisecond coding-agent guardrails (0.06 ms), statistical git-worktree A/B evaluation harnesses, ~79M-row search ranking pipelines, ~860K+ view technical developer education, and 60fps code-rendered motion cinema.
+
+- Primary Hub: https://kimsilalahi.vercel.app
+- Location: Medan, North Sumatra, Indonesia (UTC+7 · Open to Remote, Hybrid & On-site Worldwide)
+- Email: kimsilalahi@gmail.com | Phone: +62 812-4689-4985
+- GitHub: https://github.com/kim40404
+- LinkedIn (7,077+ Followers · 500+ Connections): https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/
+- Hugging Face (2,100+ Dataset Downloads): https://huggingface.co/Kimsang766
+- TikTok Technical Channel (~860K+ Views): https://www.tiktok.com/@fable6_
+- Live 5-Tool Agent Workbench: https://kimsang-agent-suite.vercel.app
+
+## 3 Dedicated Discipline Portals
+1. **01 · AI Engineer** (`/#ai-engineer` · `/worlds/applied-ai/` · https://kimsang-applied-ai.vercel.app)
+   - Focus: Sub-millisecond MCP security firewall (`agentwall-cli`, 0.06 ms), statistical git-worktree A/B harness (`prove-it-cli`), OpenAPI/MCP codegen (`api-anything-cli`), ~79M-row DuckDB search ranking (`Precision@50: 0.24 -> 0.74`), FastAPI/LiteLLM GEO auditing (`CiteReady`), MLOps, Conditional GANs, and ESP32 IoT edge ML.
+   - Machine-readable files: `/worlds/applied-ai/llms.txt`, `/worlds/applied-ai/resume.json`
+   - Portfolio PDF & Deck: `/worlds/applied-ai/docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf`, `/worlds/applied-ai/docs/Kimsang_Silalahi_Deck_Applied_AI_Engineer.pdf`
+
+2. **02 · AI Developer Advocate** (`/#ai-developer-advocate` · `/worlds/devrel/` · https://kimsang-devrel.vercel.app)
+   - Focus: ~860K+ organic short-form technical video views (top episodes 459K & 265K Claude Code + MCP walkthrough), 7,077+ LinkedIn followers, 5 zero-dependency npm CLIs & MCP tools, 2,100+ Hugging Face downloads, full-time classroom teaching at Sanggar Bimbingan KBRI Malaysia (INTI University mobility), and bilingual (EN C1 / ID) developer enablement.
+   - Machine-readable files: `/worlds/devrel/llms.txt`, `/worlds/devrel/resume.json`
+   - Portfolio PDF & Deck: `/worlds/devrel/docs/Kimsang_Silalahi_Portfolio_AI_Developer_Advocate.pdf`, `/worlds/devrel/docs/Kimsang_Silalahi_Deck_AI_Developer_Advocate.pdf`
+
+3. **03 · AI Creative Technologies** (`/#ai-creative-technologies` · `/worlds/creative-tech/` · https://kimsang-creative-tech.vercel.app)
+   - Focus: Deterministic 60fps `-14 LUFS` code-driven motion studio (Remotion, HyperFrames, GSAP, FFmpeg; 30+ finished films), Content OS 10-platform AI publishing pipeline with Telegram human maker-checker approval, `remake-anything` 6-axis Playwright visual scorer, and Roblox Lua 3D worlds (`BEST OUTFITS` & `GUNUNG GILA`, 1,000+ DAU).
+   - Machine-readable files: `/worlds/creative-tech/llms.txt`, `/worlds/creative-tech/resume.json`
+   - Portfolio PDF & Deck: `/worlds/creative-tech/docs/Kimsang_Silalahi_Portfolio_AI_Creative_Technologist.pdf`, `/worlds/creative-tech/docs/Kimsang_Silalahi_Deck_AI_Creative_Technologist.pdf`
+
+## Education & Verified Credentials
+- **B.Sc. Computer Science** — Universitas Sumatera Utara (2021–2025), GPA **3.78/4.00 (Cum Laude)**
+- **MBKM International Student Mobility** — INTI International University, Malaysia & KBRI Malaysia (2023–2024)
+- **18 Verified Credentials**: Anthropic Academy (18/18 courses incl. Claude Code in Action, MCP, Claude API, Agent Skills & Subagents), FlyRank AI Fluency & AI Marketing, Microsoft AI Skills Fest 2026, EF SET English C1 Advanced (62/100), KEMNAKER RI Web Programmer (260h), ICP HUB Hackathon 11 Team Leader, Kemenkumham RI, OJK Institute KARISMA Research, AWS AI Academy, Dicoding, and Udemy.

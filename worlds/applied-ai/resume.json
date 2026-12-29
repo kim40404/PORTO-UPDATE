@@ -1,0 +1,136 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Kimsang Silalahi",
+    "label": "Applied AI Engineer · AI Agents, MCP Infrastructure, Search Ranking ML & MLOps",
+    "email": "kimsilalahi@gmail.com",
+    "phone": "+62 812-4689-4985",
+    "url": "https://kimsang-applied-ai.vercel.app",
+    "summary": "Applied AI Engineer (B.Sc. Computer Science Cum Laude 3.78, Anthropic Academy 18/18) building sub-millisecond coding-agent firewalls (0.06 ms), statistical git-worktree A/B evaluation harnesses, out-of-core ~79M-row DuckDB search ranking pipelines (Precision@50 0.24 -> 0.74), and resilient FastAPI/Next.js LLM applications.",
+    "location": {
+      "city": "Medan",
+      "region": "North Sumatra",
+      "countryCode": "ID"
+    },
+    "profiles": [
+      { "network": "GitHub", "username": "kim40404", "url": "https://github.com/kim40404" },
+      { "network": "LinkedIn", "username": "kimsang-silalahi-3a8b13308 (7,077+ followers)", "url": "https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" },
+      { "network": "Hugging Face", "username": "Kimsang766", "url": "https://huggingface.co/Kimsang766" },
+      { "network": "TikTok", "username": "@fable6_", "url": "https://www.tiktok.com/@fable6_" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Open-Source & @fable6_ Studio",
+      "position": "Founder, AI Agent Infrastructure Author & Creative Technologist",
+      "startDate": "2026-09",
+      "highlights": [
+        "Published 5 zero-dependency npm CLIs & stdio MCP servers (agentwall-cli, prove-it-cli, api-anything-cli, qa-anything, remake-anything; 104 cross-OS tests).",
+        "Built Content OS publishing to 10 platforms behind Telegram human maker-checker approval (~860K+ views, 30+ code-rendered 60fps -14 LUFS films) and an autonomous Playwright + Groq Job Agent (694 roles scored at $0)."
+      ]
+    },
+    {
+      "name": "FlyRank AI",
+      "position": "AI Engineer Intern",
+      "startDate": "2026-07",
+      "endDate": "2026-08",
+      "highlights": [
+        "Engineered out-of-core DuckDB search refresh ranking across ~79M anonymized Google Search rows with strict client-holdout splits, lifting Precision@50 from 0.24 to 0.74 (~3x).",
+        "Designed structured Claude LLM workflows cutting data-report-to-content drafting time by over 80%."
+      ]
+    },
+    {
+      "name": "Exstore.id",
+      "position": "Game & Lua Systems Developer (BEST OUTFITS & GUNUNG GILA)",
+      "startDate": "2025-11",
+      "endDate": "2026-01",
+      "highlights": [
+        "Implemented core Lua gameplay mechanics, 3D virtual mall navigation, backend integration, and server stability for 1,000+ daily active players."
+      ]
+    },
+    {
+      "name": "Kementerian Ketenagakerjaan RI (KEMNAKER)",
+      "position": "Certified Web Programmer (260-Hour Program)",
+      "startDate": "2025-10",
+      "endDate": "2025-10",
+      "highlights": [
+        "Completed 260-hour industry-standard SDLC program and deployed a full-stack CRUD Task Management System (JavaScript, PHP, MySQL, HTML5/CSS3)."
+      ]
+    },
+    {
+      "name": "ICP HUB Indonesia",
+      "position": "Frontend Engineer (Hackathon 16: CareerVerse) & Team Leader (Hackathon 11: Decodream)",
+      "startDate": "2025-02",
+      "endDate": "2025-09",
+      "highlights": [
+        "Built React/TypeScript/WebSocket/GraphQL job marketplace cutting initial load time by 40% (CareerVerse); led 3-person team developing Motoko smart contracts & AI dream analysis APIs with 100% deadline adherence (Decodream)."
+      ]
+    },
+    {
+      "name": "Independent AI & ML Systems",
+      "position": "AI, ML & Full-Stack Engineer",
+      "startDate": "2024-08",
+      "endDate": "2026-06",
+      "highlights": [
+        "Shipped CiteReady (FastAPI + LiteLLM + $0 Ollama GEO auditor), LolosPCPM (120+ users in <24h at $0 budget w/ DB token quotas), Telco Churn MLOps (XGBoost/CoxPH/SHAP/Grafana), EPL Conditional GAN (PyTorch + D3.js), BeeMy ESP32 IoT K-NN (92% accuracy), 245-player K-Means/DBSCAN analytics, and 1,182-pair HF Agentic Dataset (2,100+ downloads)."
+      ]
+    },
+    {
+      "name": "Kementerian Hukum dan HAM RI (Kemenkumham North Sumatra)",
+      "position": "Software, PR & Digital Automation Intern",
+      "startDate": "2024-07",
+      "endDate": "2024-08",
+      "highlights": [
+        "Built CodeIgniter4/PHP and Word legal document automation tools reducing manual processing by 60%, digitized archival records, developed web portals, edited promo videos, and trained staff."
+      ]
+    },
+    {
+      "name": "Kampus Merdeka & INTI International University Malaysia",
+      "position": "International Student Mobility & Teaching Fellow (KBRI Malaysia)",
+      "startDate": "2023-10",
+      "endDate": "2024-01",
+      "highlights": [
+        "Taught full-time at Sanggar Bimbingan KBRI Malaysia, led cross-cultural digital literacy workshops with INTI University students, and compiled official Kampus Merdeka completion reports."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universitas Sumatera Utara",
+      "area": "Computer Science",
+      "studyType": "B.Sc.",
+      "startDate": "2021-08",
+      "endDate": "2025-08",
+      "score": "3.78/4.00 (Cum Laude)"
+    },
+    {
+      "institution": "INTI International University, Malaysia",
+      "area": "MBKM International Student Mobility — Technology & Cross-Cultural Digital Literacy",
+      "studyType": "Exchange",
+      "startDate": "2023-10",
+      "endDate": "2024-01"
+    }
+  ],
+  "certificates": [
+    { "name": "FlyRank AI Internship — AI Fluency & AI Marketing", "issuer": "FlyRank AI", "date": "2026-09", "url": "https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang" },
+    { "name": "Microsoft AI Skills Fest 2026", "issuer": "Microsoft", "date": "2026-06", "url": "https://www.credly.com/badges/790af1fc-467a-4afe-ae5d-93e3fbafb13e/linked_in_profile" },
+    { "name": "Claude Code in Action (Anthropic Academy 18/18)", "issuer": "Anthropic", "date": "2026-05", "url": "https://verify.skilljar.com/c/hfxf4vqwwny6" },
+    { "name": "Introduction to Model Context Protocol (MCP)", "issuer": "Anthropic", "date": "2026-05", "url": "https://verify.skilljar.com/c/kv9cdruvd4tx" },
+    { "name": "Building with the Claude API", "issuer": "Anthropic", "date": "2026-05", "url": "https://verify.skilljar.com/c/s9jnie5shj2h" },
+    { "name": "Introduction to Agent Skills & Subagents", "issuer": "Anthropic", "date": "2026-05", "url": "https://verify.skilljar.com/c/v5p2x5rdnm3i" },
+    { "name": "EF SET English Certificate 62/100 (C1 Advanced)", "issuer": "EF SET", "date": "2026-04", "url": "https://cert.efset.org/en/SNNQEs" },
+    { "name": "Certified Junior Web Programmer (260 Hours)", "issuer": "Kementerian Ketenagakerjaan RI", "date": "2025-10" },
+    { "name": "Hackathon 11 — Decodream (Team Leader)", "issuer": "ICP HUB Indonesia", "date": "2025-03" },
+    { "name": "Official Internship Certificate (W.2-UM.01.01-26248)", "issuer": "Kemenkumham RI", "date": "2024-08", "url": "https://sumaker.kemenkumham.go.id/qrcode/read/s/55/d82129f30e6eac95d9ee7b6d843f575c3db620f1/15253813" },
+    { "name": "Karya Riset Ilmiah OJK Institute (05/Karisma/OJKI-IV/2023)", "issuer": "Otoritas Jasa Keuangan", "date": "2023-10" }
+  ],
+  "skills": [
+    { "name": "LLM, Agents & MCP", "keywords": ["Claude API", "Claude Code Hooks", "Stdio MCP", "Subagent Orchestration", "RAG", "LiteLLM", "Ollama", "Groq"] },
+    { "name": "Machine Learning & Data", "keywords": ["Python", "PyTorch", "Conditional GANs", "XGBoost", "CoxPH", "SHAP", "K-NN", "K-Means", "DBSCAN", "DuckDB (~79M rows)", "Polars", "Pandas"] },
+    { "name": "MLOps, QA & Full-Stack", "keywords": ["FastAPI", "TypeScript", "Next.js 15", "React", "Docker", "MLflow", "Prometheus", "Grafana", "Playwright", "PostgreSQL", "Supabase", "GraphQL", "WebSocket", "ESP32 IoT"] }
+  ],
+  "languages": [
+    { "language": "Indonesian", "fluency": "Native" },
+    { "language": "English", "fluency": "C1 Advanced (EF SET 62/100)" }
+  ]
+}

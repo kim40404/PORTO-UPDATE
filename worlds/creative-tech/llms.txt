@@ -1,0 +1,22 @@
+# Kimsang Silalahi — AI Creative Technologist (Complete Studio & LinkedIn Dossier · llms.txt)
+> AI Creative Technologist building a programmatic 60fps H.264 (-14 LUFS) motion studio (30+ finished films, ~860,000+ organic views), Content OS (10 platforms behind Telegram human approval), perceptual video-to-Remotion compilers, interactive Next.js/D3.js UIs, and 1,000+ DAU 3D virtual worlds.
+
+- Location: Medan, North Sumatra, Indonesia (UTC+7 · Remote Worldwide)
+- Contact: kimsilalahi@gmail.com | +62 812-4689-4985
+- Creative Tech Portfolio: https://kimsang-creative-tech.vercel.app
+- TikTok Studio (~860K+ Views · 49.7K+ Likes · 30+ 60fps Films): https://www.tiktok.com/@fable6_
+- HiJob 100% Verified Creative Profile: https://hijob.work/en/cv/kimsang-silalahi-NDg5ODctYmIzNGNiYzc
+- LinkedIn (7,077+ Followers): https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/
+- Live 3D Roblox Worlds (Exstore.id · 1,000+ DAU):
+  - BEST OUTFITS (3D Virtual Shopping Mall): https://www.roblox.com/games/84788261183961/BEST-OUTFITS
+  - GUNUNG GILA (Progressive Mountain Climbing Game): https://www.roblox.com/games/89937206445659/GUNUNG-GILA
+- Open-Source Creative Tooling: https://github.com/kim40404/remake-anything
+
+## Creative, 3D & Interactive Career Track
+1. Founder & Creative Lead — Code-Based Motion Studio, Content OS & @fable6_ (Sep 2026 – Present): Built headless Chromium + Remotion 60fps H.264 (-14 LUFS) studio with word-by-word ElevenLabs voice sync & beat-grid synthesized foley (30+ finished films, ~860K+ views, 459K top film, 265K Claude Code film, 23.8K+ BangunWeb client film); engineered Content OS publishing across 10 platforms behind Telegram maker-checker approval.
+2. AI Marketing & Content Systems Intern — FlyRank AI (Jul – Aug 2026, Remote): Built Claude editorial pipelines turning analytical data reports into channel-native content (-80% drafting time). Verified AI Marketing & Fluency credentials: FR-D11-AAA90-C5964 & FR-D11-587CF-10A70.
+3. 3D Environment & Game Developer — Exstore.id (Nov 2025 – Jan 2026): Designed 3D store interiors, lighting & spatial UX for "BEST OUTFITS" virtual mall and Lua obstacle/reward systems for "GUNUNG GILA" (1,000+ DAU).
+4. Frontend UI Specialist (CareerVerse) & Creative AI Team Lead (Decodream) — ICP HUB Indonesia (Feb – Sep 2025): Cut UI load time by 40% (React/TS/Tailwind) and led 3-person team integrating AI dream analysis & generative imagery.
+5. Interactive Web, Data Viz & Certified Developer (2024 – 2026): Designed CiteReady (Next.js 15 + Framer Motion), GrowMate, LolosPCPM (120+ users in <24h at $0), EPL D3.js Tactical Pitch, BeeMy dashboard, and completed 260h KEMNAKER Certified Web Programmer program.
+6. Promo Video, Web & Digital Media Intern — Kemenkumham RI North Sumatra (Jul – Aug 2024): Directed & edited departmental promo videos, built internship web portal, and automated legal document workflows (-60% manual work).
+7. Education: B.Sc. Computer Science Cum Laude (GPA 3.78/4.00) — Universitas Sumatera Utara (USU, UI/UX Design & Game Development certified) + INTI International University Malaysia MBKM Mobility.

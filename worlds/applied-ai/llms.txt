@@ -1,0 +1,35 @@
+# Kimsang Silalahi — Applied AI Engineer (Complete Profile & LinkedIn Dossier · llms.txt)
+> Applied AI Engineer building sub-millisecond coding-agent guardrails (0.06 ms), statistical git-worktree A/B evaluation harnesses, out-of-core ~79M-row DuckDB search ranking pipelines, Conditional GANs, IoT edge classifiers, and resilient LLM applications.
+
+- Location: Medan, North Sumatra, Indonesia (UTC+7 · Open to Remote, Hybrid & On-site Worldwide)
+- Contact: kimsilalahi@gmail.com | +62 812-4689-4985
+- Portfolio Ecosystem: https://kimsilalahi.vercel.app | https://kimsang-applied-ai.vercel.app
+- 5-Tool Live Agent Workbench: https://kimsang-agent-suite.vercel.app
+- GitHub: https://github.com/kim40404
+- LinkedIn (7,077+ Followers · 500+ Connections): https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/
+- Hugging Face (2,100+ Dataset Downloads): https://huggingface.co/Kimsang766
+- TikTok Technical Channel (~860K+ Views): https://www.tiktok.com/@fable6_
+
+## Education
+- B.Sc. Computer Science — Universitas Sumatera Utara (USU), Aug 2021 – Aug 2025, GPA 3.78/4.00 (Cum Laude). CS Student Association active contributor; Security Committee Lead (Imilkom Sport Competition, 500+ participants) & Consumption Lead (CS Anniversary, 300+ participants, -30% waste).
+- International Student Mobility (MBKM) — INTI International University, Malaysia (Oct 2023 – Jan 2024): Cross-cultural digital literacy workshops & full-time classroom teaching at Sanggar Bimbingan KBRI Malaysia.
+
+## Full Career & Engineering Timeline
+1. Founder & Open-Source AI Systems Author (Sep 2026 – Present): Authored 5 zero-dep npm & stdio MCP tools (agentwall-cli, prove-it-cli, api-anything-cli, qa-anything, remake-anything), Content OS (10 platforms behind Telegram HITL, 30+ 60fps -14 LUFS films, ~860K+ views), and Job Application AI Agent (Playwright + Groq scoring 694 listings >=80% threshold at $0).
+2. AI Engineer Intern — FlyRank AI (Jul – Aug 2026, Remote): ~79M-row Google Search refresh ranking in DuckDB with strict client-holdout validation (Precision@50: 0.24 -> 0.74, ~3x lift); Claude workflows cutting drafting time by >80%.
+3. Game & Lua Systems Developer — Exstore.id (Nov 2025 – Jan 2026): Engineered "BEST OUTFITS" 3D virtual mall & "GUNUNG GILA" mountain-climbing mechanics in Lua with backend SDK integration (1,000+ DAU).
+4. Certified Web Programmer — Kementerian Ketenagakerjaan RI / KEMNAKER (Oct 2025): 260-hour certified full-stack SDLC training; built & deployed CRUD Task Management System (JS, PHP, MySQL).
+5. Frontend Developer (CareerVerse, Hackathon 16) & Team Leader (Decodream, Hackathon 11) — ICP HUB Indonesia (Feb – Sep 2025): Cut initial load time by 40% via React/TS/WebSocket/GraphQL on CareerVerse; led 3-person team writing Motoko smart contracts & AI APIs on Decodream (100% deadline adherence).
+6. Independent AI, ML & Data Engineer (Aug 2024 – Jun 2026): Shipped CiteReady (FastAPI + LiteLLM + $0 local Llama 3.1), LolosPCPM (120+ users in <24h at $0 budget w/ DB token quotas), Telco Churn MLOps (XGBoost + CoxPH + SHAP + MLflow + Docker + Grafana), EPL Passing Conditional GAN (PyTorch + D3.js: https://siahaanplaymaker.streamlit.app/), BeeMy ESP32 IoT K-NN Honey Classifier (92% accuracy: https://beemy-fe0b9.web.app/), 245-player Mobile Legends K-Means/DBSCAN analytics, and 1,182-pair ID-EN Agentic AI Dataset (2.1K+ HF downloads).
+7. Software & Digital Automation Intern — Kemenkumham RI North Sumatra (Jul – Aug 2024): Built CodeIgniter4/PHP & Word legal document automation (-60% manual work), digitized archives, built internship web portal, created promo videos, and trained staff.
+
+## Verified Certifications (18 Official Credentials)
+- FlyRank AI Internship — AI Fluency (FR-D11-587CF-10A70: https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang) & AI Marketing (FR-D11-AAA90-C5964)
+- Anthropic Academy (18/18 Official Courses, May 2026): Claude Code in Action (hfxf4vqwwny6), Introduction to MCP (kv9cdruvd4tx), Building with the Claude API (s9jnie5shj2h), Agent Skills & Subagents (v5p2x5rdnm3i) + 14 additional Anthropic courses
+- Microsoft AI Skills Fest 2026 (Credly: 790af1fc-467a-4afe-ae5d-93e3fbafb13e)
+- EF SET English Certificate — 62/100 C1 Advanced (https://cert.efset.org/en/SNNQEs)
+- KEMNAKER RI — Certified Junior Web Programmer (260 Hours, Oct 2025)
+- ICP HUB Indonesia — Hackathon 11 Decodream Team Leader (Mar 2025)
+- Kemenkumham RI — Official Internship Certificate (W.2-UM.01.01-26248)
+- Otoritas Jasa Keuangan (OJK Institute) — Karya Riset Ilmiah KARISMA (05/Karisma/OJKI-IV/2023)
+- Kampus Merdeka — MRPTNI Program (Dec 2023); AWS AI Academy; 8 Dicoding ML/MLOps Certificates; 4 Udemy ML/Data Science/Full-Stack Bootcamps; USU Game Development & UI/UX Design Certificates
