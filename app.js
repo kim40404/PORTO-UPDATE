@@ -55,11 +55,14 @@
     const BGM_VOL_WORLD = 0.11;
 
     if (hasHowler) {
+      // Prevent Howler v2.2.4 from unloading predecoded buffers on 48kHz Windows/Android soundcards & prevent 30s auto-suspend!
+      window.Howler._mobileUnloaded = true;
+      window.Howler.autoSuspend = false;
       window.Howler.autoUnlock = true;
       window.Howler.mute(!soundEnabled);
 
       sfxHowl = new window.Howl({
-        src: ["sfx-sprites.webm?v=17", "sfx-sprites.mp3?v=17"],
+        src: ["sfx-sprites.webm?v=18", "sfx-sprites.mp3?v=18"],
         preload: true,
         volume: 0.84,
         sprite: {
@@ -83,32 +86,22 @@
       });
 
       bgmHowl = new window.Howl({
-        src: ["ambient-calm.mp3?v=17"],
-        html5: true,
+        src: ["ambient-calm.mp3?v=18"],
+        html5: false,
         loop: true,
         preload: true,
         volume: BGM_VOL_HUB,
         onplay: function () {
           bgmPlaying = true;
-          markUnlocked();
-        },
-        onplayerror: function () {
-          bgmPlaying = false;
         }
       });
     }
 
     function isUnlocked() {
-      if (unlocked) return true;
-      if (hasHowler && window.Howler.ctx && window.Howler.ctx.state === "running") {
-        unlocked = true;
-        return true;
+      if (hasHowler && window.Howler.ctx) {
+        return window.Howler.ctx.state === "running";
       }
-      if (bgmPlaying) {
-        unlocked = true;
-        return true;
-      }
-      return false;
+      return unlocked;
     }
 
     function markUnlocked() {
@@ -434,7 +427,7 @@
   ) {
     try {
       const offscreen = canvas.transferControlToOffscreen();
-      triadWorker = new window.Worker("triad-worker.js?v=17");
+      triadWorker = new window.Worker("triad-worker.js?v=18");
       triadWorker.postMessage(
         {
           type: "init",
@@ -632,10 +625,10 @@
   updateAnchors();
   window.addEventListener("resize", updateAnchors, { passive: true });
 
-  // ==================== PILLAR 4: CROSS-ORIGIN OOPIF ISOLATION & LIFECYCLE ====================
+  // ==================== PILLAR 4: ORIGIN-AGENT-CLUSTER ISOLATED IFRAMES & LIFECYCLE ====================
   function resolveWorldIframeSrc(node) {
-    // On production *.vercel.app, load from dedicated Vercel subdomain so Chromium allocates a separate OS process (OOPIF)!
-    return isProdVercel ? node.cfg.oopifSrc : node.cfg.localSrc;
+    // Same-origin path + Origin-Agent-Cluster:?1 HTTP header avoids Electron <webview> OOPIF dark-navy child surface bug!
+    return node.cfg.localSrc;
   }
 
   function pauseIframeRuntime(node) {
@@ -742,18 +735,28 @@
     }
   });
 
-  // Pre-mount dormant OOPIF worlds quietly during the 000->100 opening gate (runs in separate OS processes!)
+  // Idle-time dormant pre-warm AFTER opening completes (never blocks initial window.onload tab spinner & never fires on hover!)
   let prewarmed = false;
   function scheduleDormantOopifPrewarm() {
     if (prewarmed) return;
     prewarmed = true;
-    const lowRam = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
+    const lowRam = isLowPower || (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
     if (lowRam) return;
-    nodes.forEach((n, idx) => {
-      setTimeout(() => {
-        ensureWorldLoaded(n);
-      }, 120 + idx * 360);
-    });
+    const runIdle = (idx) => {
+      if (idx >= nodes.length) return;
+      const launch = () => {
+        if (!hoveredNode && !transitioning) {
+          ensureWorldLoaded(nodes[idx]);
+        }
+        setTimeout(() => runIdle(idx + 1), 650);
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(launch, { timeout: 1800 });
+      } else {
+        setTimeout(launch, 500);
+      }
+    };
+    setTimeout(() => runIdle(0), 700);
   }
 
   // ==================== UNIFIED PURE CIRCULAR CURSOR + OOPIF HANDOFF ====================
@@ -1110,7 +1113,6 @@
     } else {
       window.history.replaceState({ view: "world", id: initialWorld.cfg.id }, "", "#" + initialWorld.cfg.slug);
     }
-    scheduleDormantOopifPrewarm();
     runBalancedOpeningLoader(initialWorld);
   })();
 
