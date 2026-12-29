@@ -20,14 +20,52 @@
     });
   }
 
-  // 1. Lenis + GSAP ScrollTrigger + Triad Zero-Idle-CPU Lifecycle
+  // 1. Lenis (Desktop fine pointer only; native 120Hz touch on mobile/iPad!) + Triad Zero-Idle-CPU Lifecycle
   const inIframe = window.parent && window.parent !== window;
+  const isCoarse = window.matchMedia("(pointer: coarse)").matches;
   let worldPaused = false;
   let triadMotionOn = !prefersReduced;
   const resumeCallbacks = [];
   let lenis = null;
 
-  if (typeof window.Lenis !== "undefined" && !prefersReduced) {
+  if (!inIframe) {
+    let sCtx = null, lastClickAt = 0;
+    const playUiTap = (isJump) => {
+      const nowMs = performance.now();
+      if (nowMs - lastClickAt < 42) return;
+      lastClickAt = nowMs;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sCtx) {
+        try { sCtx = new AC({ latencyHint: "interactive" }); } catch (_) { sCtx = new AC(); }
+      }
+      const fire = () => {
+        const t = sCtx.currentTime;
+        const o = sCtx.createOscillator();
+        const g = sCtx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(isJump ? 1040 : 920, t);
+        o.frequency.exponentialRampToValueAtTime(isJump ? 410 : 380, t + 0.036);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.095, t + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.046);
+        o.connect(g);
+        g.connect(sCtx.destination);
+        o.start(t);
+        o.stop(t + 0.05);
+      };
+      if (sCtx.state === "running") fire();
+      else sCtx.resume().then(fire).catch(() => {});
+    };
+    const onAct = (e) => {
+      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='tab'], summary");
+      if (hit) playUiTap(hit.hasAttribute("data-triad-jump"));
+    };
+    window.addEventListener("pointerdown", onAct, { capture: true, passive: true });
+    window.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") onAct(e); }, { capture: true });
+  }
+
+  if (typeof window.Lenis !== "undefined" && !prefersReduced && !isCoarse) {
     lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
     if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
       window.gsap.registerPlugin(window.ScrollTrigger);
@@ -144,26 +182,29 @@
     }
   }
 
-  // 2. Velocity Marquee (Suspends completely when iframe is hidden!)
+  // 2. Velocity Marquee (Zero forced layout reflows inside rAF!)
   const track = document.getElementById("ticker-track");
   if (track && !prefersReduced) {
     let x = 0;
     let marqueeRunning = false;
+    let cachedHalf = track.scrollWidth / 2;
+    window.addEventListener("resize", () => { cachedHalf = track.scrollWidth / 2; }, { passive: true });
     function step() {
       if (worldPaused) {
         marqueeRunning = false;
         return;
       }
       if (triadMotionOn) {
+        if (!cachedHalf) cachedHalf = track.scrollWidth / 2;
         const v = lenis ? Math.min(3.2, Math.abs(lenis.velocity || 0) * 0.04) : 0;
         x -= 0.6 + v;
-        const half = track.scrollWidth / 2;
-        if (half > 0 && Math.abs(x) >= half) x = 0;
-        track.style.transform = `translate3d(${x}px,0,0)`;
+        if (cachedHalf > 0 && Math.abs(x) >= cachedHalf) x = 0;
+        track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
       }
       requestAnimationFrame(step);
     }
     function startMarquee() {
+      cachedHalf = track.scrollWidth / 2;
       if (!marqueeRunning && !worldPaused) {
         marqueeRunning = true;
         requestAnimationFrame(step);
@@ -241,33 +282,45 @@
   if (waveCanvas) {
     const wctx = waveCanvas.getContext("2d");
     let wt = 0;
+    let waveW = 300;
+    let waveH = 60;
+    let waveInView = true;
     function resizeWave() {
       const r = waveCanvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.innerWidth < 768 ? 1.5 : 1.75, window.devicePixelRatio || 1);
-      waveCanvas.width = Math.max(1, Math.round(r.width * dpr));
-      waveCanvas.height = Math.max(1, Math.round(r.height * dpr));
+      waveW = Math.max(1, r.width);
+      waveH = Math.max(1, r.height);
+      const dpr = Math.min(window.innerWidth < 768 ? 1.25 : 1.5, window.devicePixelRatio || 1);
+      waveCanvas.width = Math.max(1, Math.round(waveW * dpr));
+      waveCanvas.height = Math.max(1, Math.round(waveH * dpr));
       wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeWave();
-    window.addEventListener("resize", resizeWave);
+    window.addEventListener("resize", resizeWave, { passive: true });
 
     let waveRunning = false;
+    if (typeof window.IntersectionObserver === "function") {
+      new IntersectionObserver((entries) => {
+        waveInView = Boolean(entries[0] && entries[0].isIntersecting);
+        if (waveInView && !waveRunning && !worldPaused) {
+          waveRunning = true;
+          requestAnimationFrame(drawWave);
+        }
+      }, { threshold: 0.02 }).observe(waveCanvas);
+    }
     function drawWave() {
-      if (worldPaused) {
+      if (worldPaused || !waveInView) {
         waveRunning = false;
         return;
       }
       if (triadMotionOn) wt += vid && !vid.paused ? 0.14 : 0.045;
-      const rw = waveCanvas.parentElement.clientWidth;
-      const rh = waveCanvas.parentElement.clientHeight;
-      wctx.clearRect(0, 0, rw, rh);
-      const bars = Math.floor(rw / 8);
+      wctx.clearRect(0, 0, waveW, waveH);
+      const bars = Math.floor(waveW / 8);
       for (let i = 0; i < bars; i++) {
         const amp = (Math.sin(i * 0.28 + wt) * 0.5 + 0.5) * (Math.cos(i * 0.11 - wt * 0.7) * 0.5 + 0.5);
-        const bh = Math.max(4, amp * (rh - 12));
+        const bh = Math.max(4, amp * (waveH - 12));
         wctx.fillStyle = i % 9 === 0 ? "#E2C064" : "#F5F5F7";
         wctx.globalAlpha = 0.4 + amp * 0.58;
-        wctx.fillRect(i * 8 + 4, (rh - bh) / 2, 3, bh);
+        wctx.fillRect(i * 8 + 4, (waveH - bh) / 2, 3, bh);
       }
       wctx.globalAlpha = 1;
       if (!prefersReduced) requestAnimationFrame(drawWave);
@@ -275,7 +328,7 @@
     }
     function startWave() {
       resizeWave();
-      if (!waveRunning && !worldPaused) {
+      if (!waveRunning && !worldPaused && waveInView) {
         waveRunning = true;
         drawWave();
       }

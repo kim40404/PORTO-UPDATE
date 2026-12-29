@@ -49,7 +49,10 @@ html, body {
 
 body.is-motion-paused *,
 body.is-motion-paused *::before,
-body.is-motion-paused *::after {
+body.is-motion-paused *::after,
+body.in-world-view .triad-stage *,
+body.in-world-view .triad-stage *::before,
+body.in-world-view .triad-stage *::after {
   animation-play-state: paused !important;
 }
 
@@ -89,28 +92,33 @@ a:focus-visible {
     align-items: center;
     justify-content: center;
     position: fixed;
-    top: -100px;
-    left: -100px;
+    top: 0;
+    left: 0;
     width: 24px;
     height: 24px;
+    margin-left: -12px;
+    margin-top: -12px;
     border-radius: 50%;
     border: 1.75px solid #FFFFFF;
-    background: rgba(255, 255, 255, 0.03);
-    mix-blend-mode: difference;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.58);
+    background: rgba(255, 255, 255, 0.04);
     pointer-events: none;
     z-index: 9999;
-    transform: translate3d(-50%, -50%, 0);
-    will-change: left, top, width, height;
+    transform: translate3d(-100px, -100px, 0);
+    will-change: transform, width, height;
     transition:
-      width 0.3s var(--e-dramatic),
-      height 0.3s var(--e-dramatic),
-      background-color 0.25s ease,
-      border-color 0.25s ease;
+      width 0.24s var(--e-dramatic),
+      height 0.24s var(--e-dramatic),
+      margin 0.24s var(--e-dramatic),
+      background-color 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .cursor-circle.is-interactive {
     width: 42px;
     height: 42px;
+    margin-left: -21px;
+    margin-top: -21px;
     background: rgba(255, 255, 255, 0.12);
   }
 
@@ -119,14 +127,18 @@ a:focus-visible {
   .cursor-circle[data-aura="plasma"] {
     width: 68px;
     height: 68px;
-    border-color: rgba(255, 255, 255, 0.42);
+    margin-left: -34px;
+    margin-top: -34px;
+    border-color: rgba(255, 255, 255, 0.48);
     background: rgba(255, 255, 255, 0.05);
   }
 
   .cursor-circle.is-down {
     width: 16px !important;
     height: 16px !important;
-    background: rgba(255, 255, 255, 0.65);
+    margin-left: -8px !important;
+    margin-top: -8px !important;
+    background: rgba(255, 255, 255, 0.72);
   }
 }
 
@@ -803,9 +815,9 @@ a:focus-visible {
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
-  clip-path: circle(0px at 50% 50%);
+  transform: translate3d(0, 0, 0) scale(1);
   background: var(--bg-abyss);
-  will-change: clip-path, opacity;
+  will-change: transform, opacity;
 }
 
 .portal-layer.is-active {
@@ -992,8 +1004,8 @@ a:focus-visible {
   visibility: hidden;
   pointer-events: none;
   z-index: 1;
-  transform: scale(1);
-  will-change: transform, opacity, clip-path;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: transform, opacity;
   background: var(--bg-abyss);
 }
 

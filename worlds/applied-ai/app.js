@@ -31,13 +31,52 @@
     }, 85);
   }
 
-  // 2. Lenis Smooth Scroll + GSAP ScrollTrigger Sync + Triad Zero-Idle-CPU Lifecycle
+  // 2. Lenis Smooth Scroll (Desktop fine pointer only; native 120Hz inertial touch on mobile/iPad!) + Triad Zero-Idle-CPU Lifecycle
   const inIframe = window.parent && window.parent !== window;
+  const isCoarse = window.matchMedia("(pointer: coarse)").matches;
   let worldPaused = false;
   let triadMotionOn = !prefersReduced;
   let lenis = null;
 
-  if (typeof window.Lenis !== "undefined" && !prefersReduced) {
+  // Standalone zero-delay tactile click sound on EVERY link, button & tab (no background click required!)
+  if (!inIframe) {
+    let sCtx = null, lastClickAt = 0;
+    const playUiTap = (isJump) => {
+      const nowMs = performance.now();
+      if (nowMs - lastClickAt < 42) return;
+      lastClickAt = nowMs;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sCtx) {
+        try { sCtx = new AC({ latencyHint: "interactive" }); } catch (_) { sCtx = new AC(); }
+      }
+      const fire = () => {
+        const t = sCtx.currentTime;
+        const o = sCtx.createOscillator();
+        const g = sCtx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(isJump ? 1040 : 920, t);
+        o.frequency.exponentialRampToValueAtTime(isJump ? 410 : 380, t + 0.036);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.095, t + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.046);
+        o.connect(g);
+        g.connect(sCtx.destination);
+        o.start(t);
+        o.stop(t + 0.05);
+      };
+      if (sCtx.state === "running") fire();
+      else sCtx.resume().then(fire).catch(() => {});
+    };
+    const onAct = (e) => {
+      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='tab'], summary");
+      if (hit) playUiTap(hit.hasAttribute("data-triad-jump"));
+    };
+    window.addEventListener("pointerdown", onAct, { capture: true, passive: true });
+    window.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") onAct(e); }, { capture: true });
+  }
+
+  if (typeof window.Lenis !== "undefined" && !prefersReduced && !isCoarse) {
     lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
     if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
       window.gsap.registerPlugin(window.ScrollTrigger);
@@ -207,27 +246,32 @@
     });
   }
 
-  // 4. Velocity-Reactive Infinite Ticker (Suspends completely when iframe is hidden!)
+  // 4. Velocity-Reactive Infinite Ticker (Zero forced layout reflows inside rAF!)
   const tickerTrack = document.getElementById("ticker-track");
   if (tickerTrack && !prefersReduced) {
     let x = 0;
     let baseSpeed = 0.65;
     let tickerActive = false;
+    let cachedHalf = tickerTrack.scrollWidth / 2;
+    window.addEventListener("resize", () => {
+      cachedHalf = tickerTrack.scrollWidth / 2;
+    }, { passive: true });
     function stepTicker() {
       if (worldPaused) {
         tickerActive = false;
         return;
       }
       if (triadMotionOn) {
+        if (!cachedHalf) cachedHalf = tickerTrack.scrollWidth / 2;
         const extra = lenis ? Math.min(3.5, Math.abs(lenis.velocity || 0) * 0.04) : 0;
         x -= baseSpeed + extra;
-        const half = tickerTrack.scrollWidth / 2;
-        if (half > 0 && Math.abs(x) >= half) x = 0;
-        tickerTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+        if (cachedHalf > 0 && Math.abs(x) >= cachedHalf) x = 0;
+        tickerTrack.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
       }
       requestAnimationFrame(stepTicker);
     }
     function startTicker() {
+      cachedHalf = tickerTrack.scrollWidth / 2;
       if (!tickerActive && !worldPaused) {
         tickerActive = true;
         requestAnimationFrame(stepTicker);
@@ -784,8 +828,18 @@
     }
 
     let canvasRunning = false;
+    let simInView = true;
+    if (typeof window.IntersectionObserver === "function") {
+      new IntersectionObserver((entries) => {
+        simInView = Boolean(entries[0] && entries[0].isIntersecting);
+        if (simInView && !canvasRunning && !worldPaused) {
+          canvasRunning = true;
+          requestAnimationFrame(animate);
+        }
+      }, { threshold: 0.02 }).observe(canvas);
+    }
     function animate() {
-      if (worldPaused) {
+      if (worldPaused || !simInView) {
         canvasRunning = false;
         return;
       }
@@ -800,7 +854,7 @@
     }
     function startCanvas() {
       resize();
-      if (!canvasRunning && !worldPaused) {
+      if (!canvasRunning && !worldPaused && simInView) {
         canvasRunning = true;
         animate();
       }

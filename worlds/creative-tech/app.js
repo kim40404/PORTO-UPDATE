@@ -20,14 +20,52 @@
     });
   }
 
-  // 1. Lenis + GSAP ScrollTrigger + Triad Zero-Idle-CPU Lifecycle
+  // 1. Lenis (Desktop fine pointer only; native 120Hz touch on mobile/iPad!) + Triad Zero-Idle-CPU Lifecycle
   const inIframe = window.parent && window.parent !== window;
+  const isCoarse = window.matchMedia("(pointer: coarse)").matches;
   let worldPaused = false;
   let triadMotionOn = !prefersReduced;
   const resumeCallbacks = [];
   let lenis = null;
 
-  if (typeof window.Lenis !== "undefined" && !prefersReduced) {
+  if (!inIframe) {
+    let sCtx = null, lastClickAt = 0;
+    const playUiTap = (isJump) => {
+      const nowMs = performance.now();
+      if (nowMs - lastClickAt < 42) return;
+      lastClickAt = nowMs;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sCtx) {
+        try { sCtx = new AC({ latencyHint: "interactive" }); } catch (_) { sCtx = new AC(); }
+      }
+      const fire = () => {
+        const t = sCtx.currentTime;
+        const o = sCtx.createOscillator();
+        const g = sCtx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(isJump ? 1040 : 920, t);
+        o.frequency.exponentialRampToValueAtTime(isJump ? 410 : 380, t + 0.036);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.095, t + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.046);
+        o.connect(g);
+        g.connect(sCtx.destination);
+        o.start(t);
+        o.stop(t + 0.05);
+      };
+      if (sCtx.state === "running") fire();
+      else sCtx.resume().then(fire).catch(() => {});
+    };
+    const onAct = (e) => {
+      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='tab'], summary");
+      if (hit) playUiTap(hit.hasAttribute("data-triad-jump"));
+    };
+    window.addEventListener("pointerdown", onAct, { capture: true, passive: true });
+    window.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") onAct(e); }, { capture: true });
+  }
+
+  if (typeof window.Lenis !== "undefined" && !prefersReduced && !isCoarse) {
     lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
     if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
       window.gsap.registerPlugin(window.ScrollTrigger);
@@ -143,26 +181,29 @@
     }
   }
 
-  // 2. Velocity Filmstrip Ribbon (Suspends completely when iframe is hidden!)
+  // 2. Velocity Filmstrip Ribbon (Zero forced layout reflows inside rAF!)
   const track = document.getElementById("ticker-track");
   if (track && !prefersReduced) {
     let x = 0;
     let ribbonRunning = false;
+    let cachedHalf = track.scrollWidth / 2;
+    window.addEventListener("resize", () => { cachedHalf = track.scrollWidth / 2; }, { passive: true });
     function loopTicker() {
       if (worldPaused) {
         ribbonRunning = false;
         return;
       }
       if (triadMotionOn) {
+        if (!cachedHalf) cachedHalf = track.scrollWidth / 2;
         const v = lenis ? Math.min(3.5, Math.abs(lenis.velocity || 0) * 0.045) : 0;
         x -= 0.7 + v;
-        const half = track.scrollWidth / 2;
-        if (half > 0 && Math.abs(x) >= half) x = 0;
-        track.style.transform = `translate3d(${x}px,0,0)`;
+        if (cachedHalf > 0 && Math.abs(x) >= cachedHalf) x = 0;
+        track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
       }
       requestAnimationFrame(loopTicker);
     }
     function startRibbon() {
+      cachedHalf = track.scrollWidth / 2;
       if (!ribbonRunning && !worldPaused) {
         ribbonRunning = true;
         requestAnimationFrame(loopTicker);
@@ -296,12 +337,22 @@
       if (e.touches[0]) onMove(e.touches[0].clientX);
     }, { passive: true });
 
-    // Subtle auto-breathing demo sweep until user interacts with the split slider (pauses when hidden!)
+    // Subtle auto-breathing demo sweep ONLY when visible in viewport & until user interacts!
     if (!prefersReduced) {
       let demoPhase = 0;
       let splitRunning = false;
+      let splitInView = true;
+      if (typeof window.IntersectionObserver === "function") {
+        new IntersectionObserver((entries) => {
+          splitInView = Boolean(entries[0] && entries[0].isIntersecting);
+          if (splitInView && !splitRunning && !worldPaused && !sliderTouched) {
+            splitRunning = true;
+            requestAnimationFrame(breatheSplit);
+          }
+        }, { threshold: 0.02 }).observe(stage);
+      }
       function breatheSplit() {
-        if (worldPaused || sliderTouched) {
+        if (worldPaused || sliderTouched || !splitInView) {
           splitRunning = false;
           return;
         }
@@ -312,7 +363,7 @@
         requestAnimationFrame(breatheSplit);
       }
       function startSplit() {
-        if (!splitRunning && !worldPaused && !sliderTouched) {
+        if (!splitRunning && !worldPaused && !sliderTouched && splitInView) {
           splitRunning = true;
           requestAnimationFrame(breatheSplit);
         }
