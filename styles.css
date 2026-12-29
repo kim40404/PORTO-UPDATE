@@ -133,6 +133,10 @@ a:focus-visible {
     background: rgba(255, 255, 255, 0.05);
   }
 
+  .cursor-circle.is-iframe-hidden {
+    opacity: 0 !important;
+  }
+
   .cursor-circle.is-down {
     width: 16px !important;
     height: 16px !important;
@@ -271,6 +275,92 @@ a:focus-visible {
   padding-left: 0.16em;
   color: rgba(245, 245, 247, 0.94);
   font-variant-numeric: tabular-nums;
+  transition: transform 0.3s var(--e-soft), color 0.3s ease;
+}
+
+/* SMART CONDITIONAL GATE (Lusion / Active Theory style: ONLY appears when browser blocks fresh-tab autoplay!) */
+.opening-gate.is-awaiting-tap {
+  cursor: pointer;
+}
+
+.gate-ready-pulse {
+  position: absolute;
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  opacity: 0;
+  transform: scale(0.88);
+  pointer-events: none;
+}
+
+.opening-gate.is-awaiting-tap .gate-ready-pulse {
+  animation: gateMagneticPulse 1.65s var(--e-soft) infinite;
+}
+
+.opening-gate.is-awaiting-tap .gate-nucleus {
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.96),
+    inset 0 1.5px 5px rgba(255, 255, 255, 0.55),
+    0 0 0 1.5px rgba(255, 255, 255, 0.72),
+    0 0 36px rgba(255, 255, 255, 0.18);
+}
+
+@keyframes gateMagneticPulse {
+  0% { opacity: 0.85; transform: scale(0.98); }
+  100% { opacity: 0; transform: scale(1.92); }
+}
+
+.gate-gesture-cue {
+  position: absolute;
+  bottom: clamp(44px, 11vh, 96px);
+  left: 50%;
+  transform: translate3d(-50%, 10px, 0);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(12, 12, 16, 0.86);
+  border: 1px solid rgba(245, 245, 247, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.38s var(--e-soft), transform 0.38s var(--e-soft), visibility 0.38s;
+}
+
+.opening-gate.is-awaiting-tap .gate-gesture-cue {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.gc-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2px;
+  height: 12px;
+}
+
+.gc-wave i {
+  display: block;
+  width: 2px;
+  height: 10px;
+  border-radius: 2px;
+  background: #FFFFFF;
+  animation: eqBounce 0.75s ease-in-out infinite alternate;
+}
+.gc-wave i:nth-child(2) { animation-delay: -0.22s; height: 12px; }
+.gc-wave i:nth-child(3) { animation-delay: -0.45s; height: 8px; }
+.gc-wave i:nth-child(4) { animation-delay: -0.15s; height: 11px; }
+
+.gc-text {
+  font-family: var(--ff-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.88);
 }
 
 /* ==================== BOTTOM-LEFT MUSIC & ANIMATION CONTROLS (ZERO BLUR LAG) ==================== */

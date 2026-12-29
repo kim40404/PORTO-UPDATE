@@ -14,11 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
-  <!-- NATIVE HTML5 AUTOPLAY AMBIENT BED (0% JS CPU + builds browser Media Engagement Index for automatic link-open audio!) -->
-  <audio id="bgm-audio" src="ambient-calm.mp3" autoplay loop playsinline preload="auto"></audio>
   <!-- ONE UNIFIED PURE CIRCULAR CURSOR + 3 BESPOKE DOT-HOVER AURAS (HUD / STARBURST / CAUSTIC PLASMA) -->
   <div id="cursor-circle" class="cursor-circle" aria-hidden="true">
     <!-- Aura 01 (AI Engineer): Segmented Cyber-HUD Ring -->
@@ -88,9 +86,15 @@
         </g>
       </svg>
 
+      <div class="gate-ready-pulse" aria-hidden="true"></div>
       <div id="gate-nucleus" class="gate-nucleus">
         <span id="gate-counter" class="gate-counter">000</span>
       </div>
+    </div>
+
+    <div id="gate-gesture-cue" class="gate-gesture-cue" aria-hidden="true">
+      <span class="gc-wave"><i></i><i></i><i></i><i></i></span>
+      <span class="gc-text">Tap anywhere</span>
     </div>
   </div>
 
@@ -381,14 +385,15 @@
       </div>
     </nav>
 
-    <div class="frames-stage">
-      <iframe id="frame-applied-ai" class="world-frame" title="AI Engineer World"></iframe>
-      <iframe id="frame-devrel" class="world-frame" title="AI Developer Advocate World"></iframe>
-      <iframe id="frame-creative-tech" class="world-frame" title="AI Creative Technologies World"></iframe>
+    <div id="frames-stage" class="frames-stage">
+      <iframe id="frame-applied-ai" class="world-frame" title="AI Engineer World" allow="autoplay"></iframe>
+      <iframe id="frame-devrel" class="world-frame" title="AI Developer Advocate World" allow="autoplay"></iframe>
+      <iframe id="frame-creative-tech" class="world-frame" title="AI Creative Technologies World" allow="autoplay"></iframe>
     </div>
   </section>
 
+  <script src="vendor/howler.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

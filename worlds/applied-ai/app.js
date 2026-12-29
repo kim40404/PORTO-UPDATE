@@ -39,8 +39,57 @@
   let triadMotionOn = !prefersReduced;
   let lenis = null;
 
-  // Standalone zero-delay tactile click sound on EVERY link, button & tab (no background click required!)
-  if (!inIframe) {
+  // Standalone & Cross-Origin OOPIF Embed Bridge (unified circular cursor + instant click SFX + Escape return!)
+  if (inIframe) {
+    const st = document.createElement("style");
+    st.textContent = `
+      @media (hover: hover) and (pointer: fine) {
+        html, body, *, a, button { cursor: none !important; }
+        .triad-oopif-cursor {
+          position: fixed; top: 0; left: 0; width: 24px; height: 24px;
+          margin-left: -12px; margin-top: -12px; border-radius: 50%;
+          border: 1.75px solid #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.58);
+          background: rgba(255,255,255,0.04); pointer-events: none; z-index: 99999;
+          opacity: 0; transform: translate3d(-100px,-100px,0);
+          will-change: transform, width, height, opacity;
+          transition: width 0.22s cubic-bezier(0.16,1,0.3,1), height 0.22s cubic-bezier(0.16,1,0.3,1), margin 0.22s cubic-bezier(0.16,1,0.3,1), opacity 0.15s ease, background-color 0.2s ease;
+        }
+        .triad-oopif-cursor.is-vis { opacity: 1; }
+        .triad-oopif-cursor.is-hover { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; background: rgba(255,255,255,0.12); }
+        .triad-oopif-cursor.is-down { width: 16px !important; height: 16px !important; margin-left: -8px !important; margin-top: -8px !important; background: rgba(255,255,255,0.72); }
+      }
+      @media (pointer: coarse) { .triad-oopif-cursor { display: none !important; } header, .site-nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
+      .cursor-dot, .cursor-ring, #cursor-dot, #cursor-ring { display: none !important; }
+      footer.footer { padding-bottom: 84px !important; }
+    `;
+    document.head.appendChild(st);
+    if (!isCoarse) {
+      const ec = document.createElement("div");
+      ec.className = "triad-oopif-cursor";
+      ec.setAttribute("aria-hidden", "true");
+      document.body.appendChild(ec);
+      window.addEventListener("pointermove", (e) => {
+        ec.classList.add("is-vis");
+        ec.style.transform = `translate3d(${e.clientX.toFixed(1)}px, ${e.clientY.toFixed(1)}px, 0)`;
+        const hit = e.target && e.target.closest && e.target.closest("a, button, video, [role='button'], [role='tab'], summary");
+        ec.classList.toggle("is-hover", Boolean(hit));
+      }, { passive: true });
+      document.addEventListener("mouseleave", () => ec.classList.remove("is-vis"), { passive: true });
+      window.addEventListener("pointerdown", () => ec.classList.add("is-down"), { passive: true });
+      window.addEventListener("pointerup", () => ec.classList.remove("is-down"), { passive: true });
+    }
+    const postClick = (e) => {
+      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='tab'], summary");
+      if (hit && !hit.hasAttribute("data-triad-jump")) {
+        window.parent.postMessage({ type: "TRIAD_UI_CLICK" }, "*");
+      }
+    };
+    window.addEventListener("pointerdown", postClick, { capture: true, passive: true });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") window.parent.postMessage({ type: "TRIAD_ESC_KEY" }, "*");
+      else if (e.key === "Enter" || e.key === " ") postClick(e);
+    }, { capture: true });
+  } else {
     let sCtx = null, lastClickAt = 0;
     const playUiTap = (isJump) => {
       const nowMs = performance.now();
