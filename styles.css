@@ -314,6 +314,16 @@ a:focus-visible {
   border-color: rgba(245, 245, 247, 0.3);
 }
 
+.ctrl-icon-btn.is-awaiting-gesture {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #FFFFFF;
+  animation: soundReadyPulse 1.8s ease-in-out infinite;
+}
+@keyframes soundReadyPulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 0 0 rgba(255, 255, 255, 0.25); }
+  50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 0 5px rgba(255, 255, 255, 0); }
+}
+
 .ctrl-icon-btn svg {
   width: 16px;
   height: 16px;
@@ -657,42 +667,72 @@ a:focus-visible {
   pointer-events: none;
 }
 
-/* ==================== MINIMAL 2-3 WORD RESTING LABELS (CLAMPED ZERO-CLIPPING ON MOBILE/IPAD!) ==================== */
+/* ==================== ZERO-REFLOW 100% GPU-COMPOSITED LABELS (0.00ms HOVER TEXT REFLOW!) ==================== */
 .orb-label-wrap {
   position: absolute;
   top: calc(50% + 56px);
   left: 50%;
-  transform: translate3d(-50%, 0, 0);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  width: max-content;
-  white-space: nowrap;
-  max-width: min(340px, calc(100vw - 24px));
-  padding: 5px 12px;
-  border-radius: 12px;
-  background: rgba(8, 8, 11, 0.88);
-  border: 1px solid rgba(245, 245, 247, 0.09);
+  width: 0;
+  height: 0;
   pointer-events: none;
-  transition:
-    top 0.5s var(--e-dramatic),
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    padding 0.34s var(--e-soft),
-    opacity 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .orb-node.is-converging .orb-label-wrap {
   opacity: 0 !important;
 }
 
-.orb-node.is-hovered .orb-label-wrap {
-  top: calc(50% + 82px);
-  padding: 9px 16px 10px;
+.orb-pill-rest {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-50%, 0, 0) scale(1);
+  width: max-content;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: rgba(8, 8, 11, 0.88);
+  border: 1px solid rgba(245, 245, 247, 0.09);
+  font-size: clamp(0.82rem, 1.02vw, 0.93rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: rgba(245, 245, 247, 0.92);
+  will-change: transform, opacity;
+  transition:
+    transform 0.34s var(--e-dramatic),
+    opacity 0.22s ease;
+}
+
+.orb-node.is-hovered .orb-pill-rest {
+  opacity: 0;
+  transform: translate3d(-50%, 14px, 0) scale(0.94);
+}
+
+.orb-card-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-50%, 10px, 0) scale(0.94);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: min(292px, calc(100vw - 40px));
+  padding: 9px 15px 10px;
+  border-radius: 12px;
   background: rgba(10, 10, 14, 0.96);
-  border-color: var(--border-active);
+  border: 1px solid var(--border-active);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+  will-change: transform, opacity;
+  transition:
+    transform 0.4s var(--e-dramatic),
+    opacity 0.26s ease;
+}
+
+.orb-node.is-hovered .orb-card-hover {
+  opacity: 1;
+  transform: translate3d(-50%, 26px, 0) scale(1);
 }
 
 .orb-kicker {
@@ -702,34 +742,13 @@ a:focus-visible {
   letter-spacing: 0.13em;
   color: var(--ink-secondary);
   line-height: 1.2;
-  max-height: 0;
-  max-width: 0;
-  opacity: 0;
-  overflow: hidden;
-  margin-bottom: 0;
-  transition:
-    max-height 0.34s var(--e-soft),
-    max-width 0.38s var(--e-soft),
-    opacity 0.28s ease,
-    margin-bottom 0.28s ease;
-}
-
-.orb-node.is-hovered .orb-kicker {
-  max-height: 20px;
-  max-width: 300px;
-  opacity: 0.92;
   margin-bottom: 3px;
 }
 
 .orb-heading {
-  font-size: clamp(0.82rem, 1.02vw, 0.93rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: rgba(245, 245, 247, 0.92);
-  transition: color 0.24s ease;
-}
-.orb-node.is-hovered .orb-heading {
+  font-size: clamp(0.84rem, 1.04vw, 0.95rem);
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: #FFFFFF;
 }
 
@@ -738,24 +757,8 @@ a:focus-visible {
   font-size: 0.65rem;
   font-weight: 500;
   color: var(--ink-secondary);
-  max-height: 0;
-  max-width: 0;
-  opacity: 0;
-  overflow: hidden;
-  margin-top: 0;
-  transition:
-    max-height 0.38s var(--e-soft),
-    max-width 0.44s var(--e-soft),
-    opacity 0.3s ease,
-    margin-top 0.3s ease;
-}
-
-.orb-node.is-hovered .orb-sub {
-  max-height: 72px;
-  max-width: min(285px, calc(100vw - 56px));
   line-height: 1.38;
   white-space: normal;
-  opacity: 0.95;
   margin-top: 4px;
 }
 

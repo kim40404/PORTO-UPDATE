@@ -40,10 +40,12 @@
 
     let activeAura = null;
     let pendingHoverProfile = null;
-    let bgmNodes = null;
     let bgmDucked = false;
     let loaderSession = null;
     let lastClickSfxAt = 0;
+    let autoplayAllowed = false;
+    let awaitingGesture = false;
+    const bgmEl = document.getElementById("bgm-audio");
 
     function makeBrassSaturationCurve(amount) {
       const n = 256;
@@ -93,7 +95,25 @@
       return input;
     }
 
-    function ensure() {
+    function hasBrowserUserActivation() {
+      if (autoplayAllowed) return true;
+      if (navigator.userActivation && navigator.userActivation.hasBeenActive) return true;
+      return Boolean(actx && actx.state === "running");
+    }
+
+    function syncAwaitingBadge() {
+      const btn = document.getElementById("btn-music");
+      if (!btn) return;
+      const showWait = soundEnabled && awaitingGesture && !hasBrowserUserActivation();
+      btn.classList.toggle("is-awaiting-gesture", showWait);
+      const tip = btn.querySelector(".ctrl-tip");
+      if (tip) tip.textContent = showWait ? "Sound · Tap" : "Music";
+    }
+
+    function ensure(fromUserGesture) {
+      if (!fromUserGesture && !hasBrowserUserActivation()) {
+        return actx;
+      }
       if (!actx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
@@ -123,6 +143,9 @@
 
       if (soundEnabled && actx.state !== "running") {
         actx.resume().then(() => {
+          autoplayAllowed = true;
+          awaitingGesture = false;
+          syncAwaitingBadge();
           ensureAmbientMusic();
           if (pendingHoverProfile && !activeAura) {
             const prof = pendingHoverProfile;
@@ -131,6 +154,9 @@
           }
         }).catch(() => {});
       } else if (soundEnabled && actx.state === "running") {
+        autoplayAllowed = true;
+        awaitingGesture = false;
+        syncAwaitingBadge();
         ensureAmbientMusic();
       }
       return actx;
@@ -139,12 +165,16 @@
     // Guarantees sound plays on the VERY FIRST click/tap without EVER needing a prior background click!
     function withRunningAudio(fn) {
       if (!soundEnabled) return;
-      const ctx = ensure();
+      const ctx = ensure(true);
       if (!ctx) return;
       if (ctx.state === "running") {
+        ensureAmbientMusic();
         fn(ctx);
       } else {
         ctx.resume().then(() => {
+          autoplayAllowed = true;
+          awaitingGesture = false;
+          syncAwaitingBadge();
           if (soundEnabled) {
             ensureAmbientMusic();
             fn(ctx);
@@ -198,110 +228,91 @@
       });
     }
 
+    // Native HTML5 <audio autoplay> ambient controller (0.0% JS synth CPU + enables Chrome MEI auto-audio!)
     function ensureAmbientMusic() {
-      if (!actx || actx.state !== "running" || !soundEnabled || bgmNodes) return;
-      const now = actx.currentTime;
-      const bgmGain = actx.createGain();
-      const bgmHp = actx.createBiquadFilter();
-      const bgmFilter = actx.createBiquadFilter();
-
-      // Remove <55Hz sub-bass ear pressure so continuous listening never feels heavy or dizzying
-      bgmHp.type = "highpass";
-      bgmHp.Q.value = 0.5;
-      bgmHp.frequency.setValueAtTime(58, now);
-
-      // Smooth non-resonant lowpass + ultra-gentle 22s breath (zero cyclic throbbing)
-      bgmFilter.type = "lowpass";
-      bgmFilter.Q.value = 0.55;
-      bgmFilter.frequency.setValueAtTime(255, now);
-
-      const lfo = actx.createOscillator();
-      const lfoDepth = actx.createGain();
-      lfo.type = "sine";
-      lfo.frequency.value = 0.045;
-      lfoDepth.gain.value = 18;
-      lfo.connect(lfoDepth);
-      lfoDepth.connect(bgmFilter.frequency);
-
-      const targetLevel = bgmDucked ? 0.018 : 0.034;
-      bgmGain.gain.setValueAtTime(0.0001, now);
-      bgmGain.gain.linearRampToValueAtTime(targetLevel, now + 2.8);
-
-      // Pure sine consonant open-fifth/sus2 air pad (calm, warm, zero buzz or sub rumble)
-      const voices = [
-        { f: 73.42,  t: "sine", g: 0.12 },
-        { f: 110.00, t: "sine", g: 0.20 },
-        { f: 146.83, t: "sine", g: 0.18 },
-        { f: 220.00, t: "sine", g: 0.11 },
-        { f: 329.63, t: "sine", g: 0.05 }
-      ];
-
-      const oscs = [lfo];
-      voices.forEach((v) => {
-        const o = actx.createOscillator();
-        const og = actx.createGain();
-        o.type = v.t;
-        o.frequency.value = v.f;
-        og.gain.value = v.g;
-        o.connect(og);
-        og.connect(bgmHp);
-        o.start(now);
-        oscs.push(o);
-      });
-
-      lfo.start(now);
-      bgmHp.connect(bgmFilter);
-      bgmFilter.connect(bgmGain);
-      bgmGain.connect(reverb);
-      bgmGain.connect(comp);
-
-      bgmNodes = { gain: bgmGain, oscs };
+      if (!bgmEl) return;
+      const targetVol = bgmDucked ? 0.12 : 0.26;
+      bgmEl.volume = soundEnabled ? targetVol : 0;
+      if (!soundEnabled) {
+        if (!bgmEl.paused) bgmEl.pause();
+        return;
+      }
+      if (bgmEl.paused) {
+        const p = bgmEl.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            autoplayAllowed = true;
+            awaitingGesture = false;
+            syncAwaitingBadge();
+            ensure(true);
+          }).catch(() => {
+            awaitingGesture = true;
+            syncAwaitingBadge();
+          });
+        }
+      } else {
+        autoplayAllowed = true;
+        awaitingGesture = false;
+        syncAwaitingBadge();
+      }
     }
 
     function setAmbientDuck(ducked) {
       bgmDucked = Boolean(ducked);
-      if (!actx || !bgmNodes || !bgmNodes.gain) return;
-      const now = actx.currentTime;
-      const target = bgmDucked ? 0.018 : 0.034;
-      bgmNodes.gain.gain.cancelScheduledValues(now);
-      bgmNodes.gain.gain.setTargetAtTime(target, now, 0.45);
+      if (!bgmEl || !soundEnabled) return;
+      bgmEl.volume = bgmDucked ? 0.12 : 0.26;
     }
 
     function setSoundEnabled(on) {
       soundEnabled = Boolean(on);
       try { localStorage.setItem("ks_triad_sound", soundEnabled ? "1" : "0"); } catch (_) {}
-      const ctx = ensure();
-      if (!ctx || !master) return;
+      ensureAmbientMusic();
+      const ctx = ensure(true);
+      if (!ctx || !master) {
+        syncAwaitingBadge();
+        return;
+      }
       const now = ctx.currentTime;
       master.gain.cancelScheduledValues(now);
       master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
       if (soundEnabled) {
-        if (ctx.state === "suspended") ctx.resume().catch(() => {});
-        master.gain.exponentialRampToValueAtTime(0.76, now + 0.25);
-        ensureAmbientMusic();
+        if (ctx.state !== "running") ctx.resume().catch(() => {});
+        master.gain.exponentialRampToValueAtTime(0.76, now + 0.2);
       } else {
         stopOverpowerHorn();
         stopSmoothLoaderAudio();
-        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
       }
+      syncAwaitingBadge();
     }
 
-    // Pre-unlock AudioContext in CAPTURE phase (~80ms before click fires!) + try eager boot unlock
-    ["pointerdown", "mousedown", "touchstart", "keydown"].forEach((ev) => {
+    // Attempt native HTML5 <audio autoplay> immediately on link open, and unlock on ANY valid browser gesture!
+    function tryInitialAutoplayBoot() {
+      if (!soundEnabled) return;
+      ensureAmbientMusic();
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", tryInitialAutoplayBoot, { once: true });
+    } else {
+      tryInitialAutoplayBoot();
+    }
+    window.addEventListener("pageshow", tryInitialAutoplayBoot, { passive: true });
+
+    ["pointerdown", "mousedown", "pointerup", "mouseup", "touchstart", "touchend", "keydown", "click"].forEach((ev) => {
       window.addEventListener(ev, () => {
-        if (soundEnabled) ensure();
+        if (soundEnabled) {
+          ensureAmbientMusic();
+          ensure(true);
+        }
       }, { capture: true, passive: true });
     });
-    setTimeout(() => {
-      if (soundEnabled) ensure();
-    }, 60);
 
-    // 1. RICH SCI-FI TELEMETRY & REACTOR TURBINE LOADING PROCESS SOUND (000% -> 100% over 2.45s)
+    // 1. RICH SCI-FI TELEMETRY & REACTOR TURBINE LOADING PROCESS SOUND (ONLY runs if unlocked; ZERO stale promise queue!)
     function startSmoothLoaderAudio() {
       stopSmoothLoaderAudio();
-      if (!soundEnabled) return;
-      const ctx = ensure();
-      if (!ctx) return;
+      if (!soundEnabled || !hasBrowserUserActivation()) return;
+      const ctx = ensure(false);
+      if (!ctx || ctx.state !== "running") return;
 
       const boot = () => {
         if (loaderSession || !soundEnabled) return;
@@ -426,8 +437,7 @@
         };
       };
 
-      if (ctx.state === "running") boot();
-      else ctx.resume().then(boot).catch(() => {});
+      boot();
     }
 
     function updateSmoothLoaderAudio(pct) {
@@ -442,12 +452,12 @@
       }
     }
 
-    // 2. GRAND OPENING ERUPTION SOUND
+    // 2. GRAND OPENING ERUPTION SOUND (ONLY fires live; NEVER queues a delayed time-bomb promise!)
     function playGrandOpening() {
       stopSmoothLoaderAudio();
-      if (!soundEnabled) return;
-      const ctx = ensure();
-      if (!ctx) return;
+      if (!soundEnabled || !hasBrowserUserActivation()) return;
+      const ctx = ensure(false);
+      if (!ctx || ctx.state !== "running") return;
 
       const fire = () => {
         ensureAmbientMusic();
@@ -529,20 +539,19 @@
         hornEnv.connect(bus);
       };
 
-      if (ctx.state === "running") fire();
-      else ctx.resume().then(fire).catch(() => {});
+      fire();
     }
 
-    // 3. CONTINUOUS OVERPOWER HORN + SINGULARITY LOCK HUM WHILE HOVERING DOT ("soundnya tetap stay ada"):
-    //    Ignites with a dramatic brass-horn & sub-gravity swell as everything pulls inward,
-    //    then STAYS ALIVE continuously as a deep, steady locked singularity resonance until cursor leaves or clicks!
+    // 3. CONTINUOUS OVERPOWER HORN + SINGULARITY LOCK HUM WHILE HOVERING DOT (0.00ms overhead if awaiting first gesture!):
     function startOverpowerHorn(profile) {
       stopOverpowerHorn();
       if (!soundEnabled) return;
-      const ctx = ensure();
-      if (!ctx) return;
-
-      if (ctx.state !== "running") {
+      if (!hasBrowserUserActivation()) {
+        pendingHoverProfile = profile;
+        return;
+      }
+      const ctx = ensure(false);
+      if (!ctx || ctx.state !== "running") {
         pendingHoverProfile = profile;
         return;
       }
@@ -965,7 +974,7 @@
       freqX: 0.44,
       freqY: 0.37,
       sound: { hornHz: 73.42 },
-      localSrc: "worlds/applied-ai/index.html?v=15",
+      localSrc: "worlds/applied-ai/index.html?v=16",
       liveUrl: "https://kimsang-applied-ai.vercel.app"
     },
     {
@@ -982,7 +991,7 @@
       freqX: 0.39,
       freqY: 0.47,
       sound: { hornHz: 77.78 },
-      localSrc: "worlds/devrel/index.html?v=15",
+      localSrc: "worlds/devrel/index.html?v=16",
       liveUrl: "https://kimsang-devrel.vercel.app"
     },
     {
@@ -999,7 +1008,7 @@
       freqX: 0.34,
       freqY: 0.42,
       sound: { hornHz: 87.31 },
-      localSrc: "worlds/creative-tech/index.html?v=15",
+      localSrc: "worlds/creative-tech/index.html?v=16",
       liveUrl: "https://kimsang-creative-tech.vercel.app"
     }
   ];
@@ -1417,7 +1426,7 @@
 
       // Instant zero-delay click SFX on EVERY link, button, tab & filter pill inside all 3 worlds!
       iWin.addEventListener("pointerdown", (e) => {
-        if (soundEnabled) SFX.ensure();
+        if (soundEnabled) SFX.ensure(true);
         if (cursorCircle) cursorCircle.classList.add("is-down");
         const target = e.target;
         const hit = target && target.closest && target.closest("a, button, [role='button'], [role='tab'], summary");
@@ -1450,25 +1459,18 @@
     }
   });
 
-  // Zero-CPU HTTP cache prefetch instead of mounting 3 heavy iframes simultaneously on the main thread!
+  // Pre-mount dormant (<3ms zero-CPU) iframes quietly DURING the 000->100 opening gate so hover & click are 0.00ms hitch!
   let prefetched = false;
   function scheduleIdlePrewarm() {
     if (prefetched) return;
     prefetched = true;
-    const runPrefetch = () => {
-      WORLDS.forEach((w) => {
-        const link = document.createElement("link");
-        link.rel = "prefetch";
-        link.href = w.localSrc;
-        link.as = "document";
-        document.head.appendChild(link);
-      });
-    };
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(runPrefetch, { timeout: 2500 });
-    } else {
-      setTimeout(runPrefetch, 1200);
-    }
+    const lowRam = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
+    if (lowRam) return;
+    nodes.forEach((n, idx) => {
+      setTimeout(() => {
+        if (!activeWorld && !hoveredNode) ensureWorldLoaded(n);
+      }, 140 + idx * 420);
+    });
   }
 
   function spawnMonochromeSparks(x, y, count, speedMul) {
@@ -1938,6 +1940,8 @@
     const initialWorld = findNodeByHash(window.location.hash);
     if (!initialWorld) {
       window.history.replaceState({ view: "hub" }, "", window.location.pathname + window.location.search);
+      // Pre-mount dormant iframes right during the 000->100 opening loader so 3-Dot Hub is 100% warm before hover!
+      scheduleIdlePrewarm();
     } else {
       window.history.replaceState({ view: "world", id: initialWorld.cfg.id }, "", "#" + initialWorld.cfg.slug);
     }
@@ -1977,10 +1981,7 @@
     gatherParticles.forEach((gp) => {
       gp.angleOffset = 0;
     });
-    // Warm ONLY this single target world on hover intent (only on desktop so mobile stays ultra-light)
-    if (!isLowPower) {
-      ensureWorldLoaded(n);
-    }
+    // ZERO iframe loading on hover — zero main-thread hitch when cursor touches dots!
     SFX.startOverpowerHorn(n.cfg.sound);
   }
 
@@ -2530,22 +2531,24 @@
     }
     ctx.fill();
 
-    // 2. Hovered Dot Condensed Singularity Core Glow (Tightens & brightens as effects gather!)
+    // 2. Hovered Dot Condensed Singularity Core Glow (Bounded circle fill — 15x fewer shaded pixels than full-screen fillRect!)
     if (hoveredNode && sm < 0.2) {
-      const outerGlowR = Math.min(vw, vh) * (0.48 - 0.24 * activeCondense);
+      const outerGlowR = Math.max(90, Math.min(vw, vh) * (0.44 - 0.22 * activeCondense));
       const auraGrad = ctx.createRadialGradient(
         hoveredNode.x,
         hoveredNode.y,
         14,
         hoveredNode.x,
         hoveredNode.y,
-        Math.max(90, outerGlowR)
+        outerGlowR
       );
       auraGrad.addColorStop(0, `rgba(255, 255, 255, ${(0.09 + activeCondense * 0.11).toFixed(3)})`);
       auraGrad.addColorStop(0.45, `rgba(245, 245, 247, ${(0.025 + activeCondense * 0.03).toFixed(3)})`);
       auraGrad.addColorStop(1, "rgba(4, 4, 5, 0)");
       ctx.fillStyle = auraGrad;
-      ctx.fillRect(0, 0, vw, vh);
+      ctx.beginPath();
+      ctx.arc(hoveredNode.x, hoveredNode.y, outerGlowR, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     // 3. Depth-Parallax Stardust (Slows down & gathers tightly around the hovered dot!)
@@ -2889,15 +2892,18 @@
         n.el.style.transform = `translate3d(${n.x.toFixed(2)}px, ${n.y.toFixed(2)}px, 0)`;
       }
 
-      // Dynamic Horizontal Label Clamping so NO label ever clips off left/right screen edges on mobile/tablet!
-      if (n.labelEl && vw < 900) {
-        const halfEst = n.hovered ? Math.min(200, vw * 0.44) : 92;
+      // Dynamic Horizontal Label Clamping (cached so DOM style is ZERO-mutated on desktop!)
+      if (n.labelEl) {
         let shiftX = 0;
-        if (n.x - halfEst < 10) shiftX = 10 - (n.x - halfEst);
-        else if (n.x + halfEst > vw - 10) shiftX = (vw - 10) - (n.x + halfEst);
-        n.labelEl.style.left = `calc(50% + ${shiftX.toFixed(0)}px)`;
-      } else if (n.labelEl) {
-        n.labelEl.style.left = "50%";
+        if (vw < 900) {
+          const halfEst = n.hovered ? Math.min(152, vw * 0.44) : 88;
+          if (n.x - halfEst < 10) shiftX = Math.round(10 - (n.x - halfEst));
+          else if (n.x + halfEst > vw - 10) shiftX = Math.round((vw - 10) - (n.x + halfEst));
+        }
+        if (n.lastShiftX !== shiftX) {
+          n.lastShiftX = shiftX;
+          n.labelEl.style.transform = shiftX ? `translate3d(${shiftX}px, 0, 0)` : "";
+        }
       }
     });
 

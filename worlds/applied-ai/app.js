@@ -5,8 +5,9 @@
 
 (function () {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const inIframe = window.parent && window.parent !== window;
 
-  // 1. Fast Telemetry Preloader (auto-completes in ~480ms so headless & human feel snappy)
+  // 1. Fast Telemetry Preloader (Skipped immediately when dormant inside Triad iframe!)
   const preloader = document.getElementById("preloader");
   const preFill = document.getElementById("pre-fill");
   const prePct = document.getElementById("pre-pct");
@@ -14,11 +15,12 @@
 
   function finishBoot() {
     if (preloader) preloader.classList.add("is-done");
-    runHeroEntrance();
+    if (!inIframe) runHeroEntrance();
   }
 
-  if (prefersReduced || !preloader) {
-    finishBoot();
+  if (prefersReduced || !preloader || inIframe) {
+    if (preloader) preloader.classList.add("is-done");
+    if (!inIframe) runHeroEntrance();
   } else {
     const iv = setInterval(() => {
       pct = Math.min(100, pct + 25);
@@ -31,10 +33,9 @@
     }, 85);
   }
 
-  // 2. Lenis Smooth Scroll (Desktop fine pointer only; native 120Hz inertial touch on mobile/iPad!) + Triad Zero-Idle-CPU Lifecycle
-  const inIframe = window.parent && window.parent !== window;
+  // 2. Lenis Smooth Scroll (Desktop fine pointer only; dormant when hidden inside iframe!)
   const isCoarse = window.matchMedia("(pointer: coarse)").matches;
-  let worldPaused = false;
+  let worldPaused = inIframe;
   let triadMotionOn = !prefersReduced;
   let lenis = null;
 

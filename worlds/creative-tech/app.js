@@ -20,10 +20,10 @@
     });
   }
 
-  // 1. Lenis (Desktop fine pointer only; native 120Hz touch on mobile/iPad!) + Triad Zero-Idle-CPU Lifecycle
+  // 1. Lenis (Desktop fine pointer only; starts dormant when pre-mounted inside Triad iframe!)
   const inIframe = window.parent && window.parent !== window;
   const isCoarse = window.matchMedia("(pointer: coarse)").matches;
-  let worldPaused = false;
+  let worldPaused = inIframe;
   let triadMotionOn = !prefersReduced;
   const resumeCallbacks = [];
   let lenis = null;
@@ -84,7 +84,7 @@
     gsap.fromTo(".hero .line", { yPercent: 112 }, { yPercent: 0, duration: 1.05, stagger: 0.08, ease: "power4.out" });
     gsap.fromTo("[data-fade]", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.07, delay: 0.15, ease: "power3.out" });
   }
-  runHeroEntrance();
+  if (!inIframe) runHeroEntrance();
 
   function setWorldPaused(paused) {
     const next = Boolean(paused);
