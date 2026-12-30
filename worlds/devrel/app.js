@@ -302,7 +302,7 @@
     "claude-viral": {
       kicker: "SHORT-FORM DEVELOPER EDUCATION",
       title: "Claude Code & 60fps Architecture Video Series",
-      shot: "assets/frame_75_a.jpg",
+      shot: "assets/frame_75_a.jpg?v=22",
       desc: "Produced 30+ deterministic 60fps code-animated tutorials (~860,000+ organic views, 459K breakout AI engineering short, 265.4K Claude Code & MCP walkthrough, 49.7K+ likes) mastered to −14 LUFS broadcast loudness.",
       links: [
         ["Watch on TikTok @fable6_ ↗", "https://www.tiktok.com/@fable6_", true],

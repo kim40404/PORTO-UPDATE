@@ -359,8 +359,8 @@
       phase: 2.15,
       freqX: 0.39,
       freqY: 0.47,
-      localSrc: "worlds/devrel/index.html?embed=1&v=21",
-      oopifSrc: "https://kimsang-devrel.vercel.app/?embed=1&v=21",
+      localSrc: "worlds/devrel/index.html?embed=1&v=22",
+      oopifSrc: "https://kimsang-devrel.vercel.app/?embed=1&v=22",
       liveUrl: "https://kimsang-devrel.vercel.app"
     },
     {
