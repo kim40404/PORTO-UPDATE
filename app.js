@@ -340,8 +340,8 @@
       phase: 0.0,
       freqX: 0.44,
       freqY: 0.37,
-      localSrc: "worlds/applied-ai/index.html?embed=1&v=20",
-      oopifSrc: "https://kimsang-applied-ai.vercel.app/?embed=1&v=20",
+      localSrc: "worlds/applied-ai/index.html?embed=1&v=21",
+      oopifSrc: "https://kimsang-applied-ai.vercel.app/?embed=1&v=21",
       liveUrl: "https://kimsang-applied-ai.vercel.app"
     },
     {
@@ -359,8 +359,8 @@
       phase: 2.15,
       freqX: 0.39,
       freqY: 0.47,
-      localSrc: "worlds/devrel/index.html?embed=1&v=20",
-      oopifSrc: "https://kimsang-devrel.vercel.app/?embed=1&v=20",
+      localSrc: "worlds/devrel/index.html?embed=1&v=21",
+      oopifSrc: "https://kimsang-devrel.vercel.app/?embed=1&v=21",
       liveUrl: "https://kimsang-devrel.vercel.app"
     },
     {
@@ -378,8 +378,8 @@
       phase: 4.25,
       freqX: 0.34,
       freqY: 0.42,
-      localSrc: "worlds/creative-tech/index.html?embed=1&v=20",
-      oopifSrc: "https://kimsang-creative-tech.vercel.app/?embed=1&v=20",
+      localSrc: "worlds/creative-tech/index.html?embed=1&v=21",
+      oopifSrc: "https://kimsang-creative-tech.vercel.app/?embed=1&v=21",
       liveUrl: "https://kimsang-creative-tech.vercel.app"
     }
   ];
@@ -494,7 +494,10 @@
   const warpFX = {
     active: false,
     mode: "iris",
-    aperture: 1,     // 1 = wide open (maxR), 0 = collapsed to pinprick circle at center!
+    aperture: 1,
+    ox: vw * 0.5,
+    oy: vh * 0.5,
+    accentRgb: "94, 234, 212",
     progress: 0,
     spin: 0
   };
@@ -724,10 +727,30 @@
     });
   }
 
-  // Cross-origin postMessage bridge from OOPIF worlds
+  // Cross-origin & Same-origin postMessage bridge (Zero stuck cursors!)
+  let childOwnsCursor = false;
+
+  function tellChildrenHideCursor() {
+    if (!childOwnsCursor) return;
+    childOwnsCursor = false;
+    nodes.forEach((n) => {
+      try {
+        if (n.frameEl && n.frameEl.contentWindow) {
+          n.frameEl.contentWindow.postMessage({ type: "TRIAD_PARENT_CURSOR" }, "*");
+        }
+      } catch (_) {}
+    });
+  }
+
   window.addEventListener("message", (ev) => {
     if (!ev.data || typeof ev.data !== "object") return;
-    if (ev.data.type === "TRIAD_SWITCH_WORLD" && ev.data.target) {
+    if (ev.data.type === "TRIAD_CHILD_CURSOR") {
+      childOwnsCursor = true;
+      if (cursorCircle) {
+        cursorCircle.classList.add("is-iframe-hidden");
+        cursorCircle.classList.remove("is-interactive", "is-down");
+      }
+    } else if (ev.data.type === "TRIAD_SWITCH_WORLD" && ev.data.target) {
       if (ev.data.target === "hub") {
         exitToTriad({ pushHistory: true });
       } else {
@@ -778,15 +801,23 @@
     mouse.x = e.clientX;
     mouse.y = e.clientY;
     mouse.active = true;
+    tellChildrenHideCursor();
     if (cursorCircle) cursorCircle.classList.remove("is-iframe-hidden");
+  }, { passive: true });
+
+  window.addEventListener("blur", () => {
+    if (cursorCircle) cursorCircle.classList.add("is-iframe-hidden");
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    if (cursorCircle) cursorCircle.classList.add("is-iframe-hidden");
   }, { passive: true });
 
   if (framesStage && cursorCircle && !isCoarsePointer) {
     framesStage.addEventListener("pointerenter", () => {
-      if (activeWorld) cursorCircle.classList.add("is-iframe-hidden");
-    }, { passive: true });
-    framesStage.addEventListener("pointerleave", () => {
-      cursorCircle.classList.remove("is-iframe-hidden");
+      if (activeWorld || portalLayer.classList.contains("is-active")) {
+        cursorCircle.classList.add("is-iframe-hidden");
+      }
     }, { passive: true });
   }
 
@@ -897,70 +928,99 @@
     }
   }
 
-  // ULTRA-LIGHT 60/120FPS CIRCULAR GATHER-AND-EXPAND SINGULARITY APERTURE:
-  //   Collapses the entire viewport into a glowing circle (aperture 1 -> 0) and expands outward (0 -> 1)
-  //   using ONE single even-odd canvas path (<0.12ms/frame, zero expensive CSS clip-path on iframes!)
+  // FLUID DIMENSIONAL PORTAL VORTEX (Originates right at clicked Dot/Pill -> Curved Spiral Ribbons + Dual Halo!)
+  function getWorldAccentRgb(id) {
+    if (id === "devrel") return "229, 193, 88";
+    if (id === "creative-tech") return "240, 90, 26";
+    return "94, 234, 212";
+  }
+
   function drawWarpOverlayCanvas(t) {
     if (!warpCtx) return;
     warpCtx.clearRect(0, 0, vw, vh);
     if (!warpFX.active) return;
 
-    const topOffset = 46;
-    const stageH = Math.max(1, vh - topOffset);
-    const cx = vw * 0.5;
-    const cy = topOffset + stageH * 0.5;
-    const maxR = Math.hypot(cx, stageH * 0.5) + 40;
+    const cx = warpFX.ox || vw * 0.5;
+    const cy = warpFX.oy || vh * 0.5;
+    const maxDistX = Math.max(cx, vw - cx);
+    const maxDistY = Math.max(cy, vh - cy);
+    const maxR = Math.hypot(maxDistX, maxDistY) + 48;
     const curR = Math.max(0.5, warpFX.aperture * maxR);
     const closure = 1 - Math.min(1, warpFX.aperture);
+    const acc = warpFX.accentRgb || "94, 234, 212";
 
     warpCtx.save();
 
-    // 1. Single-call even-odd circular aperture mask over the frames stage (below the 46px topbar)
+    // 1. Full-viewport single-call even-odd circular aperture mask
     warpCtx.fillStyle = "#040406";
     warpCtx.beginPath();
-    warpCtx.rect(0, topOffset, vw, stageH);
+    warpCtx.rect(0, 0, vw, vh);
     warpCtx.arc(cx, cy, curR, 0, Math.PI * 2, true);
     warpCtx.fill("evenodd");
 
-    // 2. Luminous Singularity Event-Horizon Circle Rim + Swirling Accretion Rays
-    if (closure > 0.01) {
-      const rimAlpha = Math.min(0.96, closure * 1.45);
+    // 2. Soft Luminous Event-Horizon Corona + Curved Logarithmic Vortex Ribbons
+    if (closure > 0.008) {
+      const rimAlpha = Math.min(0.96, closure * 1.48);
+
+      // Soft colored + white aura ring around portal edge
+      const glowW = 18 + closure * 26;
+      const grad = warpCtx.createRadialGradient(cx, cy, Math.max(0, curR - 6), cx, cy, curR + glowW);
+      grad.addColorStop(0, `rgba(255, 255, 255, ${(rimAlpha * 0.7).toFixed(3)})`);
+      grad.addColorStop(0.35, `rgba(${acc}, ${(rimAlpha * 0.42).toFixed(3)})`);
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      warpCtx.fillStyle = grad;
+      warpCtx.beginPath();
+      warpCtx.arc(cx, cy, curR + glowW, 0, Math.PI * 2);
+      warpCtx.arc(cx, cy, Math.max(0, curR - 4), 0, Math.PI * 2, true);
+      warpCtx.fill("evenodd");
+
+      // Crisp inner event-horizon rim
       warpCtx.strokeStyle = `rgba(255, 255, 255, ${rimAlpha.toFixed(3)})`;
-      warpCtx.lineWidth = 2.2 + closure * 1.8;
+      warpCtx.lineWidth = 2.0 + closure * 1.6;
       warpCtx.beginPath();
       warpCtx.arc(cx, cy, curR, 0, Math.PI * 2);
       warpCtx.stroke();
 
-      // Secondary HUD segmented ring hugging the collapsing/expanding circle
-      warpCtx.strokeStyle = `rgba(245, 245, 247, ${(rimAlpha * 0.42).toFixed(3)})`;
-      warpCtx.lineWidth = 1.2;
-      for (let seg = 0; seg < 4; seg++) {
-        const a0 = seg * (Math.PI * 0.5) + t * 2.4 + warpFX.spin;
+      // Dual counter-rotating orbital arcs
+      warpCtx.strokeStyle = `rgba(${acc}, ${(rimAlpha * 0.65).toFixed(3)})`;
+      warpCtx.lineWidth = 1.4;
+      for (let seg = 0; seg < 6; seg++) {
+        const a0 = seg * (Math.PI / 3) + t * 2.2 + warpFX.spin;
         warpCtx.beginPath();
-        warpCtx.arc(cx, cy, curR + 9, a0, a0 + 0.88);
+        warpCtx.arc(cx, cy, curR + 11, a0, a0 + 0.62);
         warpCtx.stroke();
       }
 
-      // 20 Radial Singularity Streaks gathering into / bursting out from the circular rim
-      const rayCount = isLowPower ? 14 : 22;
-      warpCtx.strokeStyle = `rgba(245, 245, 247, ${(rimAlpha * 0.52).toFixed(3)})`;
-      warpCtx.lineWidth = 1.15;
-      for (let i = 0; i < rayCount; i++) {
-        const ang = (i / rayCount) * Math.PI * 2 + t * 0.9 + warpFX.spin * 0.6;
-        const rIn = Math.max(0, curR - 18 * closure);
-        const rOut = curR + (24 + (i % 3) * 18) * closure;
+      // 26 Curved Logarithmic Vortex Filaments swirling smoothly around the expanding/collapsing portal
+      const ribbonCount = isLowPower ? 16 : 26;
+      for (let i = 0; i < ribbonCount; i++) {
+        const baseAng = (i / ribbonCount) * Math.PI * 2 + t * 1.05 + warpFX.spin * 0.75;
+        const rIn = Math.max(0, curR - 14 * closure);
+        const span = (32 + (i % 4) * 18) * closure;
+        const rMid = curR + span * 0.52;
+        const rOut = curR + span;
+        const bend = 0.24 + (i % 3) * 0.08;
+
+        warpCtx.strokeStyle = i % 3 === 0
+          ? `rgba(${acc}, ${(rimAlpha * 0.62).toFixed(3)})`
+          : `rgba(245, 245, 247, ${(rimAlpha * 0.46).toFixed(3)})`;
+        warpCtx.lineWidth = i % 3 === 0 ? 1.5 : 1.05;
         warpCtx.beginPath();
-        warpCtx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
-        warpCtx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+        warpCtx.moveTo(cx + Math.cos(baseAng) * rIn, cy + Math.sin(baseAng) * rIn);
+        warpCtx.quadraticCurveTo(
+          cx + Math.cos(baseAng + bend * 0.55) * rMid,
+          cy + Math.sin(baseAng + bend * 0.55) * rMid,
+          cx + Math.cos(baseAng + bend) * rOut,
+          cy + Math.sin(baseAng + bend) * rOut
+        );
         warpCtx.stroke();
       }
 
-      // Pinprick glowing white core when gathered tightly at the center
-      if (curR < 42) {
-        const coreA = (1 - curR / 42) * 0.98;
+      if (curR < 48) {
+        const coreA = (1 - curR / 48) * 0.98;
         warpCtx.fillStyle = `rgba(255, 255, 255, ${coreA.toFixed(3)})`;
         warpCtx.beginPath();
-        warpCtx.arc(cx, cy, 4 + (1 - curR / 42) * 10, 0, Math.PI * 2);
+        warpCtx.arc(cx, cy, 4 + (1 - curR / 48) * 12, 0, Math.PI * 2);
         warpCtx.fill();
       }
     }
@@ -1288,7 +1348,10 @@
     hoveredNode = null;
     orbsLayer.classList.remove("has-focus");
     setCursorAura(null);
-    if (cursorCircle) cursorCircle.classList.remove("is-interactive", "is-settled");
+    if (cursorCircle) {
+      cursorCircle.classList.remove("is-interactive", "is-settled", "is-down");
+      cursorCircle.classList.add("is-iframe-hidden");
+    }
 
     ensureWorldLoaded(targetNode);
 
@@ -1335,10 +1398,15 @@
 
     portalLayer.classList.add("is-active");
     gsap.set(portalLayer, { opacity: 0, scale: 1 });
-    gsap.set(targetNode.frameEl, { scale: 0.72, opacity: 1 });
+    gsap.set(targetNode.frameEl, { scale: 1.05, opacity: 1 });
+    const floatingDock = document.getElementById("triad-topbar");
+    if (floatingDock) gsap.set(floatingDock, { opacity: 0, y: 24 });
 
     warpFX.active = true;
     warpFX.aperture = 0.001;
+    warpFX.ox = startX;
+    warpFX.oy = startY;
+    warpFX.accentRgb = getWorldAccentRgb(targetNode.cfg.id);
     warpFX.spin = 0;
 
     const tl = gsap.timeline({
@@ -1368,9 +1436,9 @@
 
     tl.to(blackHoleFX, {
       suckMix: 1,
-      sx: cx,
-      sy: cy,
-      duration: 0.46,
+      sx: startX * 0.45 + cx * 0.55,
+      sy: startY * 0.45 + cy * 0.55,
+      duration: 0.44,
       ease: "power3.in",
       onUpdate: () => {
         applyStageUiSuction(blackHoleFX.suckMix, blackHoleFX.sx, blackHoleFX.sy);
@@ -1379,27 +1447,35 @@
 
     nodes.forEach((n) => {
       tl.to(n.circleEl, {
-        scale: n === targetNode ? 0.18 : 0.07,
-        duration: 0.44,
+        scale: n === targetNode ? 0.16 : 0.06,
+        duration: 0.42,
         ease: "power3.in"
       }, 0);
     });
 
+    const launchX = Math.round(startX * 0.45 + cx * 0.55);
+    const launchY = Math.round(startY * 0.45 + cy * 0.55);
+
     tl.add(() => {
       activeWorld = targetNode;
+      warpFX.ox = launchX;
+      warpFX.oy = launchY;
       gsap.set(portalLayer, { opacity: 1 });
       if (stageControls) {
         stageControls.style.transform = "";
-        gsap.fromTo(stageControls, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" });
+        gsap.fromTo(stageControls, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" });
       }
-      triggerConvergenceFlash(cx, cy);
-      triggerShockwaveVeil(cx, cy, Math.max(22, maxRadius / 25), 0.78);
+      if (floatingDock) {
+        gsap.to(floatingDock, { opacity: 1, y: 0, duration: 0.58, delay: 0.14, ease: "back.out(1.4)" });
+      }
+      triggerConvergenceFlash(launchX, launchY);
+      triggerShockwaveVeil(launchX, launchY, Math.max(22, maxRadius / 25), 0.85);
       notifyWorldEntered(targetNode);
-    }, 0.47);
+    }, 0.45);
 
-    // Circular Singularity Iris expands smoothly from 1 center point outward to reveal the web!
-    tl.to(warpFX, { aperture: 1, spin: 1.4, duration: 0.64, ease: "expo.out" }, 0.47)
-      .to(targetNode.frameEl, { scale: 1, duration: 0.66, ease: "expo.out" }, 0.47);
+    // Dimensional Vortex Portal blooms smoothly from the imploded dot coordinate across the full screen!
+    tl.to(warpFX, { aperture: 1, ox: cx, oy: cy, spin: 1.85, duration: 0.76, ease: "expo.out" }, 0.45)
+      .to(targetNode.frameEl, { scale: 1, duration: 0.82, ease: "expo.out" }, 0.45);
   }
 
   function exitToTriad(opts) {
@@ -1462,6 +1538,9 @@
 
     warpFX.active = true;
     warpFX.aperture = 1;
+    warpFX.ox = cx;
+    warpFX.oy = cy;
+    warpFX.accentRgb = getWorldAccentRgb(prevNode.cfg.id);
     warpFX.spin = 0;
 
     gsap.set(portalLayer, { scale: 1, opacity: 1 });
@@ -1562,6 +1641,9 @@
 
     warpFX.active = true;
     warpFX.aperture = 1;
+    warpFX.ox = cx;
+    warpFX.oy = cy;
+    warpFX.accentRgb = getWorldAccentRgb(nextNode.cfg.id);
     warpFX.spin = 0;
 
     const tl = gsap.timeline({
@@ -1580,20 +1662,20 @@
     });
     activeTransitionTl = tl;
 
-    // 1. Gather outgoing web into a tight luminous circle at center
-    tl.to(warpFX, { aperture: 0, spin: 1.35, duration: 0.43, ease: "power3.in" }, 0)
-      .to(prevNode.frameEl, { scale: 0.34, duration: 0.43, ease: "power3.in" }, 0)
-      // 2. At exact pinprick singularity (aperture === 0), swap frame underneath with zero blink & burst outward!
+    // 1. Gather outgoing web into a swirling vortex circle at center
+    tl.to(warpFX, { aperture: 0, spin: 1.45, duration: 0.42, ease: "power3.in" }, 0)
+      .to(prevNode.frameEl, { scale: 0.86, duration: 0.42, ease: "power3.in" }, 0)
+      // 2. Swap frame invisibly at pinprick & bloom outward with discipline accent aura!
       .add(() => {
         prevNode.frameEl.style.transform = "translate3d(0, 0, 0) scale(1)";
         syncWorldFrames(nextNode, null);
-        gsap.set(nextNode.frameEl, { opacity: 1, scale: 0.72 });
-        triggerConvergenceFlash(cx, cy + 23);
-        triggerShockwaveVeil(cx, cy + 23, Math.max(20, maxR / 26), 0.76);
+        gsap.set(nextNode.frameEl, { opacity: 1, scale: 1.05 });
+        triggerConvergenceFlash(cx, cy);
+        triggerShockwaveVeil(cx, cy, Math.max(20, maxR / 26), 0.8);
         notifyWorldEntered(nextNode);
-      }, 0.44)
-      .to(warpFX, { aperture: 1, spin: 2.7, duration: 0.6, ease: "expo.out" }, 0.44)
-      .to(nextNode.frameEl, { scale: 1, duration: 0.62, ease: "expo.out" }, 0.44);
+      }, 0.43)
+      .to(warpFX, { aperture: 1, spin: 3.1, duration: 0.68, ease: "expo.out" }, 0.43)
+      .to(nextNode.frameEl, { scale: 1, duration: 0.74, ease: "expo.out" }, 0.43);
   }
 
   if (dockBack) dockBack.addEventListener("click", () => exitToTriad({ pushHistory: true }));
@@ -1666,9 +1748,9 @@
     const dt = Math.min(0.05, Math.max(0.001, (now - prevFrameNow) * 0.001));
     prevFrameNow = now;
 
-    if (cursorCircle && mouse.active && !isCoarsePointer) {
-      curPos.x += (mouse.x - curPos.x) * 0.48;
-      curPos.y += (mouse.y - curPos.y) * 0.48;
+    if (cursorCircle && mouse.active && !childOwnsCursor && !isCoarsePointer) {
+      curPos.x += (mouse.x - curPos.x) * 0.72;
+      curPos.y += (mouse.y - curPos.y) * 0.72;
       cursorCircle.style.transform = `translate3d(${curPos.x.toFixed(1)}px, ${curPos.y.toFixed(1)}px, 0)`;
     }
 

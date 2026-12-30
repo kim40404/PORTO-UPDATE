@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#08080A" />
+  <meta name="theme-color" content="#09080B" />
   <title>Kimsang Silalahi — AI Developer Advocate (Developer Education, DX &amp; Open-Source MCP)</title>
   <meta name="description" content="AI Developer Advocate shipping 5 zero-dependency npm/MCP packages and 60fps technical tutorials watched ~860,000+ times (265.4K Claude Code walkthrough)." />
   <link rel="icon" href="favicon.ico" sizes="any" />
@@ -13,58 +13,53 @@
   <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
-<body class="layout-editorial-broadsheet">
-  <a class="skip-link" href="#dx">Skip to developer advocacy</a>
+<body>
+  <a class="skip-link" href="#quickstarts">Skip to developer advocacy</a>
   <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
 
-  <!-- ==================== CLEAN SINGLE-BAR PRINTED EDITORIAL MASTHEAD ==================== -->
-  <header class="editorial-masthead">
-    <div class="masthead-nameplate">
-      <a href="#top" class="masthead-brand">
+  <!-- ==================== EDITORIAL MAGAZINE MASTHEAD ==================== -->
+  <header class="ed-masthead">
+    <div class="ed-wrap ed-bar">
+      <a href="#top" class="ed-brand">
         <img class="k-brand-logo" src="icon-192.png" alt="Kimsang Silalahi K logo" />
-        <div class="masthead-brand-copy">
+        <div class="ed-brand-text">
           <strong>Kimsang Silalahi</strong>
-          <span class="label"><span class="amber-dot" aria-hidden="true"></span> 02 // AI DEVELOPER ADVOCATE · EN C1 &amp; ID</span>
+          <span class="mono-tag"><span class="gold-dot"></span>AI Developer Advocate · EN C1 / ID</span>
         </div>
       </a>
 
-      <div class="mu-actions">
-        <a class="btn-outline btn-sm" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
-        <a class="btn-outline btn-sm" href="docs/Kimsang_Silalahi_Portfolio_AI_Developer_Advocate.pdf" target="_blank" rel="noopener">Media Kit ↗</a>
-        <a class="btn-outline btn-sm" href="docs/Kimsang_Silalahi_Deck_AI_Developer_Advocate.pdf" target="_blank" rel="noopener">Deck ↗</a>
-        <button type="button" id="theme-toggle" class="btn-outline btn-sm">Light</button>
+      <nav class="ed-nav" aria-label="Editorial chapters">
+        <a href="#quickstarts">OSS &amp; Reach</a>
+        <a href="#dx">DX Console</a>
+        <a href="#talks">Workshops</a>
+        <button type="button" class="ed-dossier-pill" data-open-dossier="track">Full Dossier +</button>
+      </nav>
+
+      <div class="ed-actions">
+        <a class="ed-ghost" href="docs/Kimsang_Silalahi_Portfolio_AI_Developer_Advocate.pdf" target="_blank" rel="noopener">Media Kit ↗</a>
+        <a class="ed-ghost hide-xs" href="docs/Kimsang_Silalahi_Deck_AI_Developer_Advocate.pdf" target="_blank" rel="noopener">Deck ↗</a>
+        <a class="ed-ghost hide-sm" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+        <button type="button" id="theme-toggle" class="ed-ghost">Light</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== FLOATING BOTTOM CHAPTER PILL DOCK ==================== -->
-  <nav class="devrel-dock label" aria-label="Editorial chapters">
-    <div id="scroll-progress" class="dock-progress" aria-hidden="true"></div>
-    <a href="#top" class="dock-link is-active" data-spy="top"><span class="dk-num">00</span><span class="dk-txt">Broadcast</span></a>
-    <a href="#dx" class="dock-link" data-spy="dx"><span class="dk-num">01</span><span class="dk-txt">DX Console</span></a>
-    <a href="#quickstarts" class="dock-link" data-spy="quickstarts"><span class="dk-num">02</span><span class="dk-txt">OSS &amp; Viral</span></a>
-    <a href="#talks" class="dock-link" data-spy="talks"><span class="dk-num">03</span><span class="dk-txt">Talks &amp; Bio</span></a>
-    <a href="#contact" class="dock-link" data-spy="contact"><span class="dk-num">04</span><span class="dk-txt">Invite</span></a>
-    <span class="dock-sep" aria-hidden="true"></span>
-    <button type="button" class="dock-hub" data-triad-jump="hub" title="Return to 3 Dots Hub">← Hub</button>
-  </nav>
-
-  <main>
-    <!-- ==================== 00 // REVERSED MEDIA-LEFT BROADCAST STAGE & ESSENCE MANIFESTO ==================== -->
-    <section id="top" class="hero editorial-hero" data-bg="dark">
-      <div class="editorial-hero-grid">
-        <!-- LEFT COLUMN (58%): LIVE 1080P VOICED DEVELOPER BROADCAST STAGE -->
-        <div class="editorial-stage-col" data-fade>
-          <div class="tutorial-stage">
-            <div class="stage-tally label">
-              <span class="tally-live"><span class="tally-led"></span>ON AIR · VOICED 1080P</span>
-              <span id="stage-ep" class="mono" style="color:var(--amber);">EP 01 / 05</span>
+  <main id="top">
+    <!-- ==================== 00 // REVERSED MEDIA-LEFT BROADCAST STAGE + EDITORIAL FEATURE ==================== -->
+    <section class="ed-hero">
+      <div class="ed-wrap ed-hero-grid">
+        <!-- LEFT (58%): VOICED 1080P TUTORIAL BROADCAST STAGE -->
+        <div class="ed-media-left" data-choreo>
+          <div class="broadcast-frame">
+            <div class="bf-top mono">
+              <span class="bf-live"><span class="gold-dot"></span>ON AIR · VOICED 1080P WALKTHROUGH</span>
+              <span id="stage-ep" class="bf-ep">EP 01 / 05</span>
             </div>
 
-            <div class="stage-tabs" role="tablist" aria-label="Switch voiced walkthrough">
+            <div class="bf-tabs" role="tablist" aria-label="Select developer tutorial">
               <button type="button" class="vid-tab active" data-idx="0">01 agentwall</button>
               <button type="button" class="vid-tab" data-idx="1">02 prove-it</button>
               <button type="button" class="vid-tab" data-idx="2">03 api-anything</button>
@@ -72,563 +67,284 @@
               <button type="button" class="vid-tab" data-idx="4">05 Hook</button>
             </div>
 
-            <video id="hero-video" class="stage-video" controls preload="none" poster="assets/agentwall-sol.jpg" src="assets/agentwall-motion.mp4"></video>
+            <video id="hero-video" class="bf-video" controls preload="none" poster="assets/agentwall-sol.jpg" src="assets/agentwall-motion.mp4"></video>
 
-            <div class="waveform-strip" aria-hidden="true">
+            <div class="bf-wave" aria-hidden="true">
               <canvas id="wave-canvas"></canvas>
             </div>
 
-            <div class="stage-bar mono">
-              <span id="stage-cmd" style="color:#F5F5F7;">$ npx -y agentwall-cli install</span>
-              <button type="button" id="stage-copy" data-cmd="npx -y agentwall-cli install" class="btn-outline btn-sm" style="color:#F5F5F7;border-color:rgba(245,245,247,0.38);">COPY NPX</button>
+            <div class="bf-cmd mono">
+              <span id="stage-cmd">$ npx -y agentwall-cli install</span>
+              <button type="button" id="stage-copy" data-cmd="npx -y agentwall-cli install" class="ed-ghost">Copy npx</button>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN (42%): RAZOR-SHARP ESSENCE + 2x2 PROOF LEDGER -->
-        <div class="editorial-copy-col">
-          <div class="label editorial-kicker" data-fade>
-            <span>02 // DEVELOPER ADVOCACY &amp; DX</span>
-          </div>
+        <!-- RIGHT (42%): FRAUNCES EDITORIAL HEADLINE & PROOF -->
+        <div class="ed-copy-right" data-choreo>
+          <div class="ed-kicker">ISSUE 02 · DEVELOPER ADVOCACY &amp; DX</div>
 
-          <h1 class="display editorial-h1">
-            <span class="mask"><span class="line">Ship the tool.</span></span>
-            <span class="mask"><span class="line">Teach at <em class="serif-gold">860K+</em></span></span>
-            <span class="mask"><span class="line">scale.</span></span>
+          <h1 class="ed-headline">
+            Ship the tool. Teach at <em>860K+</em> scale.
           </h1>
 
-          <p class="hero-hook" data-fade>
-            <strong>5 zero-dep npm/MCP tools</strong> &amp; viral technical tutorials.
+          <p class="ed-lead">
+            <strong>5 zero-dep npm &amp; MCP packages</strong> paired with high-retention technical tutorials and bilingual developer education.
           </p>
 
-          <div class="editorial-cta-row" data-fade>
-            <a class="btn-jade" href="#quickstarts" data-magnetic>OSS &amp; Guides ↓</a>
-            <a class="btn-outline" href="docs/Kimsang_Silalahi_Portfolio_AI_Developer_Advocate.pdf" target="_blank" rel="noopener" data-magnetic>Media Kit PDF ↗</a>
+          <div class="ed-ctas">
+            <a class="ed-btn-primary" href="#quickstarts">Explore OSS &amp; Guides ↓</a>
+            <button type="button" class="ed-btn-secondary" data-open-dossier="track">Teaching &amp; 18 Certs +</button>
           </div>
 
-          <div class="broadsheet-proof-2x2" data-fade>
-            <div class="bp-cell">
-              <span class="label">TUTORIAL VIEWS</span>
-              <strong class="bp-num" data-count="860" data-decimals="0" data-prefix="~" data-suffix="K+">~860K+</strong>
+          <div class="ed-proof-grid">
+            <div>
+              <strong>~860K+</strong>
+              <span>Tutorial Views</span>
             </div>
-            <div class="bp-cell">
-              <span class="label">CLAUDE CODE GUIDE</span>
-              <strong class="bp-num" data-count="265.4" data-decimals="1" data-suffix="K">265.4K</strong>
+            <div>
+              <strong>265.4K</strong>
+              <span>Claude Code Guide</span>
             </div>
-            <div class="bp-cell">
-              <span class="label">NPM &amp; GLAMA MCP</span>
-              <strong class="bp-num" data-count="5" data-decimals="0" data-suffix=" OSS">5 OSS</strong>
+            <div>
+              <strong>5 OSS</strong>
+              <span>npm &amp; Glama MCPs</span>
             </div>
-            <div class="bp-cell">
-              <span class="label">LINKEDIN + HF DLS</span>
-              <strong class="bp-num" data-count="7077" data-decimals="0" data-suffix="+">7,077+</strong>
+            <div>
+              <strong>7,077+</strong>
+              <span>LinkedIn &amp; 2.1K HF</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 01 // 5-PERSONA DX CONSOLE (MINIMAL 1-LINE PILLS) ==================== -->
-    <section id="dx" class="chapter" data-bg="dark">
-      <div class="chapter-rubric label">
-        <span>01 // DEVELOPER EXPERIENCE</span>
-        <span>ONBOARDING &lt; 30S</span>
-      </div>
+    <!-- ==================== 01 // OFFSET EDITORIAL MAGAZINE SPREAD (OSS, VIRAL GUIDES & DATA) ==================== -->
+    <section id="quickstarts" class="ed-section ed-section-alt">
+      <div class="ed-wrap">
+        <div class="ed-sec-head" data-choreo>
+          <div>
+            <div class="ed-kicker">01 · OPEN-SOURCE &amp; VIRAL STORYTELLING</div>
+            <h2 class="ed-sec-title">Tools &amp; guides builders <em>actually run.</em></h2>
+          </div>
+          <p class="ed-sec-note">Click any card to open full technical details &amp; links.</p>
+        </div>
 
-      <div class="dx-split">
-        <div>
-          <h2 class="h2" style="margin-bottom:18px;">30-second onboarding.</h2>
-          <div class="dx-pills" role="group" aria-label="Select developer persona">
-            <button type="button" class="dx-pill active" data-dx="prompt">
-              <strong>01 · 1-Sentence Agent Prompt</strong>
-            </button>
-            <button type="button" class="dx-pill" data-dx="mcp">
-              <strong>02 · 1-Line Stdio MCP (.mcp.json)</strong>
-            </button>
-            <button type="button" class="dx-pill" data-dx="cli">
-              <strong>03 · Zero-Dep npx CLI</strong>
-            </button>
-            <button type="button" class="dx-pill" data-dx="ci">
-              <strong>04 · 3-Line GitHub Action</strong>
-            </button>
-            <button type="button" class="dx-pill" data-dx="bilingual">
-              <strong>05 · Bilingual EN (C1) &amp; ID</strong>
-            </button>
+        <div class="magazine-spread">
+          <article class="mag-card" data-item-id="claude-viral" tabindex="0" role="button" aria-label="Inspect Viral Developer Video Series">
+            <div class="mag-img-wrap">
+              <img src="assets/frame_75_a.jpg" alt="Viral 60fps developer tutorials" />
+              <span class="mag-badge mono">459K &amp; 265.4K VIEWS</span>
+            </div>
+            <div class="mag-body">
+              <span class="ed-kicker">SHORT-FORM DEV EDUCATION</span>
+              <h3>Claude Code &amp; 60fps Architecture Series</h3>
+              <p>30+ code-compiled tutorials turning complex AI &amp; MCP workflows into viral developer bookmarks.</p>
+              <div class="mag-foot">
+                <span class="mono">@fable6_ · −14 LUFS</span>
+                <span class="mag-cta">Detail →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mag-card mag-offset" data-item-id="agentwall" tabindex="0" role="button" aria-label="Inspect agentwall sandbox and MCP guide">
+            <div class="mag-img-wrap">
+              <img src="assets/agentwall-sol.jpg" alt="agentwall interactive sandbox" />
+              <span class="mag-badge mono">0.06 MS · 104 TESTS</span>
+            </div>
+            <div class="mag-body">
+              <span class="ed-kicker">NPM &amp; GLAMA MCP</span>
+              <h3>agentwall Security &amp; Attack Sandbox</h3>
+              <p>Live exploit-and-defend playground showing how SKILL.md repos leak keys—and blocking them in 0.06 ms.</p>
+              <div class="mag-foot">
+                <span class="mono">Zero-Dep CLI</span>
+                <span class="mag-cta">Detail →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mag-card" data-item-id="prove-it" tabindex="0" role="button" aria-label="Inspect prove-it git-worktree cookbook">
+            <div class="mag-img-wrap">
+              <img src="assets/prove-it-sol.jpg" alt="prove-it CI evaluation report" />
+              <span class="mag-badge mono">+38 PTS LIFT</span>
+            </div>
+            <div class="mag-body">
+              <span class="ed-kicker">EVALUATION COOKBOOK</span>
+              <h3>prove-it Git-Worktree A/B Harness</h3>
+              <p>Reproducible git-commit benchmarks replacing anecdotal prompt hype with 95% bootstrap CIs.</p>
+              <div class="mag-foot">
+                <span class="mono">−50% Token Cost</span>
+                <span class="mag-cta">Detail →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mag-card mag-offset" data-item-id="api-qa" tabindex="0" role="button" aria-label="Inspect api-anything and qa-anything">
+            <div class="mag-img-wrap">
+              <img src="assets/api-anything-sol.jpg" alt="api-anything 9ms compiler" />
+              <span class="mag-badge mono">9 MS SDK · SPEC.TS</span>
+            </div>
+            <div class="mag-body">
+              <span class="ed-kicker">DEVELOPER VELOCITY</span>
+              <h3>api-anything &amp; qa-anything CLIs</h3>
+              <p>60s HAR-to-SDK compiler &amp; autonomous DOM XSS Playwright test synthesizer.</p>
+              <div class="mag-foot">
+                <span class="mono">OpenAPI 3.1 · SARIF</span>
+                <span class="mag-cta">Detail →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mag-card" data-item-id="hf-dataset" tabindex="0" role="button" aria-label="Inspect Hugging Face Bilingual Dataset and FlyRank">
+            <div class="mag-img-wrap">
+              <img src="assets/huggingface-800.webp" alt="Hugging Face ID-EN dataset" />
+              <span class="mag-badge mono">2,100+ DOWNLOADS</span>
+            </div>
+            <div class="mag-body">
+              <span class="ed-kicker">OPEN DATA &amp; SEARCH ML</span>
+              <h3>ID–EN Agentic Dataset &amp; 79M Ranker</h3>
+              <p>1,182 Polars-cleaned bilingual agent pairs on Hugging Face + FlyRank DuckDB starter repo.</p>
+              <div class="mag-foot">
+                <span class="mono">HF Hub · DEV.to</span>
+                <span class="mag-cta">Detail →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mag-card mag-offset" data-item-id="partner-apps" tabindex="0" role="button" aria-label="Inspect Partner Launches and BuildInPublic apps">
+            <div class="mag-img-wrap">
+              <img src="assets/citeready-live-800.webp" alt="CiteReady and partner reference apps" />
+              <span class="mag-badge mono">23.8K+ &amp; 120+ / 24H</span>
+            </div>
+            <div class="mag-body">
+              <span class="ed-kicker">PARTNER FILMS &amp; #BUILDINPUBLIC</span>
+              <h3>BangunWeb Launch, CiteReady &amp; remake-anything</h3>
+              <p>Commercial partner API walkthroughs, $0-budget viral case studies, and 91/100 video-as-code OSS.</p>
+              <div class="mag-foot">
+                <span class="mono">Live Reference Apps</span>
+                <span class="mag-cta">Detail →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 // ASYMMETRIC 5-PERSONA DX CONSOLE ==================== -->
+    <section id="dx" class="ed-section">
+      <div class="ed-wrap dx-layout">
+        <div class="dx-intro">
+          <div class="ed-kicker">02 · DX ARCHITECTURE</div>
+          <h2 class="ed-sec-title">30-second <em>onboarding.</em></h2>
+          <p class="ed-sec-note" style="margin-top:12px;">Every open-source package ships 5 friction-free adoption paths.</p>
+
+          <div class="dx-menu" role="group" aria-label="Select onboarding persona">
+            <button type="button" class="dx-btn active" data-dx="prompt">01 · 1-Sentence Agent Prompt</button>
+            <button type="button" class="dx-btn" data-dx="mcp">02 · 1-Line Stdio MCP (.mcp.json)</button>
+            <button type="button" class="dx-btn" data-dx="cli">03 · Zero-Dep Guided npx CLI</button>
+            <button type="button" class="dx-btn" data-dx="ci">04 · 3-Line GitHub Action Gate</button>
+            <button type="button" class="dx-btn" data-dx="bilingual">05 · Bilingual EN (C1) &amp; ID Data</button>
           </div>
         </div>
 
-        <div class="dx-console">
-          <div class="label" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#F5F5F7;padding-bottom:12px;border-bottom:1px solid rgba(245,245,247,0.18);">
-            <span id="dx-head" style="color:#E2C064;">PATH 01 // AGENT PROMPT</span>
-            <div style="display:flex;gap:6px;">
-              <button type="button" id="dx-run" class="btn-jade btn-sm">▶ SIMULATE</button>
-              <button type="button" id="dx-copy" class="btn-outline btn-sm" style="color:#F5F5F7;border-color:rgba(245,245,247,0.35);">COPY</button>
+        <div class="dx-terminal">
+          <div class="dxt-bar mono">
+            <span id="dx-head">PATH 01 // AGENT PROMPT (SKILL.MD)</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="dx-run" class="dxt-run">▶ Simulate</button>
+              <button type="button" id="dx-copy" class="ed-ghost" style="color:#F5F5F7;border-color:rgba(255,255,255,0.24);">Copy</button>
             </div>
           </div>
           <pre id="dx-code">"Install agentwall on this repository so every PreToolUse bash call and stdio MCP response is scanned for .env and API secrets, then run the self-test suite."</pre>
-          <div id="dx-sim-out" class="dx-sim-out mono" aria-live="polite"></div>
-          <div class="label" style="opacity:0.5;">SHIPPED ACROSS ALL 5 OPEN-SOURCE PACKAGES</div>
+          <div id="dx-sim-out" class="dxt-out mono" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02 // VIRAL PROOF & COLLAPSED OSS QUICKSTARTS ==================== -->
-    <section id="quickstarts" class="chapter chapter-elev" data-bg="dark">
-      <div class="chapter-rubric label">
-        <span>02 // OSS REPOS &amp; VIRAL REACH</span>
-        <span>CLICK ANY ROW FOR DETAIL</span>
-      </div>
-      <h2 class="h2">Tools &amp; Tutorials Builders Run.</h2>
-
-      <!-- ESSENCE-ONLY VIRAL METRIC TILES (ZERO PARAGRAPH CLUTTER) -->
-      <div class="viral-grid">
-        <div class="viral-card">
-          <span class="label" style="color:var(--amber);">01 // TECH SHORT</span>
-          <strong class="viral-num">459K</strong>
-          <span class="viral-tag">60fps Architecture Hook</span>
-        </div>
-        <div class="viral-card">
-          <span class="label" style="color:var(--amber);">02 // CLAUDE CODE</span>
-          <strong class="viral-num">265.4K</strong>
-          <span class="viral-tag">MCP Workflow Guide</span>
-        </div>
-        <div class="viral-card">
-          <span class="label" style="color:var(--amber);">03 // PARTNER FILM</span>
-          <strong class="viral-num">23.8K+</strong>
-          <span class="viral-tag">BangunWeb API Launch</span>
-        </div>
-        <div class="viral-card">
-          <span class="label" style="color:var(--amber);">04 // OPEN DATA</span>
-          <strong class="viral-num">2,100+</strong>
-          <span class="viral-tag">HF ID–EN Agentic DLs</span>
-        </div>
-      </div>
-
-      <!-- ALL 6 ROWS COLLAPSED BY DEFAULT — OPEN DETAIL ON CLICK -->
-      <div class="q-list">
-        <article class="q-item">
-          <button type="button" class="q-btn" aria-expanded="false">
-            <span class="label" style="color:var(--amber);">01</span>
-            <span><span class="q-title">agentwall</span><span class="q-sub">Attack sandbox &amp; MCP security guide</span></span>
-            <span class="q-cat label">104 Tests</span>
-            <span class="q-metric mono" style="color:var(--amber);font-weight:700;text-align:right;">0.06 ms</span>
-            <span class="q-detail-pill label">Detail +</span>
-          </button>
-          <div class="q-drawer">
-            <div class="q-body">
-              <img src="assets/agentwall-sol.jpg" alt="agentwall sandbox" />
-              <div>
-                <p style="font-size:0.92rem;color:var(--muted);margin-bottom:14px;">Shows developers live how malicious SKILL.md repos exfiltrate <code class="mono">.env</code> keys—and stops them across PreToolUse, PostToolUse, and stdio MCP.</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-jade btn-sm" href="https://kimsang-agent-suite.vercel.app/#agentwall" target="_blank" rel="noopener">Interactive Sandbox ↗</a>
-                  <a class="btn-outline btn-sm" href="https://github.com/kim40404/agentwall" target="_blank" rel="noopener">Docs &amp; Repo ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="q-item">
-          <button type="button" class="q-btn" aria-expanded="false">
-            <span class="label" style="color:var(--amber);">02</span>
-            <span><span class="q-title">prove-it</span><span class="q-sub">Git-worktree A/B eval cookbook</span></span>
-            <span class="q-cat label">95% CI</span>
-            <span class="q-metric mono" style="color:var(--amber);font-weight:700;text-align:right;">+38 pts</span>
-            <span class="q-detail-pill label">Detail +</span>
-          </button>
-          <div class="q-drawer">
-            <div class="q-body">
-              <img src="assets/prove-it-sol.jpg" alt="prove-it CI report" />
-              <div>
-                <p style="font-size:0.92rem;color:var(--muted);margin-bottom:14px;">Replaces anecdotal prompt hype with held-out git bugfix benchmarks in clean worktrees (+38 pts pass rate, −50% cost).</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-jade btn-sm" href="https://kimsang-agent-suite.vercel.app/demos/prove-it-report.html" target="_blank" rel="noopener">Live CI Report ↗</a>
-                  <a class="btn-outline btn-sm" href="https://github.com/kim40404/prove-it" target="_blank" rel="noopener">Docs &amp; Repo ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="q-item">
-          <button type="button" class="q-btn" aria-expanded="false">
-            <span class="label" style="color:var(--amber);">03</span>
-            <span><span class="q-title">api-anything &amp; qa-anything</span><span class="q-sub">9 ms HAR-to-SDK &amp; Playwright codegen</span></span>
-            <span class="q-cat label">OpenAPI · SARIF</span>
-            <span class="q-metric mono" style="color:var(--amber);font-weight:700;text-align:right;">9 ms SDK</span>
-            <span class="q-detail-pill label">Detail +</span>
-          </button>
-          <div class="q-drawer">
-            <div class="q-body">
-              <img src="assets/api-anything-sol.jpg" alt="api-anything compiler" />
-              <div>
-                <p style="font-size:0.92rem;color:var(--muted);margin-bottom:14px;">Zero-secret TS/Python SDK + safe MCP generation from browser traffic, paired with 0-FP DOM XSS fuzzing &amp; <code class="mono">spec.ts</code> synthesis.</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-jade btn-sm" href="https://github.com/kim40404/api-anything" target="_blank" rel="noopener">api-anything ↗</a>
-                  <a class="btn-outline btn-sm" href="https://github.com/kim40404/qa-anything" target="_blank" rel="noopener">qa-anything ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="q-item">
-          <button type="button" class="q-btn" aria-expanded="false">
-            <span class="label" style="color:var(--amber);">04</span>
-            <span><span class="q-title">ID–EN Agentic Dataset &amp; FlyRank</span><span class="q-sub">1,182 Polars pairs + 79M DuckDB starter</span></span>
-            <span class="q-cat label">HF Hub</span>
-            <span class="q-metric mono" style="color:var(--amber);font-weight:700;text-align:right;">2,100+ DL</span>
-            <span class="q-detail-pill label">Detail +</span>
-          </button>
-          <div class="q-drawer">
-            <div class="q-body">
-              <img src="assets/huggingface-800.webp" alt="Hugging Face dataset" />
-              <div>
-                <p style="font-size:0.92rem;color:var(--muted);margin-bottom:14px;">Open bilingual agent benchmark (2.1K+ downloads), FlyRank search ranking starter (0.24→0.74), plus DEV.to &amp; LinkedIn essays.</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-jade btn-sm" href="https://huggingface.co/datasets/Kimsang766/agentic-ai-instructions-id-en-cleaned" target="_blank" rel="noopener">HF Dataset ↗</a>
-                  <a class="btn-outline btn-sm" href="https://dev.to/kimsang766" target="_blank" rel="noopener">dev.to/kimsang766 ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="q-item">
-          <button type="button" class="q-btn" aria-expanded="false">
-            <span class="label" style="color:var(--amber);">05</span>
-            <span><span class="q-title">remake-anything</span><span class="q-sub">FFmpeg + CIELAB video-to-TSX engine</span></span>
-            <span class="q-cat label">Remotion</span>
-            <span class="q-metric mono" style="color:var(--amber);font-weight:700;text-align:right;">91/100</span>
-            <span class="q-detail-pill label">Detail +</span>
-          </button>
-          <div class="q-drawer">
-            <div class="q-body">
-              <img src="assets/remake-anything-sol.jpg" alt="remake-anything Remotion tutorial compiler" />
-              <div>
-                <p style="font-size:0.92rem;color:var(--muted);margin-bottom:14px;">Compiles screen demos into deterministic 60fps Remotion TypeScript components—powering 30+ −14 LUFS technical films.</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-jade btn-sm" href="https://kimsang-agent-suite.vercel.app/demos/remake-score.html" target="_blank" rel="noopener">6-Axis Score Demo ↗</a>
-                  <a class="btn-outline btn-sm" href="https://github.com/kim40404/remake-anything" target="_blank" rel="noopener">Docs &amp; Repo ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="q-item">
-          <button type="button" class="q-btn" aria-expanded="false">
-            <span class="label" style="color:var(--amber);">06</span>
-            <span><span class="q-title">#BuildInPublic Reference Apps</span><span class="q-sub">CiteReady ($0 GEO), LolosPCPM &amp; EPL CGAN</span></span>
-            <span class="q-cat label">Case Studies</span>
-            <span class="q-metric mono" style="color:var(--amber);font-weight:700;text-align:right;">120+ / 24h</span>
-            <span class="q-detail-pill label">Detail +</span>
-          </button>
-          <div class="q-drawer">
-            <div class="q-body">
-              <img src="assets/citeready-live-800.webp" alt="CiteReady and BuildInPublic reference apps" />
-              <div>
-                <p style="font-size:0.92rem;color:var(--muted);margin-bottom:14px;">Public write-ups &amp; live apps: scaling an AI web app to 120+ users in &lt;24h on $0 budget, $0 Ollama fallbacks in CiteReady, and PyTorch CGAN + D3.js club analytics.</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-jade btn-sm" href="https://cite-ready.vercel.app" target="_blank" rel="noopener">CiteReady Live ↗</a>
-                  <a class="btn-outline btn-sm" href="https://siahaanplaymaker.streamlit.app/" target="_blank" rel="noopener">EPL CGAN ↗</a>
-                  <a class="btn-outline btn-sm" href="https://www.linkedin.com/feed/update/urn:li:activity:7502761782755786752/" target="_blank" rel="noopener">&lt;24h Article ↗</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ==================== 03 // TALKS (ABSTRACT ON CLICK) & COMPACT DOSSIER VAULT ==================== -->
-    <section id="talks" class="chapter" data-bg="dark">
-      <div class="chapter-rubric label">
-        <span>03 // WORKSHOPS &amp; DOSSIER</span>
-        <span>EN C1 ADVANCED · INDONESIAN</span>
-      </div>
-      <h2 class="h2">Sessions &amp; Track Record.</h2>
-
-      <div class="tickets-3">
-        <article class="ticket">
+    <!-- ==================== 03 // WORKSHOPS & SPEAKER SNAPSHOT ==================== -->
+    <section id="talks" class="ed-section ed-section-alt">
+      <div class="ed-wrap">
+        <div class="ed-sec-head">
           <div>
-            <div class="label" style="color:var(--amber);margin-bottom:8px;">WORKSHOP · 60–90 MIN</div>
-            <h3 style="font-family:var(--ff-display);font-size:1.28rem;">Hardening Coding Agents &amp; MCP</h3>
-            <details class="mini-fold">
-              <summary class="label">Abstract +</summary>
-              <p>Live exploit-and-defend lab: SKILL.md prompt injection, 0.06 ms PreToolUse hooks, and SARIF CI gates.</p>
-            </details>
+            <div class="ed-kicker">03 · WORKSHOPS &amp; KEYNOTES (EN C1 / ID)</div>
+            <h2 class="ed-sec-title">Ready-to-deliver <em>sessions.</em></h2>
           </div>
-          <a class="btn-outline btn-sm" href="mailto:kimsilalahi@gmail.com?subject=Workshop%3A%20Hardening%20AI%20Agents">Book Workshop →</a>
-        </article>
+          <button type="button" class="ed-btn-secondary" data-open-dossier="media">Articles &amp; Press →</button>
+        </div>
 
-        <article class="ticket">
-          <div>
-            <div class="label" style="color:var(--amber);margin-bottom:8px;">KEYNOTE · 30 MIN</div>
-            <h3 style="font-family:var(--ff-display);font-size:1.28rem;">Git-Worktree Skill Evals</h3>
-            <details class="mini-fold">
-              <summary class="label">Abstract +</summary>
-              <p>Mining real git commits into held-out A/B benchmarks with 95% bootstrap confidence intervals.</p>
-            </details>
-          </div>
-          <a class="btn-outline btn-sm" href="mailto:kimsilalahi@gmail.com?subject=Talk%3A%20Git-Worktree%20Evals">Invite Talk →</a>
-        </article>
+        <div class="talks-grid">
+          <article class="talk-card" data-item-id="talk-security" tabindex="0" role="button">
+            <span class="ed-kicker">WORKSHOP · 60–90 MIN</span>
+            <h3>Hardening Coding Agents &amp; MCP Servers</h3>
+            <div class="mag-foot">
+              <span class="mono">Live Exploit Lab</span>
+              <span class="mag-cta">Abstract &amp; Book →</span>
+            </div>
+          </article>
 
-        <article class="ticket">
-          <div>
-            <div class="label" style="color:var(--amber);margin-bottom:8px;">DEVREL LAB · 45 MIN</div>
-            <h3 style="font-family:var(--ff-display);font-size:1.28rem;">Code-Driven Dev Video (860K+)</h3>
-            <details class="mini-fold">
-              <summary class="label">Abstract +</summary>
-              <p>Compiling 60fps technical tutorials from Playwright &amp; Remotion with word-synced voiceover.</p>
-            </details>
-          </div>
-          <a class="btn-outline btn-sm" href="mailto:kimsilalahi@gmail.com?subject=Lab%3A%20Code-Driven%20Dev%20Video">Invite Lab →</a>
-        </article>
-      </div>
+          <article class="talk-card" data-item-id="talk-evals" tabindex="0" role="button">
+            <span class="ed-kicker">KEYNOTE · 30 MIN</span>
+            <h3>Stop Vibe-Checking Skills: Git-Worktree Evals</h3>
+            <div class="mag-foot">
+              <span class="mono">95% Bootstrap CIs</span>
+              <span class="mag-cta">Abstract &amp; Book →</span>
+            </div>
+          </article>
 
-      <!-- COMPACT SPEAKER SNAPSHOT + COLLAPSIBLE DOSSIER VAULT -->
-      <div id="devrel-dossier" class="exec-dossier-wrap">
-        <div class="exec-bar">
-          <div class="exec-identity">
-            <img class="exec-avatar" src="assets/portrait-formal-800.webp" alt="Kimsang Silalahi" />
+          <article class="talk-card" data-item-id="talk-video" tabindex="0" role="button">
+            <span class="ed-kicker">DEVREL LAB · 45 MIN</span>
+            <h3>Code-Driven Dev Video: 0 to 860K+ Views</h3>
+            <div class="mag-foot">
+              <span class="mono">Remotion + Voice Sync</span>
+              <span class="mag-cta">Abstract &amp; Book →</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- SPEAKER SNAPSHOT CARD -->
+        <div class="speaker-banner">
+          <div class="sb-left">
+            <img class="sb-avatar" src="assets/portrait-formal-800.webp" alt="Kimsang Silalahi" />
             <div>
-              <div class="label" style="color:var(--amber);">VERIFIED EDUCATOR &amp; DEVREL PROFILE · ● EN C1 / ID</div>
-              <h3 class="exec-name">Kimsang Silalahi</h3>
-              <div class="exec-tags label">
-                <span>~860K+ Views (30+ Films)</span>
-                <span>·</span>
-                <span>KBRI Malaysia Teacher</span>
-                <span>·</span>
-                <span>18/18 Anthropic</span>
-                <span>·</span>
-                <span>3.78 Cum Laude</span>
-              </div>
+              <div class="ed-kicker">SPEAKER &amp; EDUCATOR PROFILE</div>
+              <h3>Kimsang Silalahi</h3>
+              <p>KBRI Malaysia Classroom Teacher · ~860K+ Tutorial Views · 18/18 Anthropic · B.Sc. CS Cum Laude</p>
             </div>
           </div>
-
-          <button type="button" id="toggle-dr-vault" class="btn-jade btn-sm" aria-expanded="false">
-            <span id="dr-vault-label">+ Open Full Dossier (Track · 18 Certs · Press · 70+ Skills)</span>
-          </button>
-        </div>
-
-        <div id="dr-vault" class="dr-dossier is-collapsed">
-          <div class="dr-head">
-            <div class="dr-tabs" role="tablist" aria-label="Developer Advocate profile tabs">
-              <button type="button" class="dr-tab active" data-dr-tab="track">01 DevRel Track (06)</button>
-              <button type="button" class="dr-tab" data-dr-tab="certs">02 Certifications (18)</button>
-              <button type="button" class="dr-tab" data-dr-tab="media">03 Press &amp; Articles</button>
-              <button type="button" class="dr-tab" data-dr-tab="skills">04 DX Skills (70+)</button>
-            </div>
-          </div>
-
-          <!-- TAB 01: COMPACT EXPANDABLE CAREER ROLES -->
-          <div class="dr-pane is-active" data-dr-pane="track">
-            <div class="dr-timeline">
-              <details class="role-fold" open>
-                <summary class="role-summary">
-                  <span class="label role-date">Sep 2026 — Now</span>
-                  <strong class="role-title">AI Developer Educator &amp; OSS Author — @fable6_ &amp; GitHub</strong>
-                  <span class="mono role-badge">~860K+ Views · 5 OSS</span>
-                </summary>
-                <p class="role-detail">Produced 30+ code-rendered 60fps technical films (265.4K Claude Code guide, 49.7K+ likes, −14 LUFS audio), grew 7,077+ LinkedIn followers, shipped 5 zero-dep npm/MCP tools, and delivered BangunWeb's 23.8K+ partner API walkthrough.</p>
-              </details>
-
-              <details class="role-fold">
-                <summary class="role-summary">
-                  <span class="label role-date">Jul — Aug 2026</span>
-                  <strong class="role-title">AI Engineer Intern — FlyRank AI (Remote)</strong>
-                  <span class="mono role-badge">79M Starter · −80% Draft</span>
-                </summary>
-                <p class="role-detail">Authored a documented ~79M-row DuckDB search ML starter repository (0.24 → 0.74 Precision@50) and Claude content workflows (−80% drafting time). <a class="dr-link" href="https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang" target="_blank" rel="noopener">Verify Cert ↗</a></p>
-              </details>
-
-              <details class="role-fold">
-                <summary class="role-summary">
-                  <span class="label role-date">2023 — 2024</span>
-                  <strong class="role-title">Classroom Teacher &amp; Tech Fellow — KBRI Malaysia &amp; INTI Univ.</strong>
-                  <span class="mono role-badge">Embassy Teaching</span>
-                </summary>
-                <p class="role-detail">Taught full-time classroom lessons at Sanggar Bimbingan KBRI Malaysia, facilitated cross-cultural student tech workshops at INTI University, and led digital literacy outreach. <a class="dr-link" href="https://iao.usu.ac.id/id/berita/mahasiswa-usu-berpartisipasi-dalam-program-kemanusiaan-di-malaysia" target="_blank" rel="noopener">USU Press ↗</a></p>
-              </details>
-
-              <details class="role-fold">
-                <summary class="role-summary">
-                  <span class="label role-date">Feb — Sep 2025</span>
-                  <strong class="role-title">Hackathon Team Lead (Decodream) &amp; Frontend (CareerVerse)</strong>
-                  <span class="mono role-badge">ICP HUB Indonesia</span>
-                </summary>
-                <p class="role-detail">Led daily stand-ups &amp; code reviews on Hackathon 11: Decodream (Motoko + AI APIs) and documented Hackathon 16: CareerVerse on DoraHacks (−40% load time).</p>
-              </details>
-
-              <details class="role-fold">
-                <summary class="role-summary">
-                  <span class="label role-date">Jul — Aug 2024</span>
-                  <strong class="role-title">Staff Digital Trainer &amp; PR Media Intern — Kemenkumham RI</strong>
-                  <span class="mono role-badge">−60% Manual Work</span>
-                </summary>
-                <p class="role-detail">Conducted live staff software trainings, built the internship guide website, produced promo videos, and automated legal document processing. <a class="dr-link" href="https://sumaker.kemenkumham.go.id/qrcode/read/s/55/d82129f30e6eac95d9ee7b6d843f575c3db620f1/15253813" target="_blank" rel="noopener">Verify QR ↗</a></p>
-              </details>
-
-              <details class="role-fold">
-                <summary class="role-summary">
-                  <span class="label role-date">2021 — 2026</span>
-                  <strong class="role-title">Open Dataset Author &amp; B.Sc. CS Cum Laude (USU)</strong>
-                  <span class="mono role-badge">2,100+ HF DLs · 3.78</span>
-                </summary>
-                <p class="role-detail">Published the 1,182-pair ID–EN Agentic Dataset on Hugging Face, presented PyTorch CGAN + D3.js tactics to football clubs, completed 260h KEMNAKER certification, and led 25+ campus event volunteers.</p>
-              </details>
-            </div>
-          </div>
-
-          <!-- TAB 02: 18 VERIFIED CREDENTIALS -->
-          <div class="dr-pane" data-dr-pane="certs">
-            <div class="dr-cert-grid">
-              <a class="dr-cert" href="https://cert.efset.org/en/SNNQEs" target="_blank" rel="noopener">
-                <span class="label">EF SET · APR 2026</span>
-                <strong>English C1 Advanced (62/100 · IELTS 6.5–7.5)</strong>
-                <span class="mono">cert.efset.org/en/SNNQEs ↗</span>
-              </a>
-              <a class="dr-cert" href="https://verify.skilljar.com/c/hfxf4vqwwny6" target="_blank" rel="noopener">
-                <span class="label">ANTHROPIC ACADEMY (18/18)</span>
-                <strong>Claude Code in Action &amp; AI Fluency for Educators</strong>
-                <span class="mono">hfxf4vqwwny6 ↗</span>
-              </a>
-              <a class="dr-cert" href="https://verify.skilljar.com/c/kv9cdruvd4tx" target="_blank" rel="noopener">
-                <span class="label">ANTHROPIC ACADEMY</span>
-                <strong>Model Context Protocol (MCP) &amp; Subagents</strong>
-                <span class="mono">kv9cdruvd4tx · v5p2x5rdnm3i ↗</span>
-              </a>
-              <a class="dr-cert" href="https://verify.skilljar.com/c/s9jnie5shj2h" target="_blank" rel="noopener">
-                <span class="label">ANTHROPIC ACADEMY</span>
-                <strong>Building with the Claude API (Tools &amp; RAG)</strong>
-                <span class="mono">s9jnie5shj2h ↗</span>
-              </a>
-              <a class="dr-cert" href="https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang" target="_blank" rel="noopener">
-                <span class="label">FLYRANK AI · SEP 2026</span>
-                <strong>AI Fluency &amp; AI Marketing Distinction</strong>
-                <span class="mono">FR-D11-587CF-10A70 ↗</span>
-              </a>
-              <a class="dr-cert" href="https://www.credly.com/badges/790af1fc-467a-4afe-ae5d-93e3fbafb13e/linked_in_profile" target="_blank" rel="noopener">
-                <span class="label">MICROSOFT, KEMNAKER &amp; OJK (+10)</span>
-                <strong>AI Skills Fest · 260h Web Dev · OJK KARISMA</strong>
-                <span class="mono">Credly Verified ↗</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- TAB 03: ARTICLES & PRESS -->
-          <div class="dr-pane" data-dr-pane="media">
-            <div class="dr-cert-grid">
-              <a class="dr-cert" href="https://www.linkedin.com/feed/update/urn:li:activity:7502761782755786752/" target="_blank" rel="noopener">
-                <span class="label">#BUILDINPUBLIC</span>
-                <strong>AI Web App in &lt;24h: 120+ Users at $0 Budget ↗</strong>
-              </a>
-              <a class="dr-cert" href="https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/recent-activity/articles/" target="_blank" rel="noopener">
-                <span class="label">MODEL ROUTING ESSAY</span>
-                <strong>Opus-Level Quality with Free Model Routing ↗</strong>
-              </a>
-              <a class="dr-cert" href="https://iao.usu.ac.id/id/berita/mahasiswa-usu-berpartisipasi-dalam-program-kemanusiaan-di-malaysia" target="_blank" rel="noopener">
-                <span class="label">UNIVERSITY PRESS</span>
-                <strong>USU Feature: Teaching at KBRI &amp; INTI Malaysia ↗</strong>
-              </a>
-              <a class="dr-cert" href="https://dev.to/kimsang766" target="_blank" rel="noopener">
-                <span class="label">TUTORIAL ARCHIVE</span>
-                <strong>DEV.to (@kimsang766) &amp; LinkedIn Video Guides ↗</strong>
-              </a>
-            </div>
-          </div>
-
-          <!-- TAB 04: DX SKILLS (70+) -->
-          <div class="dr-pane" data-dr-pane="skills">
-            <div class="dr-skills-grid">
-              <div class="dr-skill-box">
-                <span class="label">01 // DEV EDUCATION</span>
-                <div class="dr-chips">
-                  <span>Curriculum Design</span><span>Live Workshops</span><span>EN/ID Scripting</span><span>60fps Code Video</span><span>Remotion TSX</span><span>ElevenLabs Sync</span><span>Technical Writing</span>
-                </div>
-              </div>
-              <div class="dr-skill-box">
-                <span class="label">02 // DX &amp; MCP TOOLING</span>
-                <div class="dr-chips">
-                  <span>Stdio MCP</span><span>Claude Hooks</span><span>0-Dep Node CLIs</span><span>OpenAPI 3.1</span><span>SKILL.md</span><span>SARIF 2.1.0</span><span>Playwright</span><span>Worktree Evals</span>
-                </div>
-              </div>
-              <div class="dr-skill-box">
-                <span class="label">03 // AI &amp; FULL-STACK</span>
-                <div class="dr-chips">
-                  <span>Python</span><span>TypeScript</span><span>Claude API &amp; RAG</span><span>LiteLLM / Ollama</span><span>FastAPI</span><span>Next.js 15</span><span>Supabase</span><span>DuckDB (~79M)</span><span>PyTorch / D3.js</span>
-                </div>
-              </div>
-              <div class="dr-skill-box">
-                <span class="label">04 // COMMUNITY</span>
-                <div class="dr-chips">
-                  <span>English (C1)</span><span>Indonesian (Native)</span><span>Hackathon Leadership</span><span>Partner API Launches</span><span>OSS Maintenance</span>
-                </div>
-              </div>
-            </div>
+          <div class="sb-actions">
+            <button type="button" class="ed-btn-primary" data-open-dossier="track">Open Full Dossier +</button>
+            <button type="button" class="ed-btn-secondary" data-open-dossier="certs">18 Certificates →</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONNECTED 3-PORTFOLIO ECOSYSTEM SWITCHER ==================== -->
-    <section class="chapter ecosystem-bridge" data-bg="dark">
-      <div class="eco-head">
-        <div>
-          <div class="label" style="color:var(--amber);margin-bottom:6px;">3 SPECIALIST WORLDS</div>
-          <h2 class="h2">Other Disciplines.</h2>
-        </div>
-        <button type="button" class="btn-outline btn-sm" data-triad-jump="hub">← 3 Dots Hub</button>
-      </div>
-
-      <div class="eco-cards">
-        <button type="button" class="eco-card" data-triad-jump="applied-ai">
-          <span class="label">01 · SWITCH ↗</span>
-          <strong>AI Engineer</strong>
-          <p class="label" style="opacity:0.65;">0.06 ms MCP · A/B Evals · 79M ML</p>
-        </button>
-
-        <div class="eco-card is-here">
-          <span class="label" style="color:var(--amber);">02 · VIEWING</span>
-          <strong>AI Developer Advocate</strong>
-          <p class="label" style="opacity:0.65;">~860K+ Views · 265K Guide · 5 OSS</p>
-        </div>
-
-        <button type="button" class="eco-card" data-triad-jump="creative-tech">
-          <span class="label">03 · SWITCH ↗</span>
-          <strong>AI Creative Technologies</strong>
-          <p class="label" style="opacity:0.65;">60fps Code Film · 10-Ch OS · 3D</p>
-        </button>
       </div>
     </section>
   </main>
 
-  <footer id="contact" class="footer" data-bg="dark">
-    <div>
-      <div class="chapter-rubric label" style="margin-bottom:20px;">
-        <span>04 // DIRECT INVITE</span>
-        <span>KIMSILALAHI@GMAIL.COM</span>
+  <!-- ==================== SPACIOUS ZERO-CLIPPING EDITORIAL FOOTER ==================== -->
+  <footer id="contact" class="ed-footer">
+    <div class="ed-wrap">
+      <div class="edf-top">
+        <div>
+          <div class="ed-kicker">04 · DIRECT INVITE</div>
+          <h2 class="edf-display">Turn your SDK into every builder’s <em>favorite.</em></h2>
+        </div>
+        <div class="ed-ctas">
+          <a class="ed-btn-primary" href="mailto:kimsilalahi@gmail.com">kimsilalahi@gmail.com</a>
+          <a class="ed-btn-secondary" href="docs/Kimsang_Silalahi_Portfolio_AI_Developer_Advocate.pdf" target="_blank" rel="noopener">Media Kit PDF ↗</a>
+          <a class="ed-btn-secondary" href="docs/Kimsang_Silalahi_Deck_AI_Developer_Advocate.pdf" target="_blank" rel="noopener">Speaker Deck ↗</a>
+        </div>
       </div>
-      <h2 class="display" style="max-width:14ch;">Turn your SDK into every builder’s <em class="serif-gold">favorite.</em></h2>
 
-      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn-jade" href="mailto:kimsilalahi@gmail.com" data-magnetic>kimsilalahi@gmail.com</a>
-        <a class="btn-outline" href="docs/Kimsang_Silalahi_Portfolio_AI_Developer_Advocate.pdf" target="_blank" rel="noopener">Media Kit PDF ↗</a>
-        <a class="btn-outline" href="docs/Kimsang_Silalahi_Deck_AI_Developer_Advocate.pdf" target="_blank" rel="noopener">Speaker Deck ↗</a>
+      <div class="edf-links">
+        <a href="https://www.tiktok.com/@fable6_" target="_blank" rel="noopener"><strong>TikTok @fable6_ ↗</strong><span>~860K+ Tutorial Views</span></a>
+        <a href="https://github.com/kim40404" target="_blank" rel="noopener"><strong>GitHub ↗</strong><span>5 npm &amp; MCP Packages</span></a>
+        <a href="https://dev.to/kimsang766" target="_blank" rel="noopener"><strong>DEV.to ↗</strong><span>Technical Articles</span></a>
+        <a href="https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" target="_blank" rel="noopener"><strong>LinkedIn ↗</strong><span>7,077 Followers</span></a>
       </div>
-    </div>
 
-    <div>
-      <div class="social-grid">
-        <a href="https://www.tiktok.com/@fable6_" target="_blank" rel="noopener"><strong>TikTok @fable6_ ↗</strong><span class="label" style="opacity:0.55;">~860K+ Views</span></a>
-        <a href="https://github.com/kim40404" target="_blank" rel="noopener"><strong>GitHub ↗</strong><span class="label" style="opacity:0.55;">5 OSS Packages</span></a>
-        <a href="https://dev.to/kimsang766" target="_blank" rel="noopener"><strong>DEV.to ↗</strong><span class="label" style="opacity:0.55;">Tech Guides</span></a>
-        <a href="https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" target="_blank" rel="noopener"><strong>LinkedIn ↗</strong><span class="label" style="opacity:0.55;">7,077 Followers</span></a>
-      </div>
-      <div class="footer-colophon label">
-        <span style="display:inline-flex;align-items:center;gap:10px;">
-          <img class="k-brand-logo k-brand-logo--sm" src="icon-192.png" alt="" />
+      <div class="edf-meta mono">
+        <span class="edf-brand">
+          <img src="icon-192.png" alt="" />
           <span>© 2026 Kimsang Silalahi · AI Developer Advocate</span>
         </span>
         <span>Medan (UTC+7) · <a href="llms.txt" target="_blank">llms.txt</a> · <a href="resume.json" target="_blank">resume.json</a></span>
@@ -636,9 +352,129 @@
     </div>
   </footer>
 
-  <script src="vendor/lenis.min.js"></script>
+  <!-- ==================== SLIDE-OVER DETAIL & DEVREL DOSSIER SHEET ==================== -->
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+
+  <aside id="detail-sheet" class="detail-sheet" aria-hidden="true" aria-label="Editorial detail sheet">
+    <div class="sheet-top">
+      <span id="sheet-kicker" class="ed-kicker">FEATURE DETAIL</span>
+      <button type="button" id="sheet-close" class="ed-ghost" aria-label="Close detail sheet">Close ✕</button>
+    </div>
+
+    <div id="sheet-item-body" class="sheet-body" hidden></div>
+
+    <div id="sheet-dossier-body" class="sheet-body" hidden>
+      <h3 class="sheet-title">Complete DevRel &amp; Educator Dossier</h3>
+      <p class="sheet-sub">Teaching track record, 18 official certifications, press coverage &amp; 70+ skills.</p>
+
+      <div class="sheet-tabs" role="tablist">
+        <button type="button" class="sheet-tab active" data-dtab="track">DevRel Track</button>
+        <button type="button" class="sheet-tab" data-dtab="certs">18 Certs</button>
+        <button type="button" class="sheet-tab" data-dtab="media">Press &amp; Essays</button>
+        <button type="button" class="sheet-tab" data-dtab="skills">70+ Skills</button>
+      </div>
+
+      <div class="dpane is-active" data-dpane="track">
+        <div class="d-list">
+          <div class="d-item">
+            <div class="d-row"><span class="mono">Sep 2026 — Now</span><span class="d-pill">~860K+ Views · 5 OSS</span></div>
+            <strong>AI Developer Educator &amp; OSS Author — @fable6_ &amp; GitHub</strong>
+            <p>Produced 30+ code-rendered 60fps technical tutorials (265.4K Claude Code guide, 49.7K+ likes), grew 7,077+ LinkedIn followers, shipped 5 zero-dep npm/MCP tools, and delivered BangunWeb's 23.8K+ partner API film.</p>
+          </div>
+          <div class="d-item">
+            <div class="d-row"><span class="mono">Jul — Aug 2026</span><span class="d-pill">79M Starter · −80% Draft</span></div>
+            <strong>AI Engineer Intern — FlyRank AI (Remote)</strong>
+            <p>Authored a documented ~79M-row DuckDB search ML starter repo (0.24 → 0.74 Precision@50) and Claude content workflows (−80% drafting time). <a href="https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang" target="_blank" rel="noopener">Verify Cert ↗</a></p>
+          </div>
+          <div class="d-item">
+            <div class="d-row"><span class="mono">2023 — 2024</span><span class="d-pill">KBRI Malaysia</span></div>
+            <strong>Classroom Teacher &amp; Digital Literacy Fellow — KBRI Malaysia &amp; INTI Univ.</strong>
+            <p>Taught full-time classroom lessons at Sanggar Bimbingan KBRI Malaysia, facilitated student tech workshops at INTI University, and led rural digital literacy outreach. <a href="https://iao.usu.ac.id/id/berita/mahasiswa-usu-berpartisipasi-dalam-program-kemanusiaan-di-malaysia" target="_blank" rel="noopener">USU Press ↗</a></p>
+          </div>
+          <div class="d-item">
+            <div class="d-row"><span class="mono">Feb — Sep 2025</span><span class="d-pill">ICP HUB Indonesia</span></div>
+            <strong>Hackathon Team Leader (Decodream) &amp; Frontend (CareerVerse)</strong>
+            <p>Led stand-ups &amp; code reviews on Hackathon 11: Decodream and documented CareerVerse on DoraHacks (−40% load time).</p>
+          </div>
+          <div class="d-item">
+            <div class="d-row"><span class="mono">Jul — Aug 2024</span><span class="d-pill">Staff Digital Trainer</span></div>
+            <strong>Digital Trainer &amp; PR Media Intern — Kemenkumham RI</strong>
+            <p>Conducted live staff software trainings, built internship web guide, produced promo videos, and automated legal documents (−60% manual work). <a href="https://sumaker.kemenkumham.go.id/qrcode/read/s/55/d82129f30e6eac95d9ee7b6d843f575c3db620f1/15253813" target="_blank" rel="noopener">Verify QR ↗</a></p>
+          </div>
+          <div class="d-item">
+            <div class="d-row"><span class="mono">2021 — 2025</span><span class="d-pill">3.78 Cum Laude</span></div>
+            <strong>B.Sc. Computer Science (USU) &amp; Open Dataset Author</strong>
+            <p>Published the 1,182-pair ID–EN Agentic Dataset (2,100+ HF downloads), completed 260h KEMNAKER certification, and led 25+ campus event volunteers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dpane" data-dpane="certs">
+        <div class="d-grid">
+          <a class="d-card" href="https://cert.efset.org/en/SNNQEs" target="_blank" rel="noopener">
+            <span class="mono">EF SET · APR 2026</span>
+            <strong>English C1 Advanced (62/100 · IELTS 6.5–7.5) ↗</strong>
+          </a>
+          <a class="d-card" href="https://verify.skilljar.com/c/hfxf4vqwwny6" target="_blank" rel="noopener">
+            <span class="mono">ANTHROPIC ACADEMY (18/18)</span>
+            <strong>Claude Code in Action &amp; AI Fluency for Educators ↗</strong>
+          </a>
+          <a class="d-card" href="https://verify.skilljar.com/c/kv9cdruvd4tx" target="_blank" rel="noopener">
+            <span class="mono">ANTHROPIC ACADEMY</span>
+            <strong>Model Context Protocol (MCP), API &amp; Subagents ↗</strong>
+          </a>
+          <a class="d-card" href="https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang" target="_blank" rel="noopener">
+            <span class="mono">FLYRANK AI · 2026</span>
+            <strong>AI Fluency &amp; AI Marketing Distinction ↗</strong>
+          </a>
+          <a class="d-card" href="https://www.credly.com/badges/790af1fc-467a-4afe-ae5d-93e3fbafb13e/linked_in_profile" target="_blank" rel="noopener">
+            <span class="mono">MICROSOFT, KEMNAKER &amp; OJK (+10)</span>
+            <strong>Microsoft AI Skills Fest · 260h Web Dev · KARISMA ↗</strong>
+          </a>
+        </div>
+      </div>
+
+      <div class="dpane" data-dpane="media">
+        <div class="d-grid">
+          <a class="d-card" href="https://www.linkedin.com/feed/update/urn:li:activity:7502761782755786752/" target="_blank" rel="noopener">
+            <span class="mono">#BUILDINPUBLIC ARTICLE</span>
+            <strong>AI Web App in &lt;24h: 120+ Users at $0 Budget ↗</strong>
+          </a>
+          <a class="d-card" href="https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/recent-activity/articles/" target="_blank" rel="noopener">
+            <span class="mono">MODEL ROUTING ESSAY</span>
+            <strong>Opus-Level Output Using Free Model Routing ↗</strong>
+          </a>
+          <a class="d-card" href="https://iao.usu.ac.id/id/berita/mahasiswa-usu-berpartisipasi-dalam-program-kemanusiaan-di-malaysia" target="_blank" rel="noopener">
+            <span class="mono">UNIVERSITY PRESS</span>
+            <strong>USU Feature: Teaching at KBRI &amp; INTI Malaysia ↗</strong>
+          </a>
+          <a class="d-card" href="https://dev.to/kimsang766" target="_blank" rel="noopener">
+            <span class="mono">WRITTEN GUIDES</span>
+            <strong>DEV.to (@kimsang766) &amp; LinkedIn Video Series ↗</strong>
+          </a>
+        </div>
+      </div>
+
+      <div class="dpane" data-dpane="skills">
+        <div class="d-list">
+          <div class="d-item">
+            <strong>Developer Education &amp; Media</strong>
+            <div class="chip-cloud"><span>Curriculum Design</span><span>Live Workshops</span><span>EN/ID Scripting</span><span>60fps Remotion TSX</span><span>ElevenLabs Word-Sync</span><span>Technical Copywriting</span></div>
+          </div>
+          <div class="d-item">
+            <strong>DX, CLI &amp; MCP Tooling</strong>
+            <div class="chip-cloud"><span>Stdio MCP</span><span>Claude Hooks</span><span>0-Dep Node CLIs</span><span>OpenAPI 3.1</span><span>SKILL.md</span><span>SARIF 2.1.0</span><span>Playwright</span><span>Git-Worktree Evals</span></div>
+          </div>
+          <div class="d-item">
+            <strong>AI, Data &amp; Full-Stack Demos</strong>
+            <div class="chip-cloud"><span>Python</span><span>TypeScript</span><span>Claude API &amp; RAG</span><span>FastAPI</span><span>Next.js 15</span><span>Supabase</span><span>DuckDB (~79M)</span><span>PyTorch / D3.js</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
   <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

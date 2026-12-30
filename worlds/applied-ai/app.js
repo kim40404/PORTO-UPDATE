@@ -1,45 +1,30 @@
 /* ==========================================================================
-   Kimsang Silalahi — Applied AI Engineer (Awwwards Full-Motion Engine)
-   Lenis Smooth Scroll + GSAP ScrollTrigger + 60fps Multi-Mode Telemetry Canvas
+   Kimsang Silalahi — AI Engineer (Zero-Jank 120fps Engine + Slide-Over v21)
    ========================================================================== */
 
 (function () {
+  "use strict";
+
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const inIframe = window.parent && window.parent !== window;
-
-  // 1. Fast Telemetry Preloader (Skipped immediately when dormant inside Triad iframe!)
-  const preloader = document.getElementById("preloader");
-  const preFill = document.getElementById("pre-fill");
-  const prePct = document.getElementById("pre-pct");
-  let pct = 0;
-
-  function finishBoot() {
-    if (preloader) preloader.classList.add("is-done");
-    if (!inIframe) runHeroEntrance();
-  }
-
-  if (prefersReduced || !preloader || inIframe) {
-    if (preloader) preloader.classList.add("is-done");
-    if (!inIframe) runHeroEntrance();
-  } else {
-    const iv = setInterval(() => {
-      pct = Math.min(100, pct + 25);
-      if (preFill) preFill.style.width = pct + "%";
-      if (prePct) prePct.textContent = String(pct).padStart(3, "0") + "%";
-      if (pct >= 100) {
-        clearInterval(iv);
-        setTimeout(finishBoot, 120);
-      }
-    }, 85);
-  }
-
-  // 2. Lenis Smooth Scroll (Desktop fine pointer only; dormant when hidden inside iframe!)
   const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+  const root = document.documentElement;
   let worldPaused = inIframe;
   let triadMotionOn = !prefersReduced;
-  let lenis = null;
+  const resumeCallbacks = [];
 
-  // Standalone & Cross-Origin OOPIF Embed Bridge (unified circular cursor + instant click SFX + Escape return!)
+  // 1. Theme Toggle
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+    });
+  }
+
+  // 2. Stuck-Free Single Circular Cursor + Parent Handoff Bridge
+  let ec = null;
   if (inIframe) {
     const st = document.createElement("style");
     st.textContent = `
@@ -51,533 +36,425 @@
           border: 1.75px solid #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.58);
           background: rgba(255,255,255,0.04); pointer-events: none; z-index: 99999;
           opacity: 0; transform: translate3d(-100px,-100px,0);
-          will-change: transform, width, height, opacity;
-          transition: width 0.22s cubic-bezier(0.16,1,0.3,1), height 0.22s cubic-bezier(0.16,1,0.3,1), margin 0.22s cubic-bezier(0.16,1,0.3,1), opacity 0.15s ease, background-color 0.2s ease;
+          transition: width 0.2s cubic-bezier(0.16,1,0.3,1), height 0.2s cubic-bezier(0.16,1,0.3,1), margin 0.2s cubic-bezier(0.16,1,0.3,1), opacity 0.12s ease, background-color 0.18s ease;
         }
         .triad-oopif-cursor.is-vis { opacity: 1; }
-        .triad-oopif-cursor.is-hover { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; background: rgba(255,255,255,0.12); }
-        .triad-oopif-cursor.is-down { width: 16px !important; height: 16px !important; margin-left: -8px !important; margin-top: -8px !important; background: rgba(255,255,255,0.72); }
+        .triad-oopif-cursor.is-hover { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; background: rgba(94,234,212,0.14); border-color: #5EEAD4; }
+        .triad-oopif-cursor.is-down { width: 16px !important; height: 16px !important; margin-left: -8px !important; margin-top: -8px !important; background: rgba(255,255,255,0.75); }
       }
-      @media (pointer: coarse) { .triad-oopif-cursor { display: none !important; } header, .site-nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
-      .cursor-dot, .cursor-ring, #cursor-dot, #cursor-ring { display: none !important; }
-      footer.footer { padding-bottom: 84px !important; }
+      .cursor-ring { display: none !important; }
     `;
     document.head.appendChild(st);
+
     if (!isCoarse) {
-      const ec = document.createElement("div");
+      ec = document.createElement("div");
       ec.className = "triad-oopif-cursor";
       ec.setAttribute("aria-hidden", "true");
       document.body.appendChild(ec);
-      window.addEventListener("pointermove", (e) => {
-        ec.classList.add("is-vis");
-        ec.style.transform = `translate3d(${e.clientX.toFixed(1)}px, ${e.clientY.toFixed(1)}px, 0)`;
-        const hit = e.target && e.target.closest && e.target.closest("a, button, video, [role='button'], [role='tab'], summary");
+
+      let cx = -100, cy = -100, rafPending = false, parentNotified = false, lastTarget = null;
+      const flushCursor = () => {
+        rafPending = false;
+        ec.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+        const hit = lastTarget && lastTarget.closest && lastTarget.closest("a, button, [role='button'], input, summary");
         ec.classList.toggle("is-hover", Boolean(hit));
+      };
+
+      window.addEventListener("pointermove", (e) => {
+        cx = e.clientX;
+        cy = e.clientY;
+        lastTarget = e.target;
+        ec.classList.add("is-vis");
+        if (!parentNotified) {
+          parentNotified = true;
+          window.parent.postMessage({ type: "TRIAD_CHILD_CURSOR" }, "*");
+        }
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(flushCursor);
+        }
       }, { passive: true });
-      document.addEventListener("mouseleave", () => ec.classList.remove("is-vis"), { passive: true });
+
+      const hideChildCursor = () => {
+        parentNotified = false;
+        ec.classList.remove("is-vis", "is-down", "is-hover");
+      };
+      document.addEventListener("mouseleave", hideChildCursor, { passive: true });
+      window.addEventListener("blur", hideChildCursor, { passive: true });
       window.addEventListener("pointerdown", () => ec.classList.add("is-down"), { passive: true });
       window.addEventListener("pointerup", () => ec.classList.remove("is-down"), { passive: true });
+      window.__hideTriadChildCursor = hideChildCursor;
     }
-    const postClick = (e) => {
-      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='tab'], summary");
-      if (hit && !hit.hasAttribute("data-triad-jump")) {
-        window.parent.postMessage({ type: "TRIAD_UI_CLICK" }, "*");
-      }
-    };
-    window.addEventListener("pointerdown", postClick, { capture: true, passive: true });
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") window.parent.postMessage({ type: "TRIAD_ESC_KEY" }, "*");
-      else if (e.key === "Enter" || e.key === " ") postClick(e);
-    }, { capture: true });
-  } else {
-    let sCtx = null, lastClickAt = 0;
-    const playUiTap = (isJump) => {
-      const nowMs = performance.now();
-      if (nowMs - lastClickAt < 42) return;
-      lastClickAt = nowMs;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!sCtx) {
-        try { sCtx = new AC({ latencyHint: "interactive" }); } catch (_) { sCtx = new AC(); }
-      }
-      const fire = () => {
-        const t = sCtx.currentTime;
-        const o = sCtx.createOscillator();
-        const g = sCtx.createGain();
-        o.type = "sine";
-        o.frequency.setValueAtTime(isJump ? 1040 : 920, t);
-        o.frequency.exponentialRampToValueAtTime(isJump ? 410 : 380, t + 0.036);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(0.095, t + 0.003);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.046);
-        o.connect(g);
-        g.connect(sCtx.destination);
-        o.start(t);
-        o.stop(t + 0.05);
-      };
-      if (sCtx.state === "running") fire();
-      else sCtx.resume().then(fire).catch(() => {});
-    };
-    const onAct = (e) => {
-      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='tab'], summary");
-      if (hit) playUiTap(hit.hasAttribute("data-triad-jump"));
-    };
-    window.addEventListener("pointerdown", onAct, { capture: true, passive: true });
-    window.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") onAct(e); }, { capture: true });
-  }
 
-  if (typeof window.Lenis !== "undefined" && !prefersReduced && !isCoarse) {
-    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
-    if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      lenis.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add((time) => {
-        if (!worldPaused) lenis.raf(time * 1000);
-      });
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      function raf(t) {
-        if (!worldPaused) lenis.raf(t);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
+    window.addEventListener("pointerdown", (e) => {
+      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button']");
+      if (hit) window.parent.postMessage({ type: "TRIAD_UI_CLICK" }, "*");
+    }, { capture: true, passive: true });
+  } else if (!isCoarse) {
+    const ring = document.getElementById("cursor-ring");
+    if (ring) {
+      window.addEventListener("pointermove", (e) => {
+        ring.classList.add("is-vis");
+        ring.style.transform = `translate3d(${e.clientX.toFixed(1)}px, ${e.clientY.toFixed(1)}px, 0)`;
+        const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], input");
+        ring.classList.toggle("is-hover", Boolean(hit));
+      }, { passive: true });
+      document.addEventListener("mouseleave", () => ring.classList.remove("is-vis"), { passive: true });
+      window.addEventListener("blur", () => ring.classList.remove("is-vis"), { passive: true });
     }
   }
 
-  // 3. Hero Split-Line Masked Entrance + Triad Portal Sync + History-Safe Anchor Scroll
-  function runHeroEntrance() {
-    if (typeof window.gsap === "undefined" || prefersReduced) return;
+  // 3. Choreographed World Entrance & Portal Lifecycle
+  function runWorldChoreo() {
+    if (typeof window.gsap === "undefined" || prefersReduced || !triadMotionOn) return;
     const gsap = window.gsap;
-    gsap.killTweensOf([".hero .line", "[data-hero-fade]"]);
+    gsap.killTweensOf("[data-choreo], .sys-card:not(.is-extra-hidden)");
     gsap.fromTo(
-      ".hero .line",
-      { yPercent: 112 },
-      { yPercent: 0, duration: 1.1, stagger: 0.08, ease: "power4.out" }
+      "[data-choreo]",
+      { opacity: 0, y: 24, scale: 0.985 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.78, stagger: 0.08, ease: "power3.out", clearProps: "transform" }
     );
     gsap.fromTo(
-      "[data-hero-fade]",
-      { opacity: 0, y: 18 },
-      { opacity: 1, y: 0, duration: 0.88, stagger: 0.06, delay: 0.14, ease: "power3.out" }
+      ".sys-card:not(.is-extra-hidden)",
+      { opacity: 0, y: 22 },
+      { opacity: 1, y: 0, duration: 0.65, stagger: 0.05, delay: 0.12, ease: "power3.out", clearProps: "opacity" }
     );
   }
+  if (!inIframe) runWorldChoreo();
 
-  const resumeCallbacks = [];
-  function setWorldPaused(paused) {
-    const next = Boolean(paused);
-    if (worldPaused === next) return;
-    worldPaused = next;
-    if (worldPaused) {
-      if (lenis && typeof lenis.stop === "function") lenis.stop();
-    } else {
-      if (lenis && typeof lenis.start === "function") lenis.start();
-      resumeCallbacks.forEach((fn) => fn());
-    }
-  }
-
-  // Re-trigger crisp entrance, pause/resume background CPU & cross-portfolio jumps via Triad Portal!
   window.addEventListener("message", (ev) => {
     if (!ev.data || typeof ev.data !== "object") return;
-    if (ev.data.type === "TRIAD_WORLD_PAUSE") {
-      setWorldPaused(true);
+    if (ev.data.type === "TRIAD_PARENT_CURSOR") {
+      if (window.__hideTriadChildCursor) window.__hideTriadChildCursor();
+    } else if (ev.data.type === "TRIAD_WORLD_PAUSE") {
+      worldPaused = true;
     } else if (ev.data.type === "TRIAD_WORLD_ENTER") {
       if (typeof ev.data.motionEnabled === "boolean") triadMotionOn = ev.data.motionEnabled;
-      if (preloader) preloader.classList.add("is-done");
-      setWorldPaused(false);
-      if (triadMotionOn) runHeroEntrance();
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 120);
+      worldPaused = false;
+      resumeCallbacks.forEach((fn) => fn());
+      runWorldChoreo();
     } else if (ev.data.type === "TRIAD_SET_MOTION") {
       triadMotionOn = Boolean(ev.data.enabled);
     }
   });
 
-  document.querySelectorAll("[data-triad-jump]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-triad-jump");
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "TRIAD_SWITCH_WORLD", target }, "*");
-      } else {
-        const slugMap = { "applied-ai": "#ai-engineer", "devrel": "#ai-developer-advocate", "creative-tech": "#ai-creative-technologies" };
-        window.location.href = target === "hub" ? "https://kimsilalahi.vercel.app/" : "https://kimsilalahi.vercel.app/" + (slugMap[target] || "");
+  // 4. Systems Data + Slide-Over Detail & Dossier Sheet
+  const SYSTEMS = {
+    "agentwall": {
+      tag: "01 · NPM & STDIO MCP SECURITY",
+      title: "agentwall",
+      shot: "assets/agentwall-sol.jpg",
+      desc: "Intercepts Claude Code PreToolUse/PostToolUse hooks and wraps JSON-RPC stdio MCP servers—blocking .env and ~/.ssh exfiltration while redacting leaked API keys before execution.",
+      kv: [["Latency", "~0.06 ms · 0 deps"], ["Test Suite", "104 passing (Win/Mac/Linux)"], ["Planes", "PreToolUse · PostToolUse · MCP"], ["Static Scan", "SKILL.md prompt injection"]],
+      cmd: "npx -y agentwall-cli install",
+      links: [
+        ["Live Simulator ↗", "https://kimsang-agent-suite.vercel.app/#agentwall", true],
+        ["GitHub ↗", "https://github.com/kim40404/agentwall", false],
+        ["npm Package ↗", "https://www.npmjs.com/package/agentwall-cli", false]
+      ]
+    },
+    "prove-it": {
+      tag: "02 · STATISTICAL SKILL EVALS",
+      title: "prove-it",
+      shot: "assets/prove-it-sol.jpg",
+      desc: "Mines real bugfix commits from git history (--from-git), locks test diffs out of agent reach inside disposable git worktrees, and computes 95% bootstrap confidence intervals.",
+      kv: [["Measured Lift", "+38 pts pass · −50% cost"], ["Isolation", "Clean git worktrees"], ["Statistics", "Wilson + 95% Bootstrap CIs"], ["Verdicts", "PROVEN · MIXED · HURTS"]],
+      cmd: "npx -y prove-it-cli init --from-git 5",
+      links: [
+        ["Interactive CI Report ↗", "https://kimsang-agent-suite.vercel.app/demos/prove-it-report.html", true],
+        ["GitHub ↗", "https://github.com/kim40404/prove-it", false]
+      ]
+    },
+    "flyrank": {
+      tag: "03 · LARGE-SCALE SEARCH ML",
+      title: "FlyRank Search Ranking ML",
+      shot: "assets/huggingface-800.webp",
+      desc: "Engineered during my FlyRank AI ML Internship: strict client-holdout validation preventing cross-tenant leakage, lifting Precision@50 ~3× across ~79M Google Search rows queried out-of-core via DuckDB.",
+      kv: [["Precision@50", "0.24 → 0.74 (~3× lift)"], ["Dataset Scale", "~79M rows · 44 features"], ["Validation", "Strict client-holdout split"], ["LLM Workflows", "−80% drafting time"]],
+      cmd: "",
+      links: [["Reference Pipeline Repo ↗", "https://github.com/kim40404/flyrank-ml-internship-starter", true]]
+    },
+    "api-anything": {
+      tag: "04 · HAR-TO-SDK COMPILER",
+      title: "api-anything",
+      shot: "assets/api-anything-sol.jpg",
+      desc: "Collapses dynamic REST/GraphQL browser traces into parameterized schemas, strips 100% of Bearer/Cookie tokens on disk, and emits a 12-file TS/Python SDK + write-gated MCP bundle replaying in 9 ms.",
+      kv: [["Wire Replay", "~9 ms vs 10,420 ms browser"], ["Emitted Bundle", "TS ESM · Python · OpenAPI 3.1"], ["Secret Hygiene", "0 tokens persisted on disk"], ["MCP Safety", "Write mutations env-gated"]],
+      cmd: "npx -y api-anything-cli compile session.har",
+      links: [
+        ["Codegen Explorer ↗", "https://kimsang-agent-suite.vercel.app/#api-anything", true],
+        ["GitHub ↗", "https://github.com/kim40404/api-anything", false]
+      ]
+    },
+    "qa-anything": {
+      tag: "05 · AUTONOMOUS QA AGENT",
+      title: "qa-anything",
+      shot: "assets/qa-anything-sol.jpg",
+      desc: "Crawls reachable routes, fuzzes forms with live DOM XSS execution canaries (zero regex false positives), audits 1280px/390px layout overflow, and synthesizes Playwright spec.ts regression tests.",
+      kv: [["XSS Canary", "Live DOM execution (0 FP)"], ["CI Artifacts", "Playwright · SARIF 2.1.0"], ["Layout Audit", "1280px & 390px + WCAG"], ["Safety Lock", "Remote URLs forced read-only"]],
+      cmd: "npx -y qa-anything http://localhost:3000 --synthesize",
+      links: [
+        ["Sample QA Report ↗", "https://kimsang-agent-suite.vercel.app/demos/qa-report.html", true],
+        ["GitHub ↗", "https://github.com/kim40404/qa-anything", false]
+      ]
+    },
+    "citeready": {
+      tag: "06 · RESILIENT LLM SERVING",
+      title: "CiteReady",
+      shot: "assets/citeready-live-800.webp",
+      desc: "Combines deterministic HTML/JSON-LD extraction with local Llama 3.1 semantic scoring wrapped in LiteLLM + Tenacity retries for $0-inference AI search visibility audits.",
+      kv: [["Inference Cost", "$0 local Ollama + cloud proxy"], ["Resilience", "LiteLLM + Tenacity fallback"], ["Backend", "FastAPI · SQLAlchemy · Cloud Run"], ["Frontend", "Next.js 15 · Recharts"]],
+      cmd: "",
+      links: [
+        ["Open Live App ↗", "https://cite-ready.vercel.app", true],
+        ["GitHub ↗", "https://github.com/kim40404/CiteReady", false]
+      ]
+    },
+    "churn": {
+      tag: "07 · CONTAINERIZED MLOPS",
+      title: "Telco Churn & LTV MLOps",
+      shot: "assets/churn-dashboard-800.webp",
+      desc: "SMOTE-balanced XGBoost churn probability paired with Cox proportional-hazards survival to rank revenue-at-risk—tracked in MLflow, served via Docker Compose, and monitored in Grafana.",
+      kv: [["Models", "XGBoost + CoxPH + SMOTE"], ["Explainability", "Per-customer SHAP drivers"], ["Observability", "MLflow · Prometheus · Grafana"], ["CI Gate", "GitHub Actions · Pytest"]],
+      cmd: "",
+      links: [["GitHub Repository ↗", "https://github.com/kim40404/mlops-churn-dicoding", true]]
+    },
+    "remake": {
+      tag: "08 · PERCEPTUAL SIGNAL COMPILER",
+      title: "remake-anything",
+      shot: "assets/remake-anything-sol.jpg",
+      desc: "FFmpeg scene cut detection, k-means++ CIELAB L*a*b* clustering, and 8kHz RMS beat extraction graded across 6 perceptual SSIM axes into typed Remotion TSX.",
+      kv: [["Convergence", "91 / 100 across 6 SSIM axes"], ["Dependencies", "0 npm deps + local FFmpeg"]],
+      cmd: "npx -y remake-anything analyze ref.mp4",
+      links: [
+        ["6-Axis Score Diff ↗", "https://kimsang-agent-suite.vercel.app/demos/remake-score.html", true],
+        ["GitHub ↗", "https://github.com/kim40404/remake-anything", false]
+      ]
+    },
+    "lolospcpm": {
+      tag: "09 · TOKEN-GATED AI & OPEN DATA",
+      title: "LolosPCPM & ID–EN Agentic Dataset",
+      shot: "assets/lolos-pcpm-800.webp",
+      desc: "Multi-agent simulator enforcing per-user PostgreSQL/Prisma token budgets (120+ users in <24h at $0 budget), paired with our 1,182-pair Polars-cleaned Hugging Face dataset (2,100+ downloads).",
+      kv: [["Launch Traction", "120+ users in <24h ($0)"], ["HF Dataset", "2,100+ downloads · 1,182 pairs"]],
+      cmd: "",
+      links: [
+        ["LolosPCPM Live ↗", "https://lolos-pcpm-ai.vercel.app", true],
+        ["HF Dataset ↗", "https://huggingface.co/datasets/Kimsang766/agentic-ai-instructions-id-en-cleaned", false]
+      ]
+    },
+    "jobagent": {
+      tag: "10 · AUTONOMOUS CRON AGENT",
+      title: "Job Application AI Agent",
+      shot: "assets/agentwall-sol.jpg",
+      desc: "Daily scheduled GitHub Actions Playwright scraper scoring semantic CV fit with Groq LLMs (694 roles scored → 22 ≥80% high-precision matches in 48h at $0 runtime cost).",
+      kv: [["Throughput", "694 listings scored / 48h"], ["Match Gate", "≥80% semantic CV threshold"]],
+      cmd: "",
+      links: [["Architecture Post ↗", "https://www.linkedin.com/feed/update/urn:li:activity:7514296434008080384/", true]]
+    },
+    "eplcgan": {
+      tag: "11 · DEEP GENERATIVE TACTICS",
+      title: "EPL Passing Conditional GAN",
+      shot: "assets/churn-dashboard-800.webp",
+      desc: "PyTorch Conditional GAN synthesizing Premier League passing networks paired with an interactive D3.js & Streamlit tactical explorer presented to local football clubs.",
+      kv: [["Architecture", "PyTorch Conditional GAN"], ["Visualization", "React · D3.js · Streamlit"]],
+      cmd: "",
+      links: [["Live CGAN App ↗", "https://siahaanplaymaker.streamlit.app/", true]]
+    },
+    "beemy": {
+      tag: "12 · EDGE IOT & CLUSTERING",
+      title: "BeeMy Edge IoT & DBSCAN ML",
+      shot: "assets/growmate-800.webp",
+      desc: "ESP32 sensor + Firebase + React monitoring running a 92%-accurate K-NN honey-quality classifier alongside a 245-player K-Means & DBSCAN clustering platform.",
+      kv: [["Edge Accuracy", "92% K-NN · ESP32 + Firebase"], ["Clustering", "K-Means + DBSCAN (245+)"]],
+      cmd: "",
+      links: [
+        ["BeeMy Dashboard ↗", "https://beemy-fe0b9.web.app/", true],
+        ["GrowMate App ↗", "https://growmate-app.vercel.app/", false]
+      ]
+    }
+  };
+
+  const sheet = document.getElementById("detail-sheet");
+  const backdrop = document.getElementById("sheet-backdrop");
+  const sheetClose = document.getElementById("sheet-close");
+  const sheetKicker = document.getElementById("sheet-kicker");
+  const projBody = document.getElementById("sheet-project-body");
+  const dossierBody = document.getElementById("sheet-dossier-body");
+
+  function openSheet() {
+    if (!sheet || !backdrop) return;
+    backdrop.hidden = false;
+    sheet.classList.add("is-open");
+    sheet.setAttribute("aria-hidden", "false");
+  }
+
+  function closeSheet() {
+    if (!sheet || !backdrop) return;
+    sheet.classList.remove("is-open");
+    sheet.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      if (!sheet.classList.contains("is-open")) backdrop.hidden = true;
+    }, 320);
+  }
+
+  if (sheetClose) sheetClose.addEventListener("click", closeSheet);
+  if (backdrop) backdrop.addEventListener("click", closeSheet);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (sheet && sheet.classList.contains("is-open")) {
+        e.stopPropagation();
+        closeSheet();
+      } else if (inIframe) {
+        window.parent.postMessage({ type: "TRIAD_ESC_KEY" }, "*");
       }
-    });
+    }
   });
 
-  // Top/Rail Scroll-Progress + Swiss Rail Active Section Spy + "/" Live Command Filter!
-  const scrollProg = document.getElementById("scroll-progress");
-  const railLinks = document.querySelectorAll(".rail-link[data-spy]");
-  const spySections = Array.from(railLinks).map((a) => document.getElementById(a.getAttribute("data-spy"))).filter(Boolean);
+  function openSystemDetail(id) {
+    const s = SYSTEMS[id];
+    if (!s || !projBody || !dossierBody) return;
+    if (sheetKicker) sheetKicker.textContent = s.tag;
+    dossierBody.hidden = true;
+    projBody.hidden = false;
 
-  window.addEventListener("scroll", () => {
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
-    if (scrollProg) {
-      if (window.innerWidth > 1080) {
-        scrollProg.style.height = pct;
-        scrollProg.style.width = "2px";
-      } else {
-        scrollProg.style.width = pct;
-        scrollProg.style.height = "2px";
-      }
-    }
-    if (spySections.length) {
-      let activeId = spySections[0].id;
-      const yMark = window.scrollY + window.innerHeight * 0.28;
-      for (let i = 0; i < spySections.length; i++) {
-        if (spySections[i].offsetTop <= yMark) activeId = spySections[i].id;
-      }
-      railLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("data-spy") === activeId));
-    }
-  }, { passive: true });
+    const kvHtml = (s.kv || [])
+      .map(([k, v]) => `<div><span>${k}</span><strong>${v}</strong></div>`)
+      .join("");
+    const cmdHtml = s.cmd
+      ? `<div class="sheet-cmd"><code>$ ${s.cmd}</code><button type="button" class="ghost-btn" data-copy-cmd="${s.cmd.replace(/"/g, "&quot;")}">Copy</button></div>`
+      : "";
+    const linksHtml = (s.links || [])
+      .map(([label, url, primary]) => `<a class="${primary ? "primary-btn" : "secondary-btn"}" href="${url}" target="_blank" rel="noopener">${label}</a>`)
+      .join("");
 
-  const railSearch = document.getElementById("rail-search");
-  const railMatchCount = document.getElementById("rail-match-count");
-  if (railSearch) {
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== railSearch && !/INPUT|TEXTAREA/.test((document.activeElement && document.activeElement.tagName) || "")) {
+    projBody.innerHTML = `
+      <img class="sheet-shot" src="${s.shot}" alt="${s.title}" />
+      <h3 class="sheet-title">${s.title}</h3>
+      <p class="sheet-sub">${s.desc}</p>
+      <div class="sheet-kv">${kvHtml}</div>
+      ${cmdHtml}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">${linksHtml}</div>
+    `;
+
+    const copyBtn = projBody.querySelector("[data-copy-cmd]");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText(copyBtn.getAttribute("data-copy-cmd") || "").then(() => {
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(() => (copyBtn.textContent = "Copy"), 1300);
+        });
+      });
+    }
+    projBody.scrollTop = 0;
+    openSheet();
+  }
+
+  document.querySelectorAll("[data-sys-id]").forEach((card) => {
+    const id = card.getAttribute("data-sys-id");
+    card.addEventListener("click", () => openSystemDetail(id));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        railSearch.focus();
+        openSystemDetail(id);
       }
-    });
-    railSearch.addEventListener("input", () => {
-      const q = railSearch.value.trim().toLowerCase();
-      let shown = 0;
-      document.querySelectorAll(".proj-item").forEach((item) => {
-        const match = !q || item.textContent.toLowerCase().includes(q);
-        if (q && match) item.classList.remove("is-extra-hidden");
-        item.hidden = !match;
-        if (match) shown++;
-      });
-      if (railMatchCount) railMatchCount.textContent = String(shown);
-      if (q) {
-        const sysEl = document.getElementById("systems");
-        if (sysEl && sysEl.getBoundingClientRect().top > window.innerHeight * 0.75) {
-          if (lenis) lenis.scrollTo(sysEl, { offset: -24 });
-          else sysEl.scrollIntoView({ behavior: "smooth" });
-        }
-      }
-    });
-  }
-
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const targetSel = link.getAttribute("href");
-      if (!targetSel || targetSel === "#") return;
-      const targetEl = document.querySelector(targetSel);
-      if (!targetEl) return;
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(targetEl, { offset: -64 });
-      else targetEl.scrollIntoView({ behavior: "smooth" });
     });
   });
 
-  // Manual Theme Override + ScrollTrigger Automatic Chapter Theme Shift
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("theme-toggle");
-  let manualLock = false;
-
-  function setTheme(t) {
-    root.setAttribute("data-theme", t);
-    if (themeBtn) themeBtn.textContent = t === "dark" ? "Light" : "Dark";
+  function openDossier(tabKey) {
+    if (!projBody || !dossierBody) return;
+    if (sheetKicker) sheetKicker.textContent = "VERIFIED PROFILE & CREDENTIALS";
+    projBody.hidden = true;
+    dossierBody.hidden = false;
+    const key = tabKey || "history";
+    document.querySelectorAll("[data-dtab]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-dtab") === key));
+    document.querySelectorAll("[data-dpane]").forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-dpane") === key));
+    dossierBody.scrollTop = 0;
+    openSheet();
   }
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      manualLock = true;
-      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    });
-  }
+  document.querySelectorAll("[data-open-dossier]").forEach((btn) => {
+    btn.addEventListener("click", () => openDossier(btn.getAttribute("data-open-dossier")));
+  });
 
-  if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-
-    document.querySelectorAll("[data-bg]").forEach((sec) => {
-      ScrollTrigger.create({
-        trigger: sec,
-        start: "top 52%",
-        end: "bottom 52%",
-        onToggle: (self) => {
-          if (self.isActive && !manualLock) {
-            setTheme(sec.getAttribute("data-bg") || "dark");
-          }
-        }
-      });
-    });
-
-    // Scroll-scrubbed word-by-word illumination on Thesis
-    const words = gsap.utils.toArray(".thesis-word");
-    if (words.length) {
-      ScrollTrigger.create({
-        trigger: "#thesis",
-        start: "top 75%",
-        end: "bottom 55%",
-        scrub: true,
-        onUpdate: (self) => {
-          const litCount = Math.floor(self.progress * (words.length + 2));
-          words.forEach((w, idx) => w.classList.toggle("lit", idx <= litCount));
-        }
-      });
-    }
-
-    // Animated Counters
-    document.querySelectorAll("[data-count]").forEach((el) => {
-      const target = parseFloat(el.getAttribute("data-count") || "0");
-      const decimals = Number(el.getAttribute("data-decimals") || "0");
-      const suffix = el.getAttribute("data-suffix") || "";
-      const prefix = el.getAttribute("data-prefix") || "";
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top 86%",
-        once: true,
-        onEnter: () => {
-          const obj = { val: 0 };
-          gsap.to(obj, {
-            val: target,
-            duration: 1.4,
-            ease: "power3.out",
-            onUpdate: () => {
-              el.textContent = prefix + obj.val.toFixed(decimals) + suffix;
-            }
-          });
-        }
-      });
-    });
-  }
-
-  // 4. Velocity-Reactive Infinite Ticker (Zero forced layout reflows inside rAF!)
-  const tickerTrack = document.getElementById("ticker-track");
-  if (tickerTrack && !prefersReduced) {
-    let x = 0;
-    let baseSpeed = 0.65;
-    let tickerActive = false;
-    let cachedHalf = tickerTrack.scrollWidth / 2;
-    window.addEventListener("resize", () => {
-      cachedHalf = tickerTrack.scrollWidth / 2;
-    }, { passive: true });
-    function stepTicker() {
-      if (worldPaused) {
-        tickerActive = false;
-        return;
-      }
-      if (triadMotionOn) {
-        if (!cachedHalf) cachedHalf = tickerTrack.scrollWidth / 2;
-        const extra = lenis ? Math.min(3.5, Math.abs(lenis.velocity || 0) * 0.04) : 0;
-        x -= baseSpeed + extra;
-        if (cachedHalf > 0 && Math.abs(x) >= cachedHalf) x = 0;
-        tickerTrack.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-      }
-      requestAnimationFrame(stepTicker);
-    }
-    function startTicker() {
-      cachedHalf = tickerTrack.scrollWidth / 2;
-      if (!tickerActive && !worldPaused) {
-        tickerActive = true;
-        requestAnimationFrame(stepTicker);
-      }
-    }
-    resumeCallbacks.push(startTicker);
-    startTicker();
-  }
-
-  // 5. Custom Precision Cursor (Standalone only) + Magnetic Buttons + Floating Hover Preview
-  const dot = document.getElementById("cursor-dot");
-  const ring = document.getElementById("cursor-ring");
-  const preview = document.getElementById("hover-preview");
-  const previewImg = document.getElementById("hover-preview-img");
-  const previewCap = document.getElementById("hover-preview-cap");
-
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    window.addEventListener("mousemove", (e) => {
-      const tx = e.clientX;
-      const ty = e.clientY;
-      if (!inIframe && dot) {
-        dot.style.left = tx + "px";
-        dot.style.top = ty + "px";
-      }
-      if (preview) {
-        const px = Math.min(window.innerWidth - 330, tx + 26);
-        const py = Math.max(80, Math.min(window.innerHeight - 210, ty - 90));
-        preview.style.left = px + "px";
-        preview.style.top = py + "px";
-      }
-    }, { passive: true });
-
-    if (!inIframe && dot && ring) {
-      let rx = -100, ry = -100, tx = -100, ty = -100;
-      window.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-      function loopRing() {
-        rx += (tx - rx) * 0.18;
-        ry += (ty - ry) * 0.18;
-        ring.style.left = rx + "px";
-        ring.style.top = ry + "px";
-        requestAnimationFrame(loopRing);
-      }
-      requestAnimationFrame(loopRing);
-
-      document.querySelectorAll("a, button").forEach((el) => {
-        el.addEventListener("mouseenter", () => ring.classList.add("is-hover"));
-        el.addEventListener("mouseleave", () => ring.classList.remove("is-hover"));
-      });
-    }
-  }
-
-  // Magnetic pull on [data-magnetic]
-  document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-    btn.addEventListener("mousemove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
-      const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-    btn.addEventListener("mouseleave", () => {
-      btn.style.transform = "translate(0, 0)";
+  document.querySelectorAll("[data-dtab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-dtab");
+      document.querySelectorAll("[data-dtab]").forEach((b) => b.classList.toggle("active", b === tab));
+      document.querySelectorAll("[data-dpane]").forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-dpane") === key));
     });
   });
 
-  // 6. Project Archive: Hover Preview + Click Accordion + Category Filter
-  const projItems = document.querySelectorAll(".proj-item");
-  projItems.forEach((item) => {
-    const trig = item.querySelector(".proj-trigger");
-    const shot = item.getAttribute("data-shot");
-    const cap = item.getAttribute("data-cap");
+  // 5. Bento Filter, Search & Show All 12 Toggle
+  const cards = document.querySelectorAll(".sys-card");
+  const moreBtn = document.getElementById("toggle-more-btn");
+  const searchInput = document.getElementById("sys-search");
+  let allExpanded = false;
+  let activeGroup = "all";
 
-    if (trig) {
-      trig.addEventListener("mouseenter", () => {
-        if (preview && previewImg && shot && !item.classList.contains("is-open")) {
-          previewImg.src = shot;
-          if (previewCap) previewCap.textContent = cap || "";
-          preview.classList.add("is-active");
-        }
-      });
-      trig.addEventListener("mouseleave", () => {
-        if (preview) preview.classList.remove("is-active");
-      });
-      trig.addEventListener("click", () => {
-        const open = item.classList.toggle("is-open");
-        trig.setAttribute("aria-expanded", open ? "true" : "false");
-        const pill = trig.querySelector(".proj-detail-pill");
-        if (pill) pill.textContent = open ? "Close −" : "Detail +";
-        if (open && preview) preview.classList.remove("is-active");
-        if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 120);
-      });
+  function applyCardVisibility() {
+    const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    cards.forEach((c) => {
+      const g = c.getAttribute("data-group");
+      const isExtra = c.getAttribute("data-extra") === "1";
+      const matchGroup = activeGroup === "all" || g === activeGroup;
+      const matchQuery = !q || c.textContent.toLowerCase().includes(q);
+      const hideAsExtra = isExtra && !allExpanded && activeGroup === "all" && !q;
+      c.classList.toggle("is-extra-hidden", hideAsExtra);
+      c.hidden = !(matchGroup && matchQuery);
+    });
+    if (moreBtn && moreBtn.parentElement) {
+      moreBtn.parentElement.hidden = activeGroup !== "all" || Boolean(q);
     }
-  });
+  }
 
-  let allSystemsExpanded = false;
-  const moreSystemsBtn = document.getElementById("toggle-more-systems");
-  if (moreSystemsBtn) {
-    moreSystemsBtn.addEventListener("click", () => {
-      allSystemsExpanded = !allSystemsExpanded;
-      moreSystemsBtn.setAttribute("aria-expanded", allSystemsExpanded ? "true" : "false");
-      const firstSpan = moreSystemsBtn.querySelector("span");
-      if (firstSpan) {
-        firstSpan.textContent = allSystemsExpanded
-          ? "− SHOW TOP 06 FLAGSHIP SYSTEMS ONLY"
-          : "+ VIEW ALL 12 SYSTEMS (06 MORE ARCHIVED)";
-      }
-      projItems.forEach((item) => {
-        if (item.getAttribute("data-extra") === "1") {
-          item.classList.toggle("is-extra-hidden", !allSystemsExpanded);
-        }
-      });
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 100);
+  if (moreBtn) {
+    moreBtn.addEventListener("click", () => {
+      allExpanded = !allExpanded;
+      moreBtn.textContent = allExpanded ? "− Show Top 6 Flagship Systems" : "+ Show All 12 Systems (06 More)";
+      applyCardVisibility();
     });
   }
 
   document.querySelectorAll(".filter-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      const g = tab.getAttribute("data-filter");
+      activeGroup = tab.getAttribute("data-filter") || "all";
       document.querySelectorAll(".filter-tab").forEach((b) => b.classList.remove("active"));
       tab.classList.add("active");
-      projItems.forEach((item) => {
-        const ig = item.getAttribute("data-group");
-        if (g !== "all") {
-          item.classList.remove("is-extra-hidden");
-        } else if (!allSystemsExpanded && item.getAttribute("data-extra") === "1") {
-          item.classList.add("is-extra-hidden");
-        }
-        item.hidden = !(g === "all" || ig === g);
-      });
-      if (moreSystemsBtn) moreSystemsBtn.parentElement.hidden = g !== "all";
-      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      applyCardVisibility();
     });
   });
 
-  const dossierToggleBtn = document.getElementById("toggle-dossier-vault");
-  const dossierVault = document.getElementById("dossier-vault");
-  const dossierBtnLabel = document.getElementById("dossier-btn-label");
-  if (dossierToggleBtn && dossierVault) {
-    dossierToggleBtn.addEventListener("click", () => {
-      const collapsed = dossierVault.classList.toggle("is-collapsed");
-      const isOpen = !collapsed;
-      dossierToggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      if (dossierBtnLabel) {
-        dossierBtnLabel.textContent = isOpen
-          ? "− Close Full Dossier"
-          : "+ Open Full Dossier (9 Roles · 18 Certs · 70+ Skills)";
-      }
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 100);
-    });
+  if (searchInput) {
+    searchInput.addEventListener("input", applyCardVisibility);
   }
 
-  // Copy CLI commands
-  document.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const cmd = btn.getAttribute("data-copy") || "";
-      const prev = btn.textContent;
-      navigator.clipboard.writeText(cmd).then(() => {
-        btn.textContent = "COPIED ✓";
-        setTimeout(() => (btn.textContent = prev), 1400);
-      });
-    });
-  });
-
-  // Interactive 4-Tab Engineering Dossier Switcher
-  document.querySelectorAll("[data-dossier-tab]").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const key = tab.getAttribute("data-dossier-tab");
-      document.querySelectorAll("[data-dossier-tab]").forEach((b) => b.classList.toggle("active", b === tab));
-      document.querySelectorAll("[data-dossier-pane]").forEach((p) => {
-        p.classList.toggle("is-active", p.getAttribute("data-dossier-pane") === key);
-      });
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
-    });
-  });
-
-  // Live Medan UTC+7 Clock
+  // Medan Clock
   const clockEl = document.getElementById("medan-clock");
   if (clockEl) {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Jakarta",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    });
-    const tickClock = () => (clockEl.textContent = fmt.format(new Date()) + " WIB");
-    tickClock();
-    setInterval(tickClock, 1000);
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false });
+    const tick = () => (clockEl.textContent = fmt.format(new Date()) + " WIB");
+    tick();
+    setInterval(tick, 15000);
   }
 
-  // 7. CLEAR & SOFT INTERACTIVE SYSTEM WALKTHROUGH CANVAS (3 Easy-to-Understand Modes)
+  // 6. Live 60fps Runtime Simulator Canvas
   const canvas = document.getElementById("telemetry-canvas");
   if (canvas) {
     const ctx = canvas.getContext("2d");
     let mode = "firewall";
-    let w = 600, h = 320, dpr = Math.min(window.innerWidth < 768 ? 1.5 : 1.75, window.devicePixelRatio || 1);
-    let t = 0;
-    let blockedCount = 104;
-    let modeReveal = 1;
+    let w = 520, h = 280, dpr = 1;
+    let t = 0, blockedCount = 104, modeReveal = 1;
 
-    const hudMetric1 = document.getElementById("hud-m1");
-    const hudMetric2 = document.getElementById("hud-m2");
+    const hud1 = document.getElementById("hud-m1");
+    const hud2 = document.getElementById("hud-m2");
     const hudState = document.getElementById("hud-state");
     const simGuide = document.getElementById("sim-guide");
 
     const MODE_COPY = {
       firewall: {
-        guide: '<strong>agentwall:</strong> Blocks <code class="num">.env</code> leaks &amp; masks API keys in <strong>0.06 ms</strong>.',
+        guide: "<strong>agentwall:</strong> Blocks <code>.env</code> leaks &amp; masks API keys in <strong>0.06 ms</strong>.",
         m1: "0.06 ms / call",
         m2: () => blockedCount + " leaks blocked",
         state: "● Active"
@@ -598,17 +475,17 @@
 
     function resize() {
       const r = canvas.parentElement.getBoundingClientRect();
-      dpr = Math.min(window.innerWidth < 768 ? 1.5 : 1.75, window.devicePixelRatio || 1);
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
       w = Math.max(260, r.width);
-      h = Math.max(230, r.height);
+      h = Math.max(220, r.height);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
 
-    function roundRectPath(x, y, rw, rh, rad) {
+    function roundRect(x, y, rw, rh, rad) {
       const r = Math.min(rad, rw * 0.5, rh * 0.5);
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -619,36 +496,30 @@
       ctx.closePath();
     }
 
-    // 3 clear, calm horizontal lanes for Agent Firewall:
-    //   lane 0 (top)    : Safe tool request -> Allowed
-    //   lane 1 (middle) : API key in output -> Key Masked
-    //   lane 2 (bottom) : .env secret leak  -> Blocked at agentwall gate
     const orbs = [
-      { lane: 0, prog: 0.08, speed: 0.0026 },
-      { lane: 0, prog: 0.56, speed: 0.0026 },
-      { lane: 1, prog: 0.28, speed: 0.0023 },
-      { lane: 1, prog: 0.78, speed: 0.0023 },
-      { lane: 2, prog: 0.16, speed: 0.0024 },
-      { lane: 2, prog: 0.66, speed: 0.0024 }
+      { lane: 0, prog: 0.1, speed: 0.0028 },
+      { lane: 0, prog: 0.58, speed: 0.0028 },
+      { lane: 1, prog: 0.32, speed: 0.0024 },
+      { lane: 2, prog: 0.18, speed: 0.0026 },
+      { lane: 2, prog: 0.68, speed: 0.0026 }
     ];
-    const softRipples = [];
+    const ripples = [];
 
-    function applyModeUI(nextMode) {
+    function applyMode(nextMode) {
       mode = nextMode;
-      modeReveal = 0.08;
+      modeReveal = 0.1;
       const meta = MODE_COPY[mode] || MODE_COPY.firewall;
       if (simGuide) simGuide.innerHTML = meta.guide;
-      if (hudMetric1) hudMetric1.textContent = meta.m1;
-      if (hudMetric2) hudMetric2.textContent = meta.m2();
+      if (hud1) hud1.textContent = meta.m1;
+      if (hud2) hud2.textContent = meta.m2();
       if (hudState) hudState.textContent = meta.state;
     }
 
     document.querySelectorAll(".mode-btn:not(.mode-btn--attack)").forEach((b) => {
       b.addEventListener("click", () => {
-        const nextMode = b.getAttribute("data-mode") || "firewall";
         document.querySelectorAll(".mode-btn:not(.mode-btn--attack)").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
-        applyModeUI(nextMode);
+        applyMode(b.getAttribute("data-mode") || "firewall");
       });
     });
 
@@ -658,176 +529,100 @@
         document.querySelectorAll(".mode-btn:not(.mode-btn--attack)").forEach((x) => {
           x.classList.toggle("active", x.getAttribute("data-mode") === "firewall");
         });
-        if (mode !== "firewall") applyModeUI("firewall");
-        // Gently launch 2 calm test leak orbs along Lane 3 (no harsh flash!)
-        orbs.push({ lane: 2, prog: 0.02, speed: 0.0034, temp: true });
-        orbs.push({ lane: 2, prog: -0.1, speed: 0.0034, temp: true });
-        if (hudState) {
-          hudState.textContent = "● Blocking test .env leak...";
-          setTimeout(() => {
-            if (mode === "firewall" && hudState) hudState.textContent = "● Active protection";
-          }, 1800);
-        }
+        if (mode !== "firewall") applyMode("firewall");
+        orbs.push({ lane: 2, prog: 0.02, speed: 0.0038, temp: true });
+        orbs.push({ lane: 2, prog: -0.1, speed: 0.0038, temp: true });
       });
     }
 
-    function clearSoftStage() {
-      ctx.clearRect(0, 0, w, h);
-    }
-
     function drawFirewall() {
-      const compact = w < 480;
-      const padX = compact ? 14 : 26;
-      const startX = padX + (compact ? 64 : 92);
-      const endX = w - padX - (compact ? 68 : 98);
+      const compact = w < 460;
+      const padX = compact ? 16 : 26;
+      const startX = padX + (compact ? 68 : 98);
+      const endX = w - padX - (compact ? 70 : 102);
       const gateX = (startX + endX) * 0.5;
       const spanX = Math.max(80, endX - startX);
+      const laneY = [h * 0.32, h * 0.56, h * 0.8];
 
-      // Top 3 Stage Headers (Left -> Center Shield -> Right) so the flow is instantly obvious!
-      ctx.font = compact ? "600 10px 'Space Grotesk', sans-serif" : "600 11.5px 'Space Grotesk', sans-serif";
-      ctx.fillStyle = "rgba(245, 245, 247, 0.55)";
+      ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "rgba(245,246,248,0.5)";
       ctx.textAlign = "left";
-      ctx.fillText("1. AI Agent Call", padX, 24);
-
+      ctx.fillText("Agent Call", padX, 24);
       ctx.textAlign = "center";
-      ctx.fillStyle = "rgba(245, 245, 247, 0.92)";
-      ctx.fillText(compact ? "2. agentwall (0.06ms)" : "2. agentwall Filter (0.06 ms)", gateX, 24);
-
+      ctx.fillStyle = "#5EEAD4";
+      ctx.fillText("agentwall (0.06 ms)", gateX, 24);
       ctx.textAlign = "right";
-      ctx.fillStyle = "rgba(245, 245, 247, 0.55)";
-      ctx.fillText("3. Safe Result", w - padX, 24);
+      ctx.fillStyle = "rgba(245,246,248,0.5)";
+      ctx.fillText("Outcome", w - padX, 24);
 
-      const laneY = [h * 0.33, h * 0.56, h * 0.79];
-      const lanes = [
-        {
-          inLabel: compact ? "Read / Test" : "Safe tool call",
-          outLabel: compact ? "✓ Allowed" : "✓ Allowed safely",
-          inColor: "#E4E4E7",
-          outColor: "#6EE7B7"
-        },
-        {
-          inLabel: compact ? "API key sk-*" : "Contains API key",
-          outLabel: compact ? "✓ Masked" : "✓ Key masked",
-          inColor: "#FDE68A",
-          outColor: "#6EE7B7"
-        },
-        {
-          inLabel: compact ? "Leak .env" : "Reads .env secret",
-          outLabel: compact ? "✕ Blocked" : "✕ Blocked at gate",
-          inColor: "#FCA5A5",
-          outColor: "rgba(252, 165, 165, 0.75)"
-        }
-      ];
-
-      // Center soft rounded agentwall shield pillar
-      const shieldW = compact ? 24 : 30;
-      const shieldTop = laneY[0] - 24;
-      const shieldH = laneY[2] - laneY[0] + 48;
-      roundRectPath(gateX - shieldW * 0.5, shieldTop, shieldW, shieldH, 14);
-      ctx.fillStyle = "rgba(245, 245, 247, 0.055)";
+      roundRect(gateX - 14, laneY[0] - 24, 28, laneY[2] - laneY[0] + 48, 14);
+      ctx.fillStyle = "rgba(94,234,212,0.08)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(245, 245, 247, 0.22)";
+      ctx.strokeStyle = "rgba(94,234,212,0.38)";
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Draw each calm horizontal lane + clear left/right labels
+      const lanes = [
+        { inL: "Safe tool", outL: "✓ Allowed", outC: "#5EEAD4" },
+        { inL: "API key sk-*", outL: "✓ Masked", outC: "#5EEAD4" },
+        { inL: "Read .env", outL: "✕ Blocked", outC: "#FCA5A5" }
+      ];
+
       lanes.forEach((L, idx) => {
         const y = laneY[idx];
-        ctx.font = compact ? "500 9.5px 'Space Grotesk', sans-serif" : "500 11px 'Space Grotesk', sans-serif";
-
+        ctx.font = "500 11px 'Plus Jakarta Sans', sans-serif";
         ctx.textAlign = "left";
-        ctx.fillStyle = "rgba(245, 245, 247, 0.74)";
-        ctx.fillText(L.inLabel, padX, y + 4);
-
+        ctx.fillStyle = "rgba(245,246,248,0.75)";
+        ctx.fillText(L.inL, padX, y + 4);
         ctx.textAlign = "right";
-        ctx.fillStyle = L.outColor;
-        ctx.fillText(L.outLabel, w - padX, y + 4);
+        ctx.fillStyle = L.outC;
+        ctx.fillText(L.outL, w - padX, y + 4);
 
-        // Left track (Agent -> Shield)
-        ctx.strokeStyle = "rgba(245, 245, 247, 0.10)";
+        ctx.strokeStyle = "rgba(245,246,248,0.1)";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(startX, y);
-        ctx.lineTo(gateX - shieldW * 0.5, y);
+        ctx.lineTo(gateX - 14, y);
         ctx.stroke();
 
-        // Right track (Shield -> Output; dashed & faint on blocked lane 2)
-        ctx.strokeStyle = idx === 2 ? "rgba(252, 165, 165, 0.08)" : "rgba(110, 231, 183, 0.16)";
+        ctx.strokeStyle = idx === 2 ? "rgba(252,165,165,0.1)" : "rgba(94,234,212,0.2)";
         if (idx === 2) ctx.setLineDash([3, 4]);
         ctx.beginPath();
-        ctx.moveTo(gateX + shieldW * 0.5, y);
+        ctx.moveTo(gateX + 14, y);
         ctx.lineTo(endX, y);
         ctx.stroke();
         ctx.setLineDash([]);
       });
 
-      // Gentle flowing orbs along the 3 lanes
       for (let i = orbs.length - 1; i >= 0; i--) {
         const ob = orbs[i];
         if (triadMotionOn) ob.prog += ob.speed;
-
         const y = laneY[ob.lane];
-
-        // Blocked lane stops softly right at the center shield (prog === 0.5)
         if (ob.lane === 2 && ob.prog >= 0.48) {
-          softRipples.push({ x: gateX - shieldW * 0.35, y, r: 4, alpha: 0.55, color: "252, 165, 165" });
+          ripples.push({ x: gateX - 10, y, r: 4, a: 0.6 });
           blockedCount++;
-          if (hudMetric2 && mode === "firewall") hudMetric2.textContent = blockedCount + " leaks blocked";
-          if (ob.temp) {
-            orbs.splice(i, 1);
-            continue;
-          }
-          ob.prog = -0.05;
+          if (hud2 && mode === "firewall") hud2.textContent = blockedCount + " leaks blocked";
+          if (ob.temp) { orbs.splice(i, 1); continue; }
+          ob.prog = -0.04;
         } else if (ob.prog > 1.04) {
-          if (ob.temp) {
-            orbs.splice(i, 1);
-            continue;
-          }
+          if (ob.temp) { orbs.splice(i, 1); continue; }
           ob.prog = -0.04;
         }
-
         if (ob.prog < 0) continue;
-
         const x = startX + ob.prog * spanX;
-        const edgeFade = Math.min(1, ob.prog * 6, (1.04 - ob.prog) * 6);
-        const passedGate = ob.prog >= 0.5;
-        const color =
-          ob.lane === 2
-            ? "#FCA5A5"
-            : ob.lane === 1
-            ? (passedGate ? "#6EE7B7" : "#FDE68A")
-            : (passedGate ? "#6EE7B7" : "#F5F5F7");
-
-        // Soft tail
-        ctx.globalAlpha = Math.max(0, edgeFade * 0.28);
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 3;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        ctx.moveTo(Math.max(startX, x - 20), y);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-
-        // Soft orb core
-        ctx.globalAlpha = Math.max(0, edgeFade * 0.92);
+        const color = ob.lane === 2 ? "#FCA5A5" : ob.prog >= 0.5 ? "#5EEAD4" : ob.lane === 1 ? "#FDE68A" : "#FFFFFF";
         ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(x, y, 4.2, 0, Math.PI * 2);
         ctx.fill();
-        ctx.globalAlpha = 1;
       }
 
-      // Soft dissolve ripples at shield gate
-      for (let r = softRipples.length - 1; r >= 0; r--) {
-        const rp = softRipples[r];
-        rp.r += 0.45;
-        rp.alpha *= 0.93;
-        if (rp.alpha < 0.02) {
-          softRipples.splice(r, 1);
-          continue;
-        }
-        ctx.strokeStyle = `rgba(${rp.color}, ${rp.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.2;
+      for (let r = ripples.length - 1; r >= 0; r--) {
+        const rp = ripples[r];
+        rp.r += 0.5;
+        rp.a *= 0.92;
+        if (rp.a < 0.03) { ripples.splice(r, 1); continue; }
+        ctx.strokeStyle = `rgba(252,165,165,${rp.a.toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
         ctx.stroke();
@@ -836,186 +631,105 @@
     }
 
     function drawWorktree() {
-      const compact = w < 480;
-      const padX = compact ? 18 : 34;
+      const padX = 30;
       const barW = Math.max(120, w - padX * 2);
-      const y1 = h * 0.30;
-      const y2 = h * 0.64;
+      const y1 = h * 0.34, y2 = h * 0.68;
 
+      ctx.font = "500 12px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "rgba(245,246,248,0.65)";
       ctx.textAlign = "left";
-      ctx.font = compact ? "500 10.5px 'Space Grotesk', sans-serif" : "500 12px 'Space Grotesk', sans-serif";
-      ctx.fillStyle = "rgba(245, 245, 247, 0.65)";
-      ctx.fillText("Without Skill (Standard AI Agent)", padX, y1 - 12);
-
+      ctx.fillText("Baseline Agent (No Skill)", padX, y1 - 12);
       ctx.textAlign = "right";
-      ctx.font = compact ? "600 11px 'IBM Plex Mono', monospace" : "600 12.5px 'IBM Plex Mono', monospace";
-      ctx.fillStyle = "rgba(245, 245, 247, 0.72)";
       ctx.fillText("44% pass", padX + barW, y1 - 12);
-
-      // Track 1
-      roundRectPath(padX, y1, barW, 20, 10);
-      ctx.fillStyle = "rgba(245, 245, 247, 0.06)";
+      roundRect(padX, y1, barW, 18, 9);
+      ctx.fillStyle = "rgba(245,246,248,0.07)";
+      ctx.fill();
+      roundRect(padX, y1, Math.max(16, barW * 0.44 * modeReveal), 18, 9);
+      ctx.fillStyle = "rgba(245,246,248,0.35)";
       ctx.fill();
 
-      roundRectPath(padX, y1, Math.max(16, barW * 0.44 * modeReveal), 20, 10);
-      ctx.fillStyle = "rgba(161, 161, 170, 0.48)";
-      ctx.fill();
-
-      // Row 2: With Verified Skill
       ctx.textAlign = "left";
-      ctx.font = compact ? "600 10.5px 'Space Grotesk', sans-serif" : "600 12px 'Space Grotesk', sans-serif";
-      ctx.fillStyle = "#F5F5F7";
-      ctx.fillText(compact ? "With prove-it Verified Skill" : "With prove-it Verified Skill (Clean Git Worktree)", padX, y2 - 12);
-
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText("prove-it Verified Skill (Clean Git Worktree)", padX, y2 - 12);
       ctx.textAlign = "right";
-      ctx.font = compact ? "600 11px 'IBM Plex Mono', monospace" : "600 12.5px 'IBM Plex Mono', monospace";
-      ctx.fillStyle = "#6EE7B7";
+      ctx.fillStyle = "#5EEAD4";
       ctx.fillText("82% pass (+38%)", padX + barW, y2 - 12);
-
-      // Track 2
-      roundRectPath(padX, y2, barW, 22, 11);
-      ctx.fillStyle = "rgba(245, 245, 247, 0.06)";
+      roundRect(padX, y2, barW, 20, 10);
+      ctx.fillStyle = "rgba(245,246,248,0.07)";
       ctx.fill();
-
-      roundRectPath(padX, y2, Math.max(18, barW * 0.82 * modeReveal), 22, 11);
-      ctx.fillStyle = "rgba(110, 231, 183, 0.78)";
+      roundRect(padX, y2, Math.max(18, barW * 0.82 * modeReveal), 20, 10);
+      ctx.fillStyle = "#5EEAD4";
       ctx.fill();
-
-      // Bottom plain-language takeaway
       ctx.textAlign = "left";
-      ctx.font = compact ? "500 10px 'Space Grotesk', sans-serif" : "500 11px 'Space Grotesk', sans-serif";
-      ctx.fillStyle = "rgba(245, 245, 247, 0.52)";
-      ctx.fillText("Tested on held-out Git bugfix commits · 95% confidence · 50% fewer tokens", padX, h - 18);
     }
 
     function drawRanker() {
-      const compact = w < 480;
-      const padL = compact ? 22 : 36, padR = compact ? 22 : 36, padT = 34, padB = 36;
+      const padL = 32, padR = 32, padT = 34, padB = 34;
       const cw = Math.max(100, w - padL - padR);
-      const ch = Math.max(90, h - padT - padB);
+      const ch = Math.max(80, h - padT - padB);
 
-      // Soft horizontal reference lines (25%, 50%, 75%)
-      ctx.strokeStyle = "rgba(245, 245, 247, 0.06)";
-      ctx.lineWidth = 1;
-      [0.25, 0.5, 0.75].forEach((lv) => {
-        const gy = padT + ch - lv * ch;
-        ctx.beginPath();
-        ctx.moveTo(padL, gy);
-        ctx.lineTo(padL + cw, gy);
-        ctx.stroke();
-      });
-
-      // Soft area fill under the Learned Model curve
-      ctx.beginPath();
-      for (let i = 0; i <= 40; i++) {
-        const px = padL + (i / 40) * cw;
-        const val = (0.82 - (i / 40) * 0.10 + Math.sin(i * 0.2 + t * 0.02) * 0.006) * modeReveal;
-        const py = padT + ch - val * ch;
-        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-      }
-      ctx.lineTo(padL + cw, padT + ch);
-      ctx.lineTo(padL, padT + ch);
-      ctx.closePath();
-      ctx.fillStyle = "rgba(110, 231, 183, 0.09)";
-      ctx.fill();
-
-      // Learned DuckDB ML Curve (~74%)
-      ctx.strokeStyle = "#6EE7B7";
+      ctx.strokeStyle = "#5EEAD4";
       ctx.lineWidth = 2.4;
       ctx.beginPath();
-      for (let i = 0; i <= 40; i++) {
-        const px = padL + (i / 40) * cw;
-        const val = (0.82 - (i / 40) * 0.10 + Math.sin(i * 0.2 + t * 0.02) * 0.006) * modeReveal;
+      for (let i = 0; i <= 36; i++) {
+        const px = padL + (i / 36) * cw;
+        const val = (0.82 - (i / 36) * 0.1 + Math.sin(i * 0.2 + t * 0.02) * 0.006) * modeReveal;
         const py = padT + ch - val * ch;
         i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();
 
-      // Manual Heuristic Baseline Curve (~24%)
-      ctx.strokeStyle = "rgba(161, 161, 170, 0.55)";
-      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "rgba(245,246,248,0.4)";
+      ctx.lineWidth = 1.6;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      for (let i = 0; i <= 40; i++) {
-        const px = padL + (i / 40) * cw;
-        const val = (0.27 - (i / 40) * 0.05 + Math.sin(i * 0.24 + t * 0.015) * 0.004) * modeReveal;
+      for (let i = 0; i <= 36; i++) {
+        const px = padL + (i / 36) * cw;
+        const val = (0.26 - (i / 36) * 0.04) * modeReveal;
         const py = padT + ch - val * ch;
         i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Clear plain-English curve labels
-      ctx.textAlign = "left";
-      ctx.font = compact ? "600 10px 'Space Grotesk', sans-serif" : "600 11.5px 'Space Grotesk', sans-serif";
-      ctx.fillStyle = "#6EE7B7";
-      ctx.fillText(
-        compact ? "Learned ML Model (~79M Rows) — 74% Accuracy" : "Learned DuckDB ML Model (~79M Rows) — 74% Top-50 Accuracy (3×)",
-        padL + 4,
-        padT + 14
-      );
-
-      ctx.font = compact ? "500 10px 'Space Grotesk', sans-serif" : "500 11px 'Space Grotesk', sans-serif";
-      ctx.fillStyle = "rgba(245, 245, 247, 0.56)";
-      ctx.fillText(
-        compact ? "Manual Rules Baseline — 24% Accuracy" : "Manual Heuristic Rules Baseline — 24% Top-50 Accuracy",
-        padL + 4,
-        padT + ch - 28
-      );
-
-      ctx.font = "500 9.5px 'IBM Plex Mono', monospace";
-      ctx.fillStyle = "rgba(245, 245, 247, 0.38)";
-      ctx.fillText("Top-10 Results", padL, h - 12);
-      ctx.textAlign = "right";
-      ctx.fillText("Top-50 Results", padL + cw, h - 12);
-      ctx.textAlign = "left";
+      ctx.font = "600 11.5px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#5EEAD4";
+      ctx.fillText("Learned DuckDB Ranker (~79M Rows) — 74% Top-50", padL, padT + 10);
+      ctx.fillStyle = "rgba(245,246,248,0.52)";
+      ctx.fillText("Heuristic Rules Baseline — 24% Top-50", padL, padT + ch - 24);
     }
 
-    let canvasRunning = false;
-    let simInView = true;
+    let running = false, inView = true;
     if (typeof window.IntersectionObserver === "function") {
       new IntersectionObserver((entries) => {
-        simInView = Boolean(entries[0] && entries[0].isIntersecting);
-        if (simInView && !canvasRunning && !worldPaused) {
-          canvasRunning = true;
-          requestAnimationFrame(animate);
+        inView = Boolean(entries[0] && entries[0].isIntersecting);
+        if (inView && !running && !worldPaused) {
+          running = true;
+          requestAnimationFrame(loop);
         }
       }, { threshold: 0.02 }).observe(canvas);
     }
-    function animate() {
-      if (worldPaused || !simInView) {
-        canvasRunning = false;
-        return;
-      }
+
+    function loop() {
+      if (worldPaused || !inView) { running = false; return; }
       t++;
-      modeReveal += (1 - modeReveal) * 0.08;
-      clearSoftStage();
+      modeReveal += (1 - modeReveal) * 0.1;
+      ctx.clearRect(0, 0, w, h);
       if (mode === "firewall") drawFirewall();
       else if (mode === "worktree") drawWorktree();
       else drawRanker();
-      if (!prefersReduced) requestAnimationFrame(animate);
-      else canvasRunning = false;
+      if (!prefersReduced) requestAnimationFrame(loop);
+      else running = false;
     }
-    function startCanvas() {
+
+    function start() {
       resize();
-      if (!canvasRunning && !worldPaused && simInView) {
-        canvasRunning = true;
-        animate();
+      if (!running && !worldPaused && inView) {
+        running = true;
+        requestAnimationFrame(loop);
       }
     }
-    resumeCallbacks.push(startCanvas);
-    startCanvas();
+    resumeCallbacks.push(start);
+    start();
   }
-
-  document.querySelectorAll("details.mini-fold, details.swiss-fold").forEach((det) => {
-    const sum = det.querySelector("summary");
-    if (!sum) return;
-    const pill = sum.querySelector(".fold-pill");
-    const orig = pill ? pill.textContent : sum.textContent;
-    det.addEventListener("toggle", () => {
-      if (pill) pill.textContent = det.open ? "CLOSE −" : orig;
-      else sum.textContent = det.open ? "Close −" : orig;
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
-    });
-  });
 })();

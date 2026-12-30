@@ -19,8 +19,10 @@
   --border-subtle: rgba(245, 245, 247, 0.13);
   --border-active: rgba(245, 245, 247, 0.42);
 
-  --topbar-h: 46px;
+  --topbar-h: 0px;
 
+  --ff-display: 'Syne', sans-serif;
+  --ff-serif: 'Cormorant Garamond', Georgia, serif;
   --ff-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -491,10 +493,11 @@ a:focus-visible {
 }
 
 .identity-name {
-  font-size: clamp(0.96rem, 1.18vw, 1.14rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+  font-family: var(--ff-display);
+  font-size: clamp(1.04rem, 1.3vw, 1.24rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   color: var(--ink-primary);
 }
 
@@ -779,14 +782,15 @@ a:focus-visible {
   transform: translate3d(-50%, 0, 0) scale(1);
   width: max-content;
   white-space: nowrap;
-  padding: 5px 12px;
-  border-radius: 12px;
-  background: rgba(8, 8, 11, 0.88);
-  border: 1px solid rgba(245, 245, 247, 0.09);
-  font-size: clamp(0.82rem, 1.02vw, 0.93rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  color: rgba(245, 245, 247, 0.92);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(8, 8, 11, 0.9);
+  border: 1px solid rgba(245, 245, 247, 0.14);
+  font-family: var(--ff-display);
+  font-size: clamp(0.84rem, 1.02vw, 0.94rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(245, 245, 247, 0.95);
   will-change: transform, opacity;
   transition:
     transform 0.34s var(--e-dramatic),
@@ -836,9 +840,10 @@ a:focus-visible {
 }
 
 .orb-heading {
-  font-size: clamp(0.84rem, 1.04vw, 0.95rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-family: var(--ff-display);
+  font-size: clamp(0.92rem, 1.1vw, 1.04rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: #FFFFFF;
 }
 
@@ -918,171 +923,10 @@ a:focus-visible {
   visibility: visible;
 }
 
-/* ==================== DEDICATED NON-OVERLAPPING TOP 3-PORTFOLIO ECOSYSTEM BAR ==================== */
-.triad-topbar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--topbar-h);
-  z-index: 7000;
-  padding: 0 clamp(8px, 2.2vw, 28px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  background: #060608;
-  border-bottom: 1px solid rgba(245, 245, 247, 0.16);
-  overflow: hidden;
-}
-
-.topbar-left,
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.topbar-hub-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 30px;
-  padding: 0 12px;
-  border-radius: 999px;
-  font-family: var(--ff-sans);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: #050507;
-  background: #F5F5F7;
-  white-space: nowrap;
-  transition: transform 0.22s var(--e-soft), background-color 0.2s ease;
-}
-.topbar-hub-btn:hover {
-  background: #FFFFFF;
-  transform: scale(1.03);
-}
-
-.topbar-prev-btn {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-family: var(--ff-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: rgba(245, 245, 247, 0.78);
-  background: rgba(245, 245, 247, 0.06);
-  border: 1px solid rgba(245, 245, 247, 0.15);
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-.topbar-prev-btn:hover {
-  color: #FFFFFF;
-  background: rgba(245, 245, 247, 0.14);
-}
-
-.triad-mini-icon {
-  position: relative;
-  width: 12px;
-  height: 10px;
-  display: inline-block;
-  flex-shrink: 0;
-}
-.triad-mini-icon i {
-  position: absolute;
-  width: 3.4px;
-  height: 3.4px;
-  border-radius: 50%;
-  background: #050507;
-}
-.triad-mini-icon i:nth-child(1) { top: 0.5px; left: 0; }
-.triad-mini-icon i:nth-child(2) { top: 0.5px; right: 0; }
-.triad-mini-icon i:nth-child(3) { bottom: 0; left: 4.3px; }
-
-.topbar-center {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: #0C0C10;
-  padding: 3px 4px;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 245, 247, 0.14);
-  min-width: 0;
-}
-
-.topbar-kicker {
-  font-family: var(--ff-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: rgba(245, 245, 247, 0.45);
-  padding: 0 6px 0 9px;
-  white-space: nowrap;
-}
-
-.world-switch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 12px;
-  border-radius: 999px;
-  font-family: var(--ff-sans);
-  font-size: 0.73rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: rgba(245, 245, 247, 0.65);
-  transition: background-color 0.22s ease, color 0.22s ease;
-}
-
-.ws-short {
-  display: none;
-}
-
-.world-switch-btn:hover {
-  color: #FFFFFF;
-  background: rgba(245, 245, 247, 0.08);
-}
-
-.world-switch-btn.is-current {
-  color: #060608;
-  background: #F5F5F7;
-  font-weight: 700;
-}
-
-.ws-num {
-  font-family: var(--ff-mono);
-  font-size: 0.6rem;
-  opacity: 0.6;
-}
-
-.topbar-ext {
-  font-family: var(--ff-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: rgba(245, 245, 247, 0.7);
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 245, 247, 0.16);
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-.topbar-ext:hover {
-  color: #FFFFFF;
-  border-color: rgba(245, 245, 247, 0.45);
-}
-
+/* ==================== FULL-BLEED FRAMES + FLOATING SCULPTED SPATIAL DOCK ==================== */
 .frames-stage {
   position: absolute;
-  top: var(--topbar-h);
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: var(--bg-abyss);
   overflow: hidden;
 }
@@ -1109,40 +953,182 @@ a:focus-visible {
   z-index: 3;
 }
 
-/* ==================== IPAD & TABLET RESPONSIVE (768px - 1024px) ==================== */
-@media (max-width: 1024px) {
-  .topbar-kicker,
-  .topbar-ext {
+.triad-floating-dock {
+  position: fixed;
+  bottom: clamp(14px, 2.4vh, 24px);
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 7500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(9, 9, 13, 0.93);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  max-width: calc(100vw - 20px);
+  will-change: transform, opacity;
+}
+
+.dock-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: var(--ff-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #050507;
+  background: #F5F5F7;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.22s var(--e-soft), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dock-home-btn:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.22);
+}
+
+.triad-mini-icon {
+  position: relative;
+  width: 12px;
+  height: 10px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.triad-mini-icon i {
+  position: absolute;
+  width: 3.4px;
+  height: 3.4px;
+  border-radius: 50%;
+  background: #050507;
+}
+.triad-mini-icon i:nth-child(1) { top: 0.5px; left: 0; }
+.triad-mini-icon i:nth-child(2) { top: 0.5px; right: 0; }
+.triad-mini-icon i:nth-child(3) { bottom: 0; left: 4.3px; }
+
+.dock-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(245, 245, 247, 0.18);
+  flex-shrink: 0;
+}
+
+.dock-switcher-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dock-prompt {
+  font-family: var(--ff-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.72);
+  padding: 0 6px 0 4px;
+  white-space: nowrap;
+}
+
+.world-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: var(--ff-sans);
+  font-size: 0.77rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  color: rgba(245, 245, 247, 0.78);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s var(--e-soft), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ws-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(245, 245, 247, 0.36);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.world-switch-btn[data-accent="mint"] .ws-dot { background: #5EEAD4; }
+.world-switch-btn[data-accent="gold"] .ws-dot { background: #E5C158; }
+.world-switch-btn[data-accent="verm"] .ws-dot { background: #F05A1A; }
+
+.ws-short {
+  display: none;
+}
+
+.world-switch-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.world-switch-btn.is-current {
+  color: #050507;
+  background: #F5F5F7;
+  border-color: #FFFFFF;
+  font-weight: 700;
+}
+.world-switch-btn.is-current[data-accent="mint"] .ws-dot { background: #0D9488; box-shadow: 0 0 8px rgba(13, 148, 136, 0.6); }
+.world-switch-btn.is-current[data-accent="gold"] .ws-dot { background: #B45309; box-shadow: 0 0 8px rgba(180, 83, 9, 0.6); }
+.world-switch-btn.is-current[data-accent="verm"] .ws-dot { background: #EA580C; box-shadow: 0 0 8px rgba(234, 88, 12, 0.6); }
+
+/* ==================== IPAD & TABLET RESPONSIVE (<= 1040px) ==================== */
+@media (max-width: 1040px) {
+  .dock-prompt {
     display: none;
   }
-  .world-switch-btn {
-    padding: 0 10px;
-    font-size: 0.7rem;
+  /* Move Music/Motion controls cleanly above bottom dock when inside a world so they NEVER collide! */
+  body.in-world-view .stage-controls {
+    bottom: 64px;
+    left: 12px;
   }
 }
 
 /* ==================== HANDPHONE / MOBILE ZERO-CLIPPING (320px - 680px) ==================== */
 @media (max-width: 680px) {
-  :root {
-    --topbar-h: 44px;
-  }
-  .topbar-prev-btn,
-  .ws-num,
   .ws-full {
     display: none;
   }
   .ws-short {
     display: inline;
   }
-  .topbar-hub-btn {
-    height: 28px;
-    padding: 0 10px;
-    font-size: 0.68rem;
+  .triad-floating-dock {
+    bottom: 10px;
+    gap: 5px;
+    padding: 5px 6px;
+  }
+  .dock-home-btn {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 0.7rem;
   }
   .world-switch-btn {
-    height: 26px;
-    padding: 0 8px;
-    font-size: 0.67rem;
+    height: 30px;
+    padding: 0 10px;
+    font-size: 0.7rem;
+    gap: 5px;
+  }
+  body.in-world-view .stage-controls {
+    bottom: 54px;
+    left: 10px;
   }
   .orb-circle {
     width: 72px;
@@ -1170,10 +1156,10 @@ a:focus-visible {
     display: none;
   }
   .ctrl-icon-btn {
-    height: 32px;
-    padding: 0 10px 0 8px;
+    height: 30px;
+    padding: 0 9px 0 7px;
   }
   .ctrl-tip {
-    font-size: 0.58rem;
+    font-size: 0.56rem;
   }
 }

@@ -1,33 +1,28 @@
 /* ==========================================================================
-   Kimsang Silalahi — AI Creative Technologist (Awwwards Cinema Monograph v19)
-   Lenis + GSAP ScrollTrigger + Vertical Film Scrubber + 60fps Timecode + Split Slider
+   Kimsang Silalahi — AI Creative Technologies (Cinema Exhibition Engine v21)
    ========================================================================== */
 
 (function () {
+  "use strict";
+
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("theme-toggle");
-  let manualLock = false;
-
-  function setTheme(t) {
-    root.setAttribute("data-theme", t);
-    if (themeBtn) themeBtn.textContent = t === "cinema" ? "Paper" : "Cinema";
-  }
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      manualLock = true;
-      setTheme(root.getAttribute("data-theme") === "cinema" ? "paper" : "cinema");
-    });
-  }
-
-  // 1. Lenis (Desktop fine pointer only; starts dormant when pre-mounted inside Triad iframe!)
   const inIframe = window.parent && window.parent !== window;
   const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+  const root = document.documentElement;
   let worldPaused = inIframe;
   let triadMotionOn = !prefersReduced;
   const resumeCallbacks = [];
-  let lenis = null;
 
+  const themeBtn = document.getElementById("theme-toggle");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "cinema" ? "paper" : "cinema";
+      root.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "cinema" ? "Paper" : "Cinema";
+    });
+  }
+
+  // Stuck-Free Single Circular Cursor + Parent Handoff
   if (inIframe) {
     const st = document.createElement("style");
     st.textContent = `
@@ -39,240 +34,111 @@
           border: 1.75px solid #FFFFFF; box-shadow: 0 0 0 1px rgba(0,0,0,0.58);
           background: rgba(255,255,255,0.04); pointer-events: none; z-index: 99999;
           opacity: 0; transform: translate3d(-100px,-100px,0);
-          will-change: transform, width, height, opacity;
-          transition: width 0.22s cubic-bezier(0.16,1,0.3,1), height 0.22s cubic-bezier(0.16,1,0.3,1), margin 0.22s cubic-bezier(0.16,1,0.3,1), opacity 0.15s ease, background-color 0.2s ease;
+          transition: width 0.2s cubic-bezier(0.16,1,0.3,1), height 0.2s cubic-bezier(0.16,1,0.3,1), margin 0.2s cubic-bezier(0.16,1,0.3,1), opacity 0.12s ease, background-color 0.18s ease;
         }
         .triad-oopif-cursor.is-vis { opacity: 1; }
-        .triad-oopif-cursor.is-hover { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; background: rgba(255,255,255,0.12); }
-        .triad-oopif-cursor.is-down { width: 16px !important; height: 16px !important; margin-left: -8px !important; margin-top: -8px !important; background: rgba(255,255,255,0.72); }
+        .triad-oopif-cursor.is-hover { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; background: rgba(240,90,26,0.16); border-color: #F05A1A; }
+        .triad-oopif-cursor.is-down { width: 16px !important; height: 16px !important; margin-left: -8px !important; margin-top: -8px !important; background: rgba(255,255,255,0.75); }
       }
-      @media (pointer: coarse) { .triad-oopif-cursor { display: none !important; } }
-      .cursor-dot, .cursor-ring, #cursor-dot, #cursor-ring { display: none !important; }
-      footer.footer { padding-bottom: 84px !important; }
+      .cursor-ring { display: none !important; }
     `;
     document.head.appendChild(st);
+
     if (!isCoarse) {
       const ec = document.createElement("div");
       ec.className = "triad-oopif-cursor";
       ec.setAttribute("aria-hidden", "true");
       document.body.appendChild(ec);
-      window.addEventListener("pointermove", (e) => {
-        ec.classList.add("is-vis");
-        ec.style.transform = `translate3d(${e.clientX.toFixed(1)}px, ${e.clientY.toFixed(1)}px, 0)`;
-        const hit = e.target && e.target.closest && e.target.closest("a, button, video, [role='button'], [role='tab'], [role='slider'], summary");
+
+      let cx = -100, cy = -100, rafPending = false, parentNotified = false, lastTarget = null;
+      const flush = () => {
+        rafPending = false;
+        ec.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+        const hit = lastTarget && lastTarget.closest && lastTarget.closest("a, button, [role='button'], [role='slider'], video");
         ec.classList.toggle("is-hover", Boolean(hit));
+      };
+
+      window.addEventListener("pointermove", (e) => {
+        cx = e.clientX;
+        cy = e.clientY;
+        lastTarget = e.target;
+        ec.classList.add("is-vis");
+        if (!parentNotified) {
+          parentNotified = true;
+          window.parent.postMessage({ type: "TRIAD_CHILD_CURSOR" }, "*");
+        }
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(flush);
+        }
       }, { passive: true });
-      document.addEventListener("mouseleave", () => ec.classList.remove("is-vis"), { passive: true });
+
+      const hide = () => {
+        parentNotified = false;
+        ec.classList.remove("is-vis", "is-down", "is-hover");
+      };
+      document.addEventListener("mouseleave", hide, { passive: true });
+      window.addEventListener("blur", hide, { passive: true });
       window.addEventListener("pointerdown", () => ec.classList.add("is-down"), { passive: true });
       window.addEventListener("pointerup", () => ec.classList.remove("is-down"), { passive: true });
+      window.__hideTriadChildCursor = hide;
     }
-    const postClick = (e) => {
-      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='tab'], summary");
-      if (hit && !hit.hasAttribute("data-triad-jump")) {
-        window.parent.postMessage({ type: "TRIAD_UI_CLICK" }, "*");
-      }
-    };
-    window.addEventListener("pointerdown", postClick, { capture: true, passive: true });
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") window.parent.postMessage({ type: "TRIAD_ESC_KEY" }, "*");
-      else if (e.key === "Enter" || e.key === " ") postClick(e);
-    }, { capture: true });
-  } else {
-    let sCtx = null, lastClickAt = 0;
-    const playUiTap = (isJump) => {
-      const nowMs = performance.now();
-      if (nowMs - lastClickAt < 42) return;
-      lastClickAt = nowMs;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!sCtx) {
-        try { sCtx = new AC({ latencyHint: "interactive" }); } catch (_) { sCtx = new AC(); }
-      }
-      const fire = () => {
-        const t = sCtx.currentTime;
-        const o = sCtx.createOscillator();
-        const g = sCtx.createGain();
-        o.type = "sine";
-        o.frequency.setValueAtTime(isJump ? 1040 : 920, t);
-        o.frequency.exponentialRampToValueAtTime(isJump ? 410 : 380, t + 0.036);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.linearRampToValueAtTime(0.095, t + 0.003);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.046);
-        o.connect(g);
-        g.connect(sCtx.destination);
-        o.start(t);
-        o.stop(t + 0.05);
-      };
-      if (sCtx.state === "running") fire();
-      else sCtx.resume().then(fire).catch(() => {});
-    };
-    const onAct = (e) => {
-      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='tab'], summary");
-      if (hit) playUiTap(hit.hasAttribute("data-triad-jump"));
-    };
-    window.addEventListener("pointerdown", onAct, { capture: true, passive: true });
-    window.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") onAct(e); }, { capture: true });
-  }
 
-  if (typeof window.Lenis !== "undefined" && !prefersReduced && !isCoarse) {
-    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
-    if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      lenis.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add((time) => {
-        if (!worldPaused) lenis.raf(time * 1000);
-      });
-      window.gsap.ticker.lagSmoothing(0);
+    window.addEventListener("pointerdown", (e) => {
+      const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button']");
+      if (hit) window.parent.postMessage({ type: "TRIAD_UI_CLICK" }, "*");
+    }, { capture: true, passive: true });
+  } else if (!isCoarse) {
+    const ring = document.getElementById("cursor-ring");
+    if (ring) {
+      window.addEventListener("pointermove", (e) => {
+        ring.classList.add("is-vis");
+        ring.style.transform = `translate3d(${e.clientX.toFixed(1)}px, ${e.clientY.toFixed(1)}px, 0)`;
+        const hit = e.target && e.target.closest && e.target.closest("a, button, [role='button'], [role='slider'], video");
+        ring.classList.toggle("is-hover", Boolean(hit));
+      }, { passive: true });
+      document.addEventListener("mouseleave", () => ring.classList.remove("is-vis"), { passive: true });
+      window.addEventListener("blur", () => ring.classList.remove("is-vis"), { passive: true });
     }
   }
 
-  function runHeroEntrance() {
-    if (typeof window.gsap === "undefined" || prefersReduced) return;
+  function runWorldChoreo() {
+    if (typeof window.gsap === "undefined" || prefersReduced || !triadMotionOn) return;
     const gsap = window.gsap;
-    gsap.killTweensOf([".hero .line", "[data-fade]"]);
-    gsap.fromTo(".hero .line", { yPercent: 112 }, { yPercent: 0, duration: 1.0, stagger: 0.08, ease: "power4.out" });
-    gsap.fromTo("[data-fade]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.82, stagger: 0.06, delay: 0.12, ease: "power3.out" });
+    gsap.killTweensOf("[data-choreo], .ex-card");
+    gsap.fromTo(
+      "[data-choreo]",
+      { opacity: 0, y: 24, scale: 0.985 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.82, stagger: 0.08, ease: "power3.out", clearProps: "transform" }
+    );
+    gsap.fromTo(
+      ".ex-card",
+      { opacity: 0, y: 20 },
+      { opacity: 1, duration: 0.65, stagger: 0.05, delay: 0.14, ease: "power3.out", clearProps: "opacity" }
+    );
   }
-  if (!inIframe) runHeroEntrance();
-
-  function setWorldPaused(paused) {
-    const next = Boolean(paused);
-    if (worldPaused === next) return;
-    worldPaused = next;
-    if (worldPaused) {
-      if (lenis && typeof lenis.stop === "function") lenis.stop();
-    } else {
-      if (lenis && typeof lenis.start === "function") lenis.start();
-      resumeCallbacks.forEach((fn) => fn());
-    }
-  }
+  if (!inIframe) runWorldChoreo();
 
   window.addEventListener("message", (ev) => {
     if (!ev.data || typeof ev.data !== "object") return;
-    if (ev.data.type === "TRIAD_WORLD_PAUSE") {
-      setWorldPaused(true);
+    if (ev.data.type === "TRIAD_PARENT_CURSOR") {
+      if (window.__hideTriadChildCursor) window.__hideTriadChildCursor();
+    } else if (ev.data.type === "TRIAD_WORLD_PAUSE") {
+      worldPaused = true;
     } else if (ev.data.type === "TRIAD_WORLD_ENTER") {
       if (typeof ev.data.motionEnabled === "boolean") triadMotionOn = ev.data.motionEnabled;
-      setWorldPaused(false);
-      if (triadMotionOn) runHeroEntrance();
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 120);
+      worldPaused = false;
+      resumeCallbacks.forEach((fn) => fn());
+      runWorldChoreo();
     } else if (ev.data.type === "TRIAD_SET_MOTION") {
       triadMotionOn = Boolean(ev.data.enabled);
     }
   });
 
-  document.querySelectorAll("[data-triad-jump]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-triad-jump");
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "TRIAD_SWITCH_WORLD", target }, "*");
-      } else {
-        const slugMap = { "applied-ai": "#ai-engineer", "devrel": "#ai-developer-advocate", "creative-tech": "#ai-creative-technologies" };
-        window.location.href = target === "hub" ? "https://kimsilalahi.vercel.app/" : "https://kimsilalahi.vercel.app/" + (slugMap[target] || "");
-      }
-    });
-  });
-
-  // 2. Vertical Film-Frame Scrubber Progress & ScrollSpy
-  const scrollProg = document.getElementById("scroll-progress");
-  window.addEventListener("scroll", () => {
-    if (!scrollProg) return;
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    scrollProg.style.height = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
-  }, { passive: true });
-
-  const scrubberTicks = Array.from(document.querySelectorAll(".scrubber-tick[data-spy]"));
-  if (scrubberTicks.length && typeof window.IntersectionObserver === "function") {
-    const activateFrame = (id) => {
-      scrubberTicks.forEach((t) => t.classList.toggle("is-active", t.getAttribute("data-spy") === id));
-    };
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.target.id) activateFrame(entry.target.id);
-      });
-    }, { rootMargin: "-30% 0px -52% 0px", threshold: 0 });
-    ["top", "craft", "works", "studio-dossier", "contact"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-  }
-
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const targetSel = link.getAttribute("href");
-      if (!targetSel || targetSel === "#") return;
-      const targetEl = document.querySelector(targetSel);
-      if (!targetEl) return;
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(targetEl, { offset: -24 });
-      else targetEl.scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  if (typeof window.gsap !== "undefined" && !prefersReduced) {
-    const gsap = window.gsap;
-    if (typeof window.ScrollTrigger !== "undefined") {
-      const ScrollTrigger = window.ScrollTrigger;
-      document.querySelectorAll("[data-bg]").forEach((sec) => {
-        ScrollTrigger.create({
-          trigger: sec,
-          start: "top 52%",
-          end: "bottom 52%",
-          onToggle: (self) => {
-            if (self.isActive && !manualLock) setTheme(sec.getAttribute("data-bg") || "cinema");
-          }
-        });
-      });
-
-      document.querySelectorAll("[data-count]").forEach((el) => {
-        const target = parseFloat(el.getAttribute("data-count") || "0");
-        const prefix = el.getAttribute("data-prefix") || "";
-        const suffix = el.getAttribute("data-suffix") || "";
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top 90%",
-          once: true,
-          onEnter: () => {
-            const obj = { v: 0 };
-            gsap.to(obj, {
-              v: target,
-              duration: 1.3,
-              ease: "power3.out",
-              onUpdate: () => (el.textContent = prefix + Math.round(obj.v) + suffix)
-            });
-          }
-        });
-      });
-    }
-  }
-
-  // 3. Cursor (Standalone only) + Magnetic CTAs
-  const ring = document.getElementById("cursor-ring");
-  if (!inIframe && window.matchMedia("(hover: hover) and (pointer: fine)").matches && ring) {
-    let rx = -100, ry = -100, tx = -100, ty = -100;
-    window.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    (function loop() {
-      rx += (tx - rx) * 0.2; ry += (ty - ry) * 0.2;
-      ring.style.left = rx + "px"; ring.style.top = ry + "px";
-      requestAnimationFrame(loop);
-    })();
-    document.querySelectorAll("a, button").forEach((el) => {
-      el.addEventListener("mouseenter", () => ring.classList.add("is-hover"));
-      el.addEventListener("mouseleave", () => ring.classList.remove("is-hover"));
-    });
-  }
-  document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-    btn.addEventListener("mousemove", (e) => {
-      const r = btn.getBoundingClientRect();
-      btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.18}px, ${(e.clientY - (r.top + r.height / 2)) * 0.18}px)`;
-    });
-    btn.addEventListener("mouseleave", () => (btn.style.transform = "translate(0,0)"));
-  });
-
-  // 4. Centerpiece Widescreen 1080p Cinema Theater + Live 60fps Timecode HUD (7 Real 1080p Reels!)
+  // Widescreen 1080p Showreel Theater + Live Timecode
   const REELS = [
-    { src: "assets/Kimsang_Silalahi_Showreel_2026.mp4", poster: "assets/frame_75_a.jpg", label: "01 · 75s Studio Master — Voiceover, Background Music & SFX (1:15 · 1080p 60fps)" },
-    { src: "assets/kimsang-60-bgm.mp4", poster: "assets/frame_60_bgm.jpg", label: "02 · 60s Kinetic Portfolio Showreel — Electronic BGM & Beat SFX (1:00 · 1080p 60fps)" },
+    { src: "assets/Kimsang_Silalahi_Showreel_2026.mp4", poster: "assets/frame_75_a.jpg", label: "01 · 75s Studio Master — Voiceover, BGM & SFX (1080p 60fps · −14 LUFS)" },
+    { src: "assets/kimsang-60-bgm.mp4", poster: "assets/frame_60_bgm.jpg", label: "02 · 60s Kinetic Portfolio Showreel — Electronic BGM & Beat SFX (1080p 60fps)" },
     { src: "assets/remake-anything-motion.mp4", poster: "assets/remake-anything-sol.jpg", label: "03 · remake-anything Launch Film — Perceptual Video Engine (0:43)" },
     { src: "assets/agentwall-motion.mp4", poster: "assets/agentwall-poster.png", label: "04 · agentwall Launch Film — Kinetic Dark Terminal (0:39)" },
     { src: "assets/prove-it-motion.mp4", poster: "assets/prove-it-poster.png", label: "05 · prove-it Launch Film — Git-Worktree CI Animation (0:44)" },
@@ -303,21 +169,13 @@
   }
 
   document.querySelectorAll(".r-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      selectReel(Number(tab.getAttribute("data-idx") || 0), false);
-    });
+    tab.addEventListener("click", () => selectReel(Number(tab.getAttribute("data-idx") || 0), false));
   });
 
-  // Click any 35mm Contact-Sheet Poster to load & play straight in the 1080p Cinema Theater!
-  document.querySelectorAll("[data-play-reel]").forEach((card) => {
-    card.addEventListener("click", () => {
-      const idx = Number(card.getAttribute("data-play-reel") || 0);
-      selectReel(idx, true);
-      const topEl = document.getElementById("top");
-      if (topEl) {
-        if (lenis) lenis.scrollTo(topEl, { offset: 0 });
-        else topEl.scrollIntoView({ behavior: "smooth" });
-      }
+  document.querySelectorAll("[data-play-reel]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectReel(Number(btn.getAttribute("data-play-reel") || 0), true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 
@@ -329,14 +187,14 @@
       const sec = Math.floor(f / 60);
       const fr = f % 60;
       tcEl.textContent = `00:00:${String(sec).padStart(2, "0")}:${String(fr).padStart(2, "0")}`;
-    }, 50);
+    }, 60);
   }
 
-  // 5. Interactive Code <-> 60fps Frame Split Slider (Pointer + Keyboard Accessible)
+  // Darkroom Code <-> Frame Split Slider
   const SHOTS = [
     {
       img: "assets/frame_75_a.jpg",
-      code: `// Shot 01 · Word-Synced Editorial Typography (60.0 fps)\nexport const EditorialShot = ({ frame }) => {\n  const y = (1 - spring({ frame, fps: 60, stiffness: 140 })) * 42;\n  const word = alignElevenLabsTimestamp(frame, timings);\n\n  return (\n    <Stage paper="#F3EFE6" ink="#11100E" accent="#EE5A18">\n      <Headline y={y} active={word}>EVERY FRAME IS CODE.</Headline>\n      <BeatFoley atFrame={18} wav="shutter_48khz.wav" />\n    </Stage>\n  );\n};`
+      code: `// Shot 01 · Word-Synced Editorial Typography (60.0 fps)\nexport const EditorialShot = ({ frame }) => {\n  const y = (1 - spring({ frame, fps: 60, stiffness: 140 })) * 42;\n  const word = alignElevenLabsTimestamp(frame, timings);\n\n  return (\n    <Stage paper="#F4F0E8" ink="#11100E" accent="#F05A1A">\n      <Headline y={y} active={word}>EVERY FRAME IS CODE.</Headline>\n      <BeatFoley atFrame={18} wav="shutter_48khz.wav" />\n    </Stage>\n  );\n};`
     },
     {
       img: "assets/remake-anything-sol.jpg",
@@ -354,6 +212,7 @@
   const rightImg = document.getElementById("compare-img");
   const divider = document.getElementById("compare-divider");
   let currentSplit = 52;
+  let sliderTouched = false;
 
   function setSplit(pct) {
     currentSplit = Math.max(10, Math.min(90, pct));
@@ -362,7 +221,6 @@
     if (stage) stage.setAttribute("aria-valuenow", String(Math.round(currentSplit)));
   }
 
-  let sliderTouched = false;
   if (stage) {
     const onMove = (clientX) => {
       sliderTouched = true;
@@ -374,49 +232,34 @@
       if (e.touches[0]) onMove(e.touches[0].clientX);
     }, { passive: true });
     stage.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        sliderTouched = true;
-        setSplit(currentSplit - 5);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        sliderTouched = true;
-        setSplit(currentSplit + 5);
-      }
+      if (e.key === "ArrowLeft") { e.preventDefault(); sliderTouched = true; setSplit(currentSplit - 5); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); sliderTouched = true; setSplit(currentSplit + 5); }
     });
 
     if (!prefersReduced) {
-      let demoPhase = 0;
-      let splitRunning = false;
-      let splitInView = true;
+      let phase = 0, running = false, inView = true;
       if (typeof window.IntersectionObserver === "function") {
         new IntersectionObserver((entries) => {
-          splitInView = Boolean(entries[0] && entries[0].isIntersecting);
-          if (splitInView && !splitRunning && !worldPaused && !sliderTouched) {
-            splitRunning = true;
-            requestAnimationFrame(breatheSplit);
+          inView = Boolean(entries[0] && entries[0].isIntersecting);
+          if (inView && !running && !worldPaused && !sliderTouched) {
+            running = true;
+            requestAnimationFrame(breathe);
           }
-        }, { threshold: 0.02 }).observe(stage);
+        }, { threshold: 0.05 }).observe(stage);
       }
-      function breatheSplit() {
-        if (worldPaused || sliderTouched || !splitInView) {
-          splitRunning = false;
-          return;
-        }
-        if (triadMotionOn) {
-          demoPhase += 0.02;
-          setSplit(52 + Math.sin(demoPhase) * 14);
-        }
-        requestAnimationFrame(breatheSplit);
+      function breathe() {
+        if (worldPaused || sliderTouched || !inView) { running = false; return; }
+        if (triadMotionOn) { phase += 0.02; setSplit(52 + Math.sin(phase) * 13); }
+        requestAnimationFrame(breathe);
       }
-      function startSplit() {
-        if (!splitRunning && !worldPaused && !sliderTouched && splitInView) {
-          splitRunning = true;
-          requestAnimationFrame(breatheSplit);
+      function startBreathe() {
+        if (!running && !worldPaused && !sliderTouched && inView) {
+          running = true;
+          requestAnimationFrame(breathe);
         }
       }
-      resumeCallbacks.push(startSplit);
-      startSplit();
+      resumeCallbacks.push(startBreathe);
+      startBreathe();
     }
   }
 
@@ -432,94 +275,138 @@
     });
   });
 
-  // 6. Interactive Content OS 5-Stage Pipeline Explorer
-  const COS_STAGES = [
-    {
-      short: "01 · Hook & Beat-Sheet (−80% Draft Time)",
-      title: "STAGE 01 // TREND RESEARCH & BILINGUAL HOOK SCRIPTING",
-      desc: "Turns raw engineering changelogs or brand briefs into high-retention 3-second visual hooks, beat-sheet storyboards, and channel-native EN/ID copy (cutting drafting time by 80%+).",
-      meta: "INPUT: Markdown Brief / Repo Diff → OUTPUT: Timed Beat-Sheet JSON + 10 Channel Captions"
+  // Slide-Over Exhibition & Studio Dossier Sheet
+  const WORKS = {
+    "content-os": {
+      kicker: "SELF-BUILT AI MEDIA ENGINE & STUDIO FILMS",
+      title: "Content OS (10 Platforms) & BangunWeb Film",
+      shot: "assets/frame_75_b.jpg",
+      desc: "End-to-end creative pipeline turning 1 markdown brief into bilingual EN/ID scripts (−80% drafting time), 60fps Remotion TSX masters (9:16, 4:5, 16:9), word-synced ElevenLabs voiceover, and 10-channel native publishing gated behind 1-tap Telegram human approval. Powers @fable6_ (~860K+ views, 459K top film) and BangunWeb's 23.8K+ commercial launch film.",
+      links: [
+        ["Watch @fable6_ Studio ↗", "https://www.tiktok.com/@fable6_", true],
+        ["HiJob 100% Creative Profile ↗", "https://hijob.work/en/cv/kimsang-silalahi-NDg5ODctYmIzNGNiYzc", false]
+      ]
     },
-    {
-      short: "02 · 60.0 FPS Remotion TSX (91/100 SSIM)",
-      title: "STAGE 02 // PROGRAMMATIC 60FPS REMOTION TSX COMPILATION",
-      desc: "Compiles scenes from reusable kinetic typography, spring-physics UI mockups, and CIELAB perceptual color tokens—rendering deterministic 1080p 60.0 fps masters across 9:16, 4:5, and 16:9.",
-      meta: "ENGINE: React + Remotion + FFmpeg · Perceptual Convergence 91/100 SSIM"
+    "remake": {
+      kicker: "OPEN-SOURCE PERCEPTUAL VIDEO COMPILER",
+      title: "remake-anything — Reference Video → Remotion TSX",
+      shot: "assets/remake-anything-sol.jpg",
+      desc: "Replaces blind multimodal video prompting with deterministic FFmpeg scene cut detection, k-means++ CIELAB L*a*b* color palette clustering, and 8kHz RMS audio beat extraction—emitting modular 60fps TypeScript compositions graded across 6 perceptual SSIM axes (91/100 convergence).",
+      links: [
+        ["6-Axis Visual Diff Demo ↗", "https://kimsang-agent-suite.vercel.app/demos/remake-score.html", true],
+        ["GitHub Repository ↗", "https://github.com/kim40404/remake-anything", false]
+      ]
     },
-    {
-      short: "03 · ElevenLabs Word-Sync + 48kHz Foley",
-      title: "STAGE 03 // ELEVENLABS WORD-TIMESTAMP VOICE & 48KHZ FOLEY",
-      desc: "Aligns custom ElevenLabs voice synthesis at millisecond word boundaries while mixing beat-synced 48kHz mechanical shutter, whoosh, and bass foley cues straight from TypeScript.",
-      meta: "AUDIO: ElevenLabs Word-Timestamps + Frame-Exact WAV Foley + Ducking BGM"
+    "roblox-3d": {
+      kicker: "3D SPATIAL DESIGN & GAMEPLAY · EXSTORE.ID",
+      title: "BEST OUTFITS 3D Virtual Mall & Gunung Gila",
+      shot: "assets/growmate-800.webp",
+      desc: "Designed 3D retail store architecture, lighting atmospheres, and spatial player wayfinding for BEST OUTFITS alongside progressive Lua obstacle mechanics and reward loops for GUNUNG GILA on Roblox—serving 1,000+ daily active players.",
+      links: [
+        ["Play BEST OUTFITS 3D ↗", "https://www.roblox.com/games/84788261183961/BEST-OUTFITS", true],
+        ["Play GUNUNG GILA ↗", "https://www.roblox.com/games/89937206445659/GUNUNG-GILA", false],
+        ["GrowMate Social UI ↗", "https://growmate-app.vercel.app", false]
+      ]
     },
-    {
-      short: "04 · Telegram 1-Tap Human Approval Gate",
-      title: "STAGE 04 // TELEGRAM MAKER-CHECKER HUMAN APPROVAL GATE",
-      desc: "Never blind-posts AI output: delivers rendered video previews, thumbnails, and platform copy to a private Telegram review bot with 1-tap Approve, Edit Caption, or Re-Render controls.",
-      meta: "SAFETY: Human-in-the-Loop Maker-Checker Gate · Zero Unreviewed Posts"
-    },
-    {
-      short: "05 · 10-Platform Native Fan-Out (~860K+ Views)",
-      title: "STAGE 05 // AUTOMATED 10-PLATFORM MULTI-FORMAT FAN-OUT",
-      desc: "Dispatches approved masters natively across TikTok (@fable6_ ~860K+ views), Instagram Reels, YouTube Shorts, LinkedIn, X, Threads, DEV.to, Carousels, and partner channels.",
-      meta: "IMPACT: ~860K+ Organic Views · 459K Top Breakout Film · 49K+ Likes"
+    "interactive-ui": {
+      kicker: "INTERACTIVE WEB DESIGN & DATA VISUALIZATION",
+      title: "CiteReady UI, CareerVerse (−40% Load) & D3.js Viz",
+      shot: "assets/citeready-live-800.webp",
+      desc: "Production web interfaces engineered for visual clarity and speed: CiteReady (Next.js 15 + Framer Motion GEO dashboard), CareerVerse (−40% initial load time via React/TS code-splitting), EPL D3.js + Conditional GAN tactical pitch presented to football clubs, and BeeMy live IoT dashboard.",
+      links: [
+        ["Open CiteReady UI ↗", "https://cite-ready.vercel.app", true],
+        ["EPL D3.js Tactical Pitch ↗", "https://siahaanplaymaker.streamlit.app/", false],
+        ["BeeMy Live Dashboard ↗", "https://beemy-fe0b9.web.app/", false]
+      ]
     }
-  ];
+  };
 
-  const cosShort = document.getElementById("cos-stage-short");
-  const cosTitle = document.getElementById("cos-stage-title");
-  const cosDesc = document.getElementById("cos-stage-desc");
-  const cosMeta = document.getElementById("cos-stage-meta");
+  const sheet = document.getElementById("detail-sheet");
+  const backdrop = document.getElementById("sheet-backdrop");
+  const sheetClose = document.getElementById("sheet-close");
+  const sheetKicker = document.getElementById("sheet-kicker");
+  const workBody = document.getElementById("sheet-work-body");
+  const dossierBody = document.getElementById("sheet-dossier-body");
 
-  document.querySelectorAll(".cos-step").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const idx = Number(btn.getAttribute("data-cos") || 0);
-      const st = COS_STAGES[idx];
-      if (!st) return;
-      document.querySelectorAll(".cos-step").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      if (cosShort) cosShort.textContent = st.short;
-      if (cosTitle) cosTitle.textContent = st.title;
-      if (cosDesc) cosDesc.textContent = st.desc;
-      if (cosMeta) cosMeta.textContent = st.meta;
-    });
-  });
-
-  // 7. Collapsible Studio Dossier Vault + 4-Tab Switcher
-  const ctVaultBtn = document.getElementById("toggle-ct-vault");
-  const ctVault = document.getElementById("ct-vault");
-  const ctVaultLabel = document.getElementById("ct-vault-label");
-  if (ctVaultBtn && ctVault) {
-    ctVaultBtn.addEventListener("click", () => {
-      const collapsed = ctVault.classList.toggle("is-collapsed");
-      const open = !collapsed;
-      ctVaultBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (ctVaultLabel) {
-        ctVaultLabel.textContent = open
-          ? "− Close Studio Dossier"
-          : "+ Open Studio Dossier (History · Specs · 18 Certs · 70+ Tools)";
-      }
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 100);
-    });
+  function openSheet() {
+    if (!sheet || !backdrop) return;
+    backdrop.hidden = false;
+    sheet.classList.add("is-open");
+    sheet.setAttribute("aria-hidden", "false");
   }
-  document.querySelectorAll("[data-ct-tab]").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const key = tab.getAttribute("data-ct-tab");
-      document.querySelectorAll("[data-ct-tab]").forEach((b) => b.classList.toggle("active", b === tab));
-      document.querySelectorAll("[data-ct-pane]").forEach((p) => {
-        p.classList.toggle("is-active", p.getAttribute("data-ct-pane") === key);
-      });
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
+  function closeSheet() {
+    if (!sheet || !backdrop) return;
+    sheet.classList.remove("is-open");
+    sheet.setAttribute("aria-hidden", "true");
+    setTimeout(() => {
+      if (!sheet.classList.contains("is-open")) backdrop.hidden = true;
+    }, 320);
+  }
+
+  if (sheetClose) sheetClose.addEventListener("click", closeSheet);
+  if (backdrop) backdrop.addEventListener("click", closeSheet);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (sheet && sheet.classList.contains("is-open")) {
+        e.stopPropagation();
+        closeSheet();
+      } else if (inIframe) {
+        window.parent.postMessage({ type: "TRIAD_ESC_KEY" }, "*");
+      }
+    }
+  });
+
+  function openWork(id) {
+    const w = WORKS[id];
+    if (!w || !workBody || !dossierBody) return;
+    if (sheetKicker) sheetKicker.textContent = w.kicker;
+    dossierBody.hidden = true;
+    workBody.hidden = false;
+    const linksHtml = (w.links || [])
+      .map(([lbl, url, pri]) => `<a class="${pri ? "ct-btn-primary" : "ct-btn-secondary"}" href="${url}" target="_blank" rel="noopener">${lbl}</a>`)
+      .join("");
+    workBody.innerHTML = `
+      <img class="sheet-shot" src="${w.shot}" alt="${w.title}" />
+      <h3 class="sheet-title">${w.title}</h3>
+      <p class="sheet-sub">${w.desc}</p>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">${linksHtml}</div>
+    `;
+    workBody.scrollTop = 0;
+    openSheet();
+  }
+
+  document.querySelectorAll("[data-work-id]").forEach((el) => {
+    const id = el.getAttribute("data-work-id");
+    el.addEventListener("click", () => openWork(id));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openWork(id);
+      }
     });
   });
 
-  document.querySelectorAll("details.plate-fold").forEach((det) => {
-    const sum = det.querySelector("summary");
-    if (!sum) return;
-    const orig = sum.textContent;
-    det.addEventListener("toggle", () => {
-      sum.textContent = det.open ? "Close −" : orig;
-      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
+  function openDossier(tabKey) {
+    if (!workBody || !dossierBody) return;
+    if (sheetKicker) sheetKicker.textContent = "STUDIO FABLE6 & CREATIVE DOSSIER";
+    workBody.hidden = true;
+    dossierBody.hidden = false;
+    const key = tabKey || "history";
+    document.querySelectorAll("[data-dtab]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-dtab") === key));
+    document.querySelectorAll("[data-dpane]").forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-dpane") === key));
+    dossierBody.scrollTop = 0;
+    openSheet();
+  }
+
+  document.querySelectorAll("[data-open-dossier]").forEach((btn) => {
+    btn.addEventListener("click", () => openDossier(btn.getAttribute("data-open-dossier")));
+  });
+  document.querySelectorAll("[data-dtab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-dtab");
+      document.querySelectorAll("[data-dtab]").forEach((b) => b.classList.toggle("active", b === tab));
+      document.querySelectorAll("[data-dpane]").forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-dpane") === key));
     });
   });
 })();
