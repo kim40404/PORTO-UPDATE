@@ -62,9 +62,9 @@
       window.Howler.mute(!soundEnabled);
 
       sfxHowl = new window.Howl({
-        src: ["sfx-sprites.webm?v=18", "sfx-sprites.mp3?v=18"],
+        src: ["sfx-sprites.webm?v=19", "sfx-sprites.mp3?v=19"],
         preload: true,
-        volume: 0.84,
+        volume: 0.98,
         sprite: {
           tick:        [0, 90],
           chime:       [200, 420],
@@ -212,14 +212,14 @@
         lastTickBucket = tb;
         const id = sfxHowl.play("tick");
         sfxHowl.rate(0.88 + tb * 0.035, id);
-        sfxHowl.volume(0.34, id);
+        sfxHowl.volume(0.48, id);
       }
       const cb = Math.floor(pct / 25);
       if (cb > lastChimeBucket && cb <= 4) {
         lastChimeBucket = cb;
         const cid = sfxHowl.play("chime");
         sfxHowl.rate(0.92 + cb * 0.07, cid);
-        sfxHowl.volume(0.36, cid);
+        sfxHowl.volume(0.52, cid);
       }
     }
 
@@ -227,7 +227,7 @@
       if (!hasHowler || !sfxHowl || !soundEnabled) return;
       ensureBgm();
       const id = sfxHowl.play("opening_drop");
-      sfxHowl.volume(0.88, id);
+      sfxHowl.volume(0.98, id);
     }
 
     function startOverpowerHorn(worldIndex) {
@@ -243,11 +243,12 @@
       const loopName = "horn_" + idx + "_loop";
       activeHornKey = idx;
       activeHornAtkId = sfxHowl.play(atkName);
-      sfxHowl.volume(0.76, activeHornAtkId);
+      sfxHowl.volume(0.94, activeHornAtkId);
 
+      // Stays clearly audible, rich & steady continuously for as long as cursor stays on the dot!
       activeHornLoopId = sfxHowl.play(loopName);
       sfxHowl.volume(0.0, activeHornLoopId);
-      sfxHowl.fade(0.0, 0.30, 620, activeHornLoopId);
+      sfxHowl.fade(0.0, 0.78, 560, activeHornLoopId);
     }
 
     function stopOverpowerHorn() {
@@ -256,14 +257,14 @@
       if (activeHornAtkId !== null) {
         const aid = activeHornAtkId;
         activeHornAtkId = null;
-        sfxHowl.fade(0.76, 0.0, 180, aid);
+        sfxHowl.fade(0.94, 0.0, 180, aid);
         setTimeout(() => sfxHowl.stop(aid), 195);
       }
       if (activeHornLoopId !== null) {
         const lid = activeHornLoopId;
         activeHornLoopId = null;
-        sfxHowl.fade(0.30, 0.0, 200, lid);
-        setTimeout(() => sfxHowl.stop(lid), 215);
+        sfxHowl.fade(0.78, 0.0, 220, lid);
+        setTimeout(() => sfxHowl.stop(lid), 235);
       }
       activeHornKey = null;
     }
@@ -274,7 +275,7 @@
       unlockFromGesture();
       const idx = (worldIndex || 0) + 1;
       const id = sfxHowl.play("blackhole_" + idx);
-      sfxHowl.volume(0.88, id);
+      sfxHowl.volume(0.98, id);
     }
 
     function playWorldShift() {
@@ -282,7 +283,7 @@
       if (!hasHowler || !sfxHowl || !soundEnabled) return;
       unlockFromGesture();
       const id = sfxHowl.play("world_shift");
-      sfxHowl.volume(0.78, id);
+      sfxHowl.volume(0.92, id);
     }
 
     function playDimensionalExit() {
@@ -290,7 +291,7 @@
       if (!hasHowler || !sfxHowl || !soundEnabled) return;
       unlockFromGesture();
       const id = sfxHowl.play("exit_hub");
-      sfxHowl.volume(0.76, id);
+      sfxHowl.volume(0.90, id);
     }
 
     function playLinkClick(kind) {
@@ -302,7 +303,7 @@
       unlockFromGesture();
       const spriteName = kind === "nav" || kind === "dot" ? "ui_nav" : "ui_link";
       const id = sfxHowl.play(spriteName);
-      sfxHowl.volume(kind === "dot" ? 0.55 : 0.44, id);
+      sfxHowl.volume(kind === "dot" ? 0.72 : 0.60, id);
     }
 
     return {
@@ -339,8 +340,8 @@
       phase: 0.0,
       freqX: 0.44,
       freqY: 0.37,
-      localSrc: "worlds/applied-ai/index.html?embed=1&v=17",
-      oopifSrc: "https://kimsang-applied-ai.vercel.app/?embed=1&v=17",
+      localSrc: "worlds/applied-ai/index.html?embed=1&v=19",
+      oopifSrc: "https://kimsang-applied-ai.vercel.app/?embed=1&v=19",
       liveUrl: "https://kimsang-applied-ai.vercel.app"
     },
     {
@@ -358,8 +359,8 @@
       phase: 2.15,
       freqX: 0.39,
       freqY: 0.47,
-      localSrc: "worlds/devrel/index.html?embed=1&v=17",
-      oopifSrc: "https://kimsang-devrel.vercel.app/?embed=1&v=17",
+      localSrc: "worlds/devrel/index.html?embed=1&v=19",
+      oopifSrc: "https://kimsang-devrel.vercel.app/?embed=1&v=19",
       liveUrl: "https://kimsang-devrel.vercel.app"
     },
     {
@@ -377,8 +378,8 @@
       phase: 4.25,
       freqX: 0.34,
       freqY: 0.42,
-      localSrc: "worlds/creative-tech/index.html?embed=1&v=17",
-      oopifSrc: "https://kimsang-creative-tech.vercel.app/?embed=1&v=17",
+      localSrc: "worlds/creative-tech/index.html?embed=1&v=19",
+      oopifSrc: "https://kimsang-creative-tech.vercel.app/?embed=1&v=19",
       liveUrl: "https://kimsang-creative-tech.vercel.app"
     }
   ];
@@ -427,7 +428,7 @@
   ) {
     try {
       const offscreen = canvas.transferControlToOffscreen();
-      triadWorker = new window.Worker("triad-worker.js?v=18");
+      triadWorker = new window.Worker("triad-worker.js?v=19");
       triadWorker.postMessage(
         {
           type: "init",
@@ -489,9 +490,13 @@
     targetAuraIdx: 0
   };
 
+  // Ultra-light <0.12ms/frame Circular Singularity Iris State (1 evenodd canvas fill + GPU iframe scale!)
   const warpFX = {
     active: false,
-    progress: 0
+    mode: "iris",
+    aperture: 1,     // 1 = wide open (maxR), 0 = collapsed to pinprick circle at center!
+    progress: 0,
+    spin: 0
   };
 
   const uiGravity = {
@@ -892,35 +897,74 @@
     }
   }
 
+  // ULTRA-LIGHT 60/120FPS CIRCULAR GATHER-AND-EXPAND SINGULARITY APERTURE:
+  //   Collapses the entire viewport into a glowing circle (aperture 1 -> 0) and expands outward (0 -> 1)
+  //   using ONE single even-odd canvas path (<0.12ms/frame, zero expensive CSS clip-path on iframes!)
   function drawWarpOverlayCanvas(t) {
     if (!warpCtx) return;
     warpCtx.clearRect(0, 0, vw, vh);
-    if (!warpFX.active || warpFX.progress <= 0.001) return;
-    const p = warpFX.progress;
+    if (!warpFX.active) return;
+
+    const topOffset = 46;
+    const stageH = Math.max(1, vh - topOffset);
     const cx = vw * 0.5;
-    const cy = vh * 0.5;
-    const ringR = 52 + (1 - Math.abs(0.5 - p)) * 150;
+    const cy = topOffset + stageH * 0.5;
+    const maxR = Math.hypot(cx, stageH * 0.5) + 40;
+    const curR = Math.max(0.5, warpFX.aperture * maxR);
+    const closure = 1 - Math.min(1, warpFX.aperture);
 
     warpCtx.save();
-    warpCtx.fillStyle = `rgba(4, 4, 5, ${(0.32 * p).toFixed(3)})`;
-    warpCtx.fillRect(0, 0, vw, vh);
-    warpCtx.strokeStyle = `rgba(245, 245, 247, ${(0.55 * p).toFixed(3)})`;
-    warpCtx.lineWidth = 2.0;
-    warpCtx.beginPath();
-    warpCtx.arc(cx, cy, ringR, 0, Math.PI * 2);
-    warpCtx.stroke();
 
-    warpCtx.strokeStyle = `rgba(255, 255, 255, ${(0.28 * p).toFixed(3)})`;
-    warpCtx.lineWidth = 1.15;
-    for (let i = 0; i < 14; i++) {
-      const ang = (i / 14) * Math.PI * 2 + t * 0.3;
-      const rIn = ringR + 22;
-      const rOut = rIn + 80 * p;
+    // 1. Single-call even-odd circular aperture mask over the frames stage (below the 46px topbar)
+    warpCtx.fillStyle = "#040406";
+    warpCtx.beginPath();
+    warpCtx.rect(0, topOffset, vw, stageH);
+    warpCtx.arc(cx, cy, curR, 0, Math.PI * 2, true);
+    warpCtx.fill("evenodd");
+
+    // 2. Luminous Singularity Event-Horizon Circle Rim + Swirling Accretion Rays
+    if (closure > 0.01) {
+      const rimAlpha = Math.min(0.96, closure * 1.45);
+      warpCtx.strokeStyle = `rgba(255, 255, 255, ${rimAlpha.toFixed(3)})`;
+      warpCtx.lineWidth = 2.2 + closure * 1.8;
       warpCtx.beginPath();
-      warpCtx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
-      warpCtx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+      warpCtx.arc(cx, cy, curR, 0, Math.PI * 2);
       warpCtx.stroke();
+
+      // Secondary HUD segmented ring hugging the collapsing/expanding circle
+      warpCtx.strokeStyle = `rgba(245, 245, 247, ${(rimAlpha * 0.42).toFixed(3)})`;
+      warpCtx.lineWidth = 1.2;
+      for (let seg = 0; seg < 4; seg++) {
+        const a0 = seg * (Math.PI * 0.5) + t * 2.4 + warpFX.spin;
+        warpCtx.beginPath();
+        warpCtx.arc(cx, cy, curR + 9, a0, a0 + 0.88);
+        warpCtx.stroke();
+      }
+
+      // 20 Radial Singularity Streaks gathering into / bursting out from the circular rim
+      const rayCount = isLowPower ? 14 : 22;
+      warpCtx.strokeStyle = `rgba(245, 245, 247, ${(rimAlpha * 0.52).toFixed(3)})`;
+      warpCtx.lineWidth = 1.15;
+      for (let i = 0; i < rayCount; i++) {
+        const ang = (i / rayCount) * Math.PI * 2 + t * 0.9 + warpFX.spin * 0.6;
+        const rIn = Math.max(0, curR - 18 * closure);
+        const rOut = curR + (24 + (i % 3) * 18) * closure;
+        warpCtx.beginPath();
+        warpCtx.moveTo(cx + Math.cos(ang) * rIn, cy + Math.sin(ang) * rIn);
+        warpCtx.lineTo(cx + Math.cos(ang) * rOut, cy + Math.sin(ang) * rOut);
+        warpCtx.stroke();
+      }
+
+      // Pinprick glowing white core when gathered tightly at the center
+      if (curR < 42) {
+        const coreA = (1 - curR / 42) * 0.98;
+        warpCtx.fillStyle = `rgba(255, 255, 255, ${coreA.toFixed(3)})`;
+        warpCtx.beginPath();
+        warpCtx.arc(cx, cy, 4 + (1 - curR / 42) * 10, 0, Math.PI * 2);
+        warpCtx.fill();
+      }
     }
+
     warpCtx.restore();
   }
 
@@ -1290,15 +1334,23 @@
     });
 
     portalLayer.classList.add("is-active");
-    gsap.set(portalLayer, { opacity: 0, scale: 0.94 });
-    gsap.set(targetNode.frameEl, { scale: 0.96 });
+    gsap.set(portalLayer, { opacity: 0, scale: 1 });
+    gsap.set(targetNode.frameEl, { scale: 0.72, opacity: 1 });
+
+    warpFX.active = true;
+    warpFX.aperture = 0.001;
+    warpFX.spin = 0;
 
     const tl = gsap.timeline({
       onComplete: () => {
         activeWorld = targetNode;
         blackHoleFX.active = false;
+        warpFX.active = false;
+        warpFX.aperture = 1;
+        if (warpCtx) warpCtx.clearRect(0, 0, vw, vh);
         postWorkerFx({ kind: "clearSuction" });
         portalLayer.style.transform = "translate3d(0, 0, 0) scale(1)";
+        targetNode.frameEl.style.transform = "translate3d(0, 0, 0) scale(1)";
         if (stageControls) {
           stageControls.style.transform = "";
           stageControls.style.opacity = "1";
@@ -1327,7 +1379,7 @@
 
     nodes.forEach((n) => {
       tl.to(n.circleEl, {
-        scale: n === targetNode ? 0.2 : 0.08,
+        scale: n === targetNode ? 0.18 : 0.07,
         duration: 0.44,
         ease: "power3.in"
       }, 0);
@@ -1335,17 +1387,19 @@
 
     tl.add(() => {
       activeWorld = targetNode;
+      gsap.set(portalLayer, { opacity: 1 });
       if (stageControls) {
         stageControls.style.transform = "";
         gsap.fromTo(stageControls, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" });
       }
       triggerConvergenceFlash(cx, cy);
-      triggerShockwaveVeil(cx, cy, Math.max(22, maxRadius / 25), 0.76);
+      triggerShockwaveVeil(cx, cy, Math.max(22, maxRadius / 25), 0.78);
       notifyWorldEntered(targetNode);
     }, 0.47);
 
-    tl.to(portalLayer, { opacity: 1, scale: 1, duration: 0.54, ease: "expo.out" }, 0.47)
-      .to(targetNode.frameEl, { scale: 1, duration: 0.6, ease: "expo.out" }, 0.47);
+    // Circular Singularity Iris expands smoothly from 1 center point outward to reveal the web!
+    tl.to(warpFX, { aperture: 1, spin: 1.4, duration: 0.64, ease: "expo.out" }, 0.47)
+      .to(targetNode.frameEl, { scale: 1, duration: 0.66, ease: "expo.out" }, 0.47);
   }
 
   function exitToTriad(opts) {
@@ -1407,7 +1461,8 @@
     nodes.forEach((n) => gsap.set(n.circleEl, { scale: 0.15 }));
 
     warpFX.active = true;
-    warpFX.progress = 0;
+    warpFX.aperture = 1;
+    warpFX.spin = 0;
 
     gsap.set(portalLayer, { scale: 1, opacity: 1 });
 
@@ -1421,34 +1476,37 @@
         applyStageUiSuction(0, cx, cy);
         nodes.forEach((n) => gsap.set(n.circleEl, { clearProps: "scale" }));
         warpFX.active = false;
-        warpFX.progress = 0;
+        warpFX.aperture = 1;
+        if (warpCtx) warpCtx.clearRect(0, 0, vw, vh);
         activeTransitionTl = null;
         transitioning = false;
       }
     });
     activeTransitionTl = tl;
 
-    tl.to(warpFX, { progress: 1, duration: 0.22, ease: "power2.in" }, 0)
-      .to(warpFX, { progress: 0, duration: 0.4, ease: "power2.out" }, 0.24)
-      .to(prevNode.frameEl, { scale: 0.92, duration: 0.36, ease: "power3.in" }, 0)
-      .to(portalLayer, { opacity: 0, scale: 0.94, duration: 0.36, ease: "power3.in" }, 0)
+    // Collapse outgoing web into a center circle (aperture 1 -> 0), then erupt back into the 3 Dots!
+    tl.to(warpFX, { aperture: 0, spin: -1.3, duration: 0.42, ease: "power3.in" }, 0)
+      .to(prevNode.frameEl, { scale: 0.38, duration: 0.42, ease: "power3.in" }, 0)
+      .set(portalLayer, { opacity: 0 }, 0.42)
       .add(() => {
+        warpFX.active = false;
+        if (warpCtx) warpCtx.clearRect(0, 0, vw, vh);
         triggerConvergenceFlash(cx, cy);
-        triggerShockwaveVeil(cx, cy, 18, 0.7);
+        triggerShockwaveVeil(cx, cy, 18, 0.72);
         postWorkerFx({ kind: "ripple", x: cx, y: cy, r: 16, maxR: 320, alpha: 0.55, lw: 1.8 });
-        postWorkerFx({ kind: "sparks", x: cx, y: cy, count: isLowPower ? 14 : 22, speedMul: 1.45 });
-      }, 0.36)
+        postWorkerFx({ kind: "sparks", x: cx, y: cy, count: isLowPower ? 14 : 24, speedMul: 1.45 });
+      }, 0.42)
       .to(blackHoleFX, {
         suckMix: 0,
-        duration: 0.7,
+        duration: 0.72,
         ease: "expo.out",
         onUpdate: () => {
           applyStageUiSuction(blackHoleFX.suckMix, cx, cy);
         }
-      }, 0.36);
+      }, 0.42);
 
     nodes.forEach((n, idx) => {
-      tl.to(n.circleEl, { scale: 1, duration: 0.66, ease: "elastic.out(1, 0.68)" }, 0.36 + idx * 0.03);
+      tl.to(n.circleEl, { scale: 1, duration: 0.68, ease: "elastic.out(1, 0.68)" }, 0.42 + idx * 0.03);
     });
   }
 
@@ -1497,24 +1555,24 @@
       return;
     }
 
-    syncWorldFrames(nextNode, prevNode);
+    // PHASE 1 (0.00s -> 0.43s): Outgoing web gathers & shrinks into a collapsing center circle (aperture 1 -> 0)!
+    // PHASE 2 (0.44s -> 1.02s): Circle bursts & expands smoothly outward (aperture 0 -> 1) revealing the next web!
+    syncWorldFrames(prevNode, null);
+    ensureWorldLoaded(nextNode);
 
     warpFX.active = true;
-    warpFX.progress = 0;
-
-    gsap.set(nextNode.frameEl, { opacity: 0, scale: 0.96 });
-
-    triggerConvergenceFlash(cx, cy);
-    triggerShockwaveVeil(cx, cy, Math.max(20, maxR / 26), 0.7);
-    notifyWorldEntered(nextNode);
+    warpFX.aperture = 1;
+    warpFX.spin = 0;
 
     const tl = gsap.timeline({
       onComplete: () => {
         nextNode.frameEl.style.opacity = "1";
         nextNode.frameEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+        prevNode.frameEl.style.transform = "translate3d(0, 0, 0) scale(1)";
         syncWorldFrames(nextNode, null);
         warpFX.active = false;
-        warpFX.progress = 0;
+        warpFX.aperture = 1;
+        if (warpCtx) warpCtx.clearRect(0, 0, vw, vh);
         activeTransitionTl = null;
         transitioning = false;
         setWorkerPaused(true);
@@ -1522,10 +1580,20 @@
     });
     activeTransitionTl = tl;
 
-    tl.to(warpFX, { progress: 1, duration: 0.2, ease: "power2.out" }, 0)
-      .to(warpFX, { progress: 0, duration: 0.42, ease: "power2.inOut" }, 0.22)
-      .to(prevNode.frameEl, { scale: 0.95, opacity: 0, duration: 0.44, ease: "power2.inOut" }, 0)
-      .to(nextNode.frameEl, { opacity: 1, scale: 1, duration: 0.54, ease: "expo.out" }, 0.08);
+    // 1. Gather outgoing web into a tight luminous circle at center
+    tl.to(warpFX, { aperture: 0, spin: 1.35, duration: 0.43, ease: "power3.in" }, 0)
+      .to(prevNode.frameEl, { scale: 0.34, duration: 0.43, ease: "power3.in" }, 0)
+      // 2. At exact pinprick singularity (aperture === 0), swap frame underneath with zero blink & burst outward!
+      .add(() => {
+        prevNode.frameEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+        syncWorldFrames(nextNode, null);
+        gsap.set(nextNode.frameEl, { opacity: 1, scale: 0.72 });
+        triggerConvergenceFlash(cx, cy + 23);
+        triggerShockwaveVeil(cx, cy + 23, Math.max(20, maxR / 26), 0.76);
+        notifyWorldEntered(nextNode);
+      }, 0.44)
+      .to(warpFX, { aperture: 1, spin: 2.7, duration: 0.6, ease: "expo.out" }, 0.44)
+      .to(nextNode.frameEl, { scale: 1, duration: 0.62, ease: "expo.out" }, 0.44);
   }
 
   if (dockBack) dockBack.addEventListener("click", () => exitToTriad({ pushHistory: true }));

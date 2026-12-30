@@ -54,6 +54,7 @@ let bhSy = 400;
 let bhAuraType = "hud";
 
 let gatherParticles = [];
+let hoverSuctionRays = [];
 let abyssMotes = [];
 const ripples = [];
 const sparks = [];
@@ -74,6 +75,17 @@ function initParticles() {
     settledOffset: 3 + (idx % 4) * 3.4,
     size: 1.15 + (idx % 3) * 0.55,
     alpha: 0.45 + (idx % 4) * 0.14
+  }));
+
+  const rayCount = isLowPower ? 20 : 32;
+  hoverSuctionRays = Array.from({ length: rayCount }, (_, idx) => ({
+    angle: (idx / rayCount) * Math.PI * 2 + (idx % 4) * 0.19,
+    dist: 90 + ((idx * 37) % 340),
+    maxDist: 280 + ((idx * 53) % 260),
+    speed: 220 + (idx % 5) * 48,
+    swirl: (idx % 2 === 0 ? 1 : -1) * (0.45 + (idx % 3) * 0.18),
+    width: 0.9 + (idx % 3) * 0.45,
+    alpha: 0.36 + (idx % 4) * 0.14
   }));
 
   const moteCount = isLowPower ? 22 : 32;
@@ -514,6 +526,44 @@ function render(now) {
       ctx.beginPath();
       ctx.arc(px, py, gp.size * (0.9 + 0.25 * activeCondense), 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    // 5C. Continuous Inward-Absorbing Black-Hole Suction Rays ("efek nyerap saat cursor di dotsnya")!
+    //     Streams luminous matter inward from wide across the viewport right into the dot's event-horizon rim,
+    //     then condenses tighter onto the rim as the dot settles!
+    const absorbSpan = 1 - 0.52 * freezeMix;
+    const absorbSpeedRate = 1 - 0.65 * freezeMix;
+    for (let ri = 0; ri < hoverSuctionRays.length; ri++) {
+      const hr = hoverSuctionRays[ri];
+      if (motionEnabled) {
+        hr.dist -= hr.speed * dt * (0.45 + 0.85 * activePull) * absorbSpeedRate;
+        hr.angle += hr.swirl * dt * (0.5 + 0.9 * activePull) * absorbSpeedRate;
+        const maxR = baseSphereR + hr.maxDist * absorbSpan;
+        if (hr.dist <= baseSphereR + 3 || hr.dist > maxR + 40) {
+          hr.dist = baseSphereR + 42 + ((hr.maxDist * (0.45 + 0.55 * Math.random())) * absorbSpan);
+        }
+      }
+      const rIn = Math.max(baseSphereR + 2, hr.dist);
+      const streakLen = (14 + 26 * activePull) * (0.45 + 0.55 * absorbSpan);
+      const rOut = rIn + streakLen;
+      const a0 = hr.angle;
+      const a1 = a0 - hr.swirl * 0.09 * absorbSpan;
+
+      const xIn = hoveredNode.x + Math.cos(a0) * rIn;
+      const yIn = hoveredNode.y + Math.sin(a0) * rIn;
+      const xOut = hoveredNode.x + Math.cos(a1) * rOut;
+      const yOut = hoveredNode.y + Math.sin(a1) * rOut;
+
+      const distNorm = Math.min(1, Math.max(0, (rIn - baseSphereR) / (260 * absorbSpan + 30)));
+      const rayAlpha = hr.alpha * activePull * (1 - distNorm * 0.72) * (0.65 + 0.35 * (1 - freezeMix));
+      if (rayAlpha > 0.015) {
+        ctx.strokeStyle = `rgba(245, 245, 247, ${Math.min(0.88, rayAlpha).toFixed(3)})`;
+        ctx.lineWidth = hr.width;
+        ctx.beginPath();
+        ctx.moveTo(xOut, yOut);
+        ctx.lineTo(xIn, yIn);
+        ctx.stroke();
+      }
     }
   }
 
