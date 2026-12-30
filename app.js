@@ -340,8 +340,8 @@
       phase: 0.0,
       freqX: 0.44,
       freqY: 0.37,
-      localSrc: "worlds/applied-ai/index.html?embed=1&v=24",
-      oopifSrc: "https://kimsang-applied-ai.vercel.app/?embed=1&v=24",
+      localSrc: "worlds/applied-ai/index.html?embed=1&v=25",
+      oopifSrc: "https://kimsang-applied-ai.vercel.app/?embed=1&v=25",
       liveUrl: "https://kimsang-applied-ai.vercel.app"
     },
     {
@@ -359,8 +359,8 @@
       phase: 2.15,
       freqX: 0.39,
       freqY: 0.47,
-      localSrc: "worlds/devrel/index.html?embed=1&v=24",
-      oopifSrc: "https://kimsang-devrel.vercel.app/?embed=1&v=24",
+      localSrc: "worlds/devrel/index.html?embed=1&v=25",
+      oopifSrc: "https://kimsang-devrel.vercel.app/?embed=1&v=25",
       liveUrl: "https://kimsang-devrel.vercel.app"
     },
     {
@@ -378,8 +378,8 @@
       phase: 4.25,
       freqX: 0.34,
       freqY: 0.42,
-      localSrc: "worlds/creative-tech/index.html?embed=1&v=24",
-      oopifSrc: "https://kimsang-creative-tech.vercel.app/?embed=1&v=24",
+      localSrc: "worlds/creative-tech/index.html?embed=1&v=25",
+      oopifSrc: "https://kimsang-creative-tech.vercel.app/?embed=1&v=25",
       liveUrl: "https://kimsang-creative-tech.vercel.app"
     }
   ];

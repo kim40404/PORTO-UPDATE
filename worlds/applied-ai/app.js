@@ -29,7 +29,7 @@
     const st = document.createElement("style");
     st.textContent = `
       @media (min-width: 901px) {
-        body { padding-left: 104px !important; }
+        .top-shell, .hero-section, .section-block, .site-footer { padding-left: 104px !important; }
       }
       @media (hover: hover) and (pointer: fine) {
         html, body, *, a, button { cursor: none !important; }
