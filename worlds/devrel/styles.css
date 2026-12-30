@@ -5,7 +5,8 @@
    ========================================================================== */
 
 :root {
-  --ff-display: 'Fraunces', Georgia, serif;
+  --ff-display: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ff-serif: 'Instrument Serif', Georgia, serif;
   --ff-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --ff-mono: 'JetBrains Mono', ui-monospace, monospace;
   --e-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -255,7 +256,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .vid-tab:hover { color: #FFFFFF; border-color: #E5C158; }
 .vid-tab.active { background: #E5C158; color: #09080B; border-color: #E5C158; font-weight: 700; }
 
-.bf-video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
+.bf-video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; display: block; background: #000; }
 .bf-wave { height: 46px; background: #08080C; border-top: 1px solid rgba(255, 255, 255, 0.09); }
 .bf-wave canvas { width: 100%; height: 100%; display: block; }
 .bf-cmd {
@@ -273,16 +274,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .ed-headline {
   font-family: var(--ff-display);
-  font-size: clamp(2.55rem, 4.8vw, 4.35rem);
-  font-weight: 700;
-  line-height: 1.02;
+  font-size: clamp(2.55rem, 4.7vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.03;
   letter-spacing: -0.03em;
   margin-top: 16px;
 }
 .ed-headline em {
+  font-family: var(--ff-serif);
   font-style: italic;
   color: var(--gold);
-  font-weight: 500;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
 }
 
 .ed-lead {
@@ -337,13 +341,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .ed-sec-title {
   font-family: var(--ff-display);
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(2rem, 3.7vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.028em;
   line-height: 1.06;
   margin-top: 10px;
 }
-.ed-sec-title em { font-style: italic; font-weight: 500; color: var(--gold); }
+.ed-sec-title em { font-family: var(--ff-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: var(--gold); }
 .ed-sec-note { font-size: 0.94rem; color: var(--muted); max-width: 38ch; }
 
 .magazine-spread {
@@ -371,29 +375,42 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .mag-img-wrap {
   position: relative;
-  height: 215px;
-  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  padding: 10px;
+  background: #07070A;
   border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .mag-img-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.45s var(--e-out);
-}
-.mag-card:hover .mag-img-wrap img { transform: scale(1.03); }
-.mag-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 5px 10px;
+  object-fit: contain;
   border-radius: 6px;
-  background: rgba(9, 8, 11, 0.88);
-  color: #E5C158;
-  border: 1px solid rgba(229, 193, 88, 0.4);
-  font-size: 0.68rem;
+  display: block;
+  transition: transform 0.35s var(--e-out);
+}
+.mag-card:hover .mag-img-wrap img { transform: scale(1.015); }
+
+.mag-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mag-badge {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent);
+  font-size: 0.67rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .mag-body {
@@ -576,7 +593,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ==================== EDITORIAL FOOTER (CLEAR OF FLOATING DOCK!) ==================== */
 .ed-footer {
   border-top: 3px double var(--line-strong);
-  padding: clamp(4rem, 7vw, 6rem) 0 126px;
+  padding: clamp(4rem, 7vw, 6rem) 0 72px;
 }
 .edf-top {
   display: flex;
@@ -587,14 +604,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .edf-display {
   font-family: var(--ff-display);
-  font-size: clamp(2.2rem, 4.5vw, 3.9rem);
-  font-weight: 700;
+  font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+  font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.03em;
   max-width: 15ch;
   margin-top: 12px;
 }
-.edf-display em { font-style: italic; font-weight: 500; color: var(--gold); }
+.edf-display em { font-family: var(--ff-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: var(--gold); }
 
 .edf-links {
   margin-top: 40px;
@@ -663,7 +680,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   justify-content: space-between;
 }
 .sheet-body { padding: 24px 24px 110px; overflow-y: auto; flex: 1; }
-.sheet-shot { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line-strong); margin-bottom: 20px; }
+.sheet-shot { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: contain; background: #07070A; padding: 8px; border-radius: 10px; border: 1px solid var(--line-strong); margin-bottom: 20px; display: block; }
 .sheet-title { font-family: var(--ff-display); font-size: 1.7rem; font-weight: 700; }
 .sheet-sub { margin-top: 10px; font-size: 0.95rem; color: var(--muted); line-height: 1.62; }
 
@@ -696,8 +713,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .mag-offset { transform: none; }
   .edf-links { grid-template-columns: repeat(2, 1fr); }
 }
+@media (max-width: 900px) {
+  .ed-footer { padding-bottom: 140px; }
+}
 @media (max-width: 680px) {
   .hide-sm, .hide-xs { display: none; }
   .edf-links { grid-template-columns: 1fr; }
-  .ed-footer { padding-bottom: 138px; }
 }

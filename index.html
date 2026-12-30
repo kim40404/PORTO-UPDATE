@@ -13,8 +13,8 @@
   <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <!-- ONE UNIFIED PURE CIRCULAR CURSOR + 3 BESPOKE DOT-HOVER AURAS (HUD / STARBURST / CAUSTIC PLASMA) -->
@@ -341,7 +341,7 @@
     <div id="convergence-flash" class="convergence-flash"></div>
   </div>
 
-  <!-- ==================== ENTERED PORTFOLIO ECOSYSTEM LAYER (FULL-BLEED FRAMES + FLOATING SPATIAL DOCK) ==================== -->
+  <!-- ==================== ENTERED PORTFOLIO ECOSYSTEM LAYER (FULL-BLEED FRAMES + LEFT VERTICAL 3-DOTS RAIL) ==================== -->
   <section id="portal-layer" class="portal-layer" aria-label="Entered portfolio world">
     <div id="frames-stage" class="frames-stage">
       <iframe id="frame-applied-ai" class="world-frame" title="AI Engineer World" allow="autoplay"></iframe>
@@ -349,43 +349,63 @@
       <iframe id="frame-creative-tech" class="world-frame" title="AI Creative Technologies World" allow="autoplay"></iframe>
     </div>
 
-    <!-- FLOATING SCULPTED SPATIAL PORTFOLIO SWITCHER DOCK (NO RIGID TOP BAR, NO STANDALONE BUTTON) -->
-    <nav id="triad-topbar" class="triad-floating-dock" aria-label="Switch between Kimsang Silalahi's 3 portfolios">
-      <button type="button" id="dock-back" class="dock-home-btn" title="Back to 3 Dots Home (Esc)">
+    <!-- LEFT-SIDE VERTICAL 3-DOTS PREVIEW SWITCHER RAIL (LARGE, CLEAR, ICONIC EMBLEM ORBS) -->
+    <nav id="triad-topbar" class="triad-left-rail" aria-label="Switch between Kimsang Silalahi's 3 portfolios">
+      <button type="button" id="dock-back" class="rail-home-btn" title="Back to 3 Dots Home (Esc)">
         <span class="triad-mini-icon" aria-hidden="true">
           <i></i><i></i><i></i>
         </span>
-        <span>3 Dots</span>
+        <span class="rail-home-txt">Hub</span>
       </button>
 
-      <span class="dock-divider" aria-hidden="true"></span>
+      <span class="rail-sep" aria-hidden="true"></span>
 
-      <div class="dock-switcher-group" role="group" aria-label="Click to switch portfolio discipline">
-        <span class="dock-prompt">Switch Role:</span>
+      <button type="button" class="world-switch-btn" data-target="applied-ai" aria-label="Switch to AI Engineer">
+        <span class="rail-orb" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="35" stroke="rgba(245,245,247,0.28)" stroke-width="1.6" stroke-dasharray="16 10" />
+            <rect x="44" y="44" width="12" height="12" rx="1.5" transform="rotate(45 50 50)" stroke="currentColor" stroke-width="1.8" />
+            <path d="M50 13 Q52.5 22.5 62 25 Q52.5 27.5 50 37 Q47.5 27.5 38 25 Q47.5 22.5 50 13 Z" fill="currentColor" />
+            <path d="M50 63 Q52.5 72.5 62 75 Q52.5 77.5 50 87 Q47.5 77.5 38 75 Q47.5 72.5 50 63 Z" fill="currentColor" />
+            <path d="M13 50 Q22.5 47.5 25 38 Q27.5 47.5 37 50 Q27.5 52.5 25 62 Q22.5 52.5 13 50 Z" fill="currentColor" />
+            <path d="M63 50 Q72.5 47.5 75 38 Q77.5 47.5 87 50 Q77.5 52.5 75 62 Q72.5 52.5 63 50 Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="rail-cap">AI Eng</span>
+        <span class="rail-tip" aria-hidden="true">01 · AI Engineer</span>
+      </button>
 
-        <button type="button" class="world-switch-btn" data-target="applied-ai" data-accent="mint">
-          <span class="ws-dot" aria-hidden="true"></span>
-          <span class="ws-full">AI Engineer</span>
-          <span class="ws-short">AI Eng</span>
-        </button>
+      <button type="button" class="world-switch-btn" data-target="devrel" aria-label="Switch to AI Developer Advocate">
+        <span class="rail-orb" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M 19 36 A 34 34 0 0 0 19 64" stroke="rgba(245,245,247,0.5)" stroke-width="2" stroke-linecap="round" />
+            <path d="M 81 36 A 34 34 0 0 1 81 64" stroke="rgba(245,245,247,0.5)" stroke-width="2" stroke-linecap="round" />
+            <path d="M 50 77.5 C 36.2 71.8, 25.8 62.2, 25.8 52.2 C 25.8 48.2, 27.6 45.2, 30.2 42.8 C 26.2 34.8, 25.2 24.8, 28.4 22.0 C 31.4 19.5, 40.4 25.0, 45.2 31.8 Q 50 30.2 54.8 31.8 C 59.6 25.0, 68.6 19.5, 71.6 22.0 C 74.8 24.8, 73.8 34.8, 69.8 42.8 C 72.4 45.2, 74.2 48.2, 74.2 52.2 C 74.2 62.2, 63.8 71.8, 50 77.5 Z" fill="currentColor" />
+            <path d="M 34 45.5 C 40.8 47.5, 45.6 53, 47.4 60.5 C 39.6 61.5, 33 56.5, 34 45.5 Z" fill="#0A0A0E" />
+            <path d="M 66 45.5 C 59.2 47.5, 54.4 53, 52.6 60.5 C 60.4 61.5, 67 56.5, 66 45.5 Z" fill="#0A0A0E" />
+          </svg>
+        </span>
+        <span class="rail-cap">DevRel</span>
+        <span class="rail-tip" aria-hidden="true">02 · AI Developer Advocate</span>
+      </button>
 
-        <button type="button" class="world-switch-btn" data-target="devrel" data-accent="gold">
-          <span class="ws-dot" aria-hidden="true"></span>
-          <span class="ws-full">Dev Advocate</span>
-          <span class="ws-short">DevRel</span>
-        </button>
-
-        <button type="button" class="world-switch-btn" data-target="creative-tech" data-accent="verm">
-          <span class="ws-dot" aria-hidden="true"></span>
-          <span class="ws-full">Creative Tech</span>
-          <span class="ws-short">Creative</span>
-        </button>
-      </div>
+      <button type="button" class="world-switch-btn" data-target="creative-tech" aria-label="Switch to AI Creative Technologies">
+        <span class="rail-orb" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="52" rx="36" ry="13" transform="rotate(-31 50 52)" stroke="rgba(245,245,247,0.38)" stroke-width="1.8" stroke-dasharray="18 8" />
+            <path d="M 62.8 38.8 A 22.8 22.8 0 0 0 26.8 51.6 C 26.8 56.6, 31.8 57.6, 38.2 54.0 L 62.8 38.8 Z" fill="currentColor" />
+            <path d="M 18.5 68.2 L 71.8 36.4 L 66.6 42.0 A 22.8 22.8 0 0 1 49.4 74.8 C 58.2 70.6, 60.2 60.4, 52.8 57.8 C 45.4 55.2, 31.8 62.4, 18.5 68.2 Z" fill="currentColor" />
+            <path d="M 86 26 L 72 28.5 L 76.5 32 L 78 38.5 L 86 26 Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="rail-cap">Creative</span>
+        <span class="rail-tip" aria-hidden="true">03 · AI Creative Technologies</span>
+      </button>
     </nav>
   </section>
 
   <script src="vendor/howler.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

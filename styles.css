@@ -21,8 +21,7 @@
 
   --topbar-h: 0px;
 
-  --ff-display: 'Syne', sans-serif;
-  --ff-serif: 'Cormorant Garamond', Georgia, serif;
+  --ff-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ff-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -923,7 +922,7 @@ a:focus-visible {
   visibility: visible;
 }
 
-/* ==================== FULL-BLEED FRAMES + FLOATING SCULPTED SPATIAL DOCK ==================== */
+/* ==================== FULL-BLEED FRAMES + LEFT VERTICAL 3-DOTS PREVIEW SWITCHER RAIL ==================== */
 .frames-stage {
   position: absolute;
   inset: 0;
@@ -953,184 +952,223 @@ a:focus-visible {
   z-index: 3;
 }
 
-.triad-floating-dock {
+.triad-left-rail {
   position: fixed;
-  bottom: clamp(14px, 2.4vh, 24px);
-  left: 0;
-  right: 0;
-  margin-inline: auto;
-  width: fit-content;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 7500;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
-  border-radius: 999px;
-  background: rgba(9, 9, 13, 0.93);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  gap: 13px;
+  padding: 13px 11px;
+  border-radius: 30px;
+  background: rgba(10, 10, 14, 0.95);
+  border: 1.2px solid rgba(255, 255, 255, 0.25);
   box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.82),
+    0 22px 54px rgba(0, 0, 0, 0.88),
+    0 0 22px rgba(255, 255, 255, 0.06),
     0 0 0 1px rgba(255, 255, 255, 0.06) inset;
-  max-width: calc(100vw - 20px);
 }
 
-.dock-home-btn {
-  display: inline-flex;
+.rail-home-btn {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-family: var(--ff-display);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #050507;
+  justify-content: center;
+  gap: 4px;
+  width: 58px;
+  height: 48px;
+  border-radius: 17px;
   background: #F5F5F7;
-  white-space: nowrap;
+  color: #050507;
+  font-family: var(--ff-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
   transition: transform 0.22s var(--e-soft), background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.dock-home-btn:hover {
+.rail-home-btn:hover {
   background: #FFFFFF;
-  transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.22);
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.24);
 }
 
 .triad-mini-icon {
   position: relative;
-  width: 12px;
-  height: 10px;
+  width: 13px;
+  height: 11px;
   display: inline-block;
   flex-shrink: 0;
 }
 .triad-mini-icon i {
   position: absolute;
-  width: 3.4px;
-  height: 3.4px;
+  width: 3.6px;
+  height: 3.6px;
   border-radius: 50%;
   background: #050507;
 }
 .triad-mini-icon i:nth-child(1) { top: 0.5px; left: 0; }
 .triad-mini-icon i:nth-child(2) { top: 0.5px; right: 0; }
-.triad-mini-icon i:nth-child(3) { bottom: 0; left: 4.3px; }
+.triad-mini-icon i:nth-child(3) { bottom: 0; left: 4.7px; }
 
-.dock-divider {
-  width: 1px;
-  height: 20px;
-  background: rgba(245, 245, 247, 0.18);
-  flex-shrink: 0;
-}
-
-.dock-switcher-group {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-}
-
-.dock-prompt {
-  font-family: var(--ff-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(245, 245, 247, 0.72);
-  padding: 0 6px 0 4px;
-  white-space: nowrap;
+.rail-sep {
+  width: 34px;
+  height: 1px;
+  background: rgba(245, 245, 247, 0.16);
 }
 
 .world-switch-btn {
-  display: inline-flex;
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-family: var(--ff-sans);
-  font-size: 0.77rem;
-  font-weight: 600;
-  white-space: nowrap;
+  gap: 5px;
+  padding: 4px 2px;
+  border-radius: 18px;
   cursor: pointer;
-  color: rgba(245, 245, 247, 0.78);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: transform 0.2s var(--e-soft), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  color: rgba(245, 245, 247, 0.72);
+  transition: transform 0.24s var(--e-soft), color 0.2s ease;
 }
 
-.ws-dot {
-  width: 6px;
-  height: 6px;
+.rail-orb {
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: rgba(245, 245, 247, 0.36);
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 34% 26%, #1F1F28 0%, #0B0B10 62%, #040406 100%);
+  border: 1.5px solid rgba(245, 245, 247, 0.28);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.78),
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.24);
+  color: rgba(245, 245, 247, 0.82);
+  transition: transform 0.26s var(--e-dramatic), border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
 }
-.world-switch-btn[data-accent="mint"] .ws-dot { background: #5EEAD4; }
-.world-switch-btn[data-accent="gold"] .ws-dot { background: #E5C158; }
-.world-switch-btn[data-accent="verm"] .ws-dot { background: #F05A1A; }
-
-.ws-short {
-  display: none;
-}
-
-.world-switch-btn:hover {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.28);
-  transform: translateY(-1px);
+.rail-orb svg {
+  width: 34px;
+  height: 34px;
+  display: block;
 }
 
-.world-switch-btn.is-current {
-  color: #050507;
-  background: #F5F5F7;
-  border-color: #FFFFFF;
+.rail-cap {
+  font-family: var(--ff-display);
+  font-size: 0.7rem;
   font-weight: 700;
-}
-.world-switch-btn.is-current[data-accent="mint"] .ws-dot { background: #0D9488; box-shadow: 0 0 8px rgba(13, 148, 136, 0.6); }
-.world-switch-btn.is-current[data-accent="gold"] .ws-dot { background: #B45309; box-shadow: 0 0 8px rgba(180, 83, 9, 0.6); }
-.world-switch-btn.is-current[data-accent="verm"] .ws-dot { background: #EA580C; box-shadow: 0 0 8px rgba(234, 88, 12, 0.6); }
-
-/* ==================== IPAD & TABLET RESPONSIVE (<= 1040px) ==================== */
-@media (max-width: 1040px) {
-  .dock-prompt {
-    display: none;
-  }
-  /* Move Music/Motion controls cleanly above bottom dock when inside a world so they NEVER collide! */
-  body.in-world-view .stage-controls {
-    bottom: 64px;
-    left: 12px;
-  }
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: rgba(245, 245, 247, 0.78);
+  white-space: nowrap;
 }
 
-/* ==================== HANDPHONE / MOBILE ZERO-CLIPPING (320px - 680px) ==================== */
-@media (max-width: 680px) {
-  .ws-full {
-    display: none;
-  }
-  .ws-short {
-    display: inline;
-  }
-  .triad-floating-dock {
+.rail-tip {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 38%;
+  transform: translate3d(-6px, -50%, 0);
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: rgba(10, 10, 14, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+  font-family: var(--ff-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.22s var(--e-soft);
+}
+
+.world-switch-btn:hover .rail-orb {
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 0.72);
+  color: #FFFFFF;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.85),
+    0 0 18px rgba(255, 255, 255, 0.22);
+}
+.world-switch-btn:hover .rail-cap {
+  color: #FFFFFF;
+}
+.world-switch-btn:hover .rail-tip {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+}
+
+.world-switch-btn.is-current .rail-orb {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 0 22px rgba(255, 255, 255, 0.34),
+    inset 0 1.5px 4px rgba(255, 255, 255, 0.42);
+}
+.world-switch-btn.is-current .rail-cap {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 3px 7px;
+  border-radius: 999px;
+}
+
+/* Keep bottom-left Music/Motion compact when inside a world so left rail + controls align cleanly */
+body.in-world-view .stage-controls {
+  left: 14px;
+  bottom: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* ==================== TABLET & MOBILE RESPONSIVE (< 900px) ==================== */
+@media (max-width: 900px) {
+  .triad-left-rail {
+    left: 0;
+    right: 0;
+    top: auto;
     bottom: 10px;
-    gap: 5px;
-    padding: 5px 6px;
+    transform: none;
+    margin-inline: auto;
+    width: fit-content;
+    flex-direction: row;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 999px;
   }
-  .dock-home-btn {
-    height: 30px;
-    padding: 0 11px;
-    font-size: 0.7rem;
+  .rail-sep {
+    width: 1px;
+    height: 28px;
   }
-  .world-switch-btn {
-    height: 30px;
-    padding: 0 10px;
-    font-size: 0.7rem;
-    gap: 5px;
+  .rail-home-btn {
+    width: 48px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  .rail-orb {
+    width: 42px;
+    height: 42px;
+  }
+  .rail-orb svg {
+    width: 25px;
+    height: 25px;
+  }
+  .rail-tip {
+    display: none;
   }
   body.in-world-view .stage-controls {
-    bottom: 54px;
-    left: 10px;
+    flex-direction: row;
+    left: 12px;
+    bottom: 84px;
   }
+}
+
+/* ==================== HANDPHONE ZERO-CLIPPING (320px - 680px) ==================== */
+@media (max-width: 680px) {
   .orb-circle {
     width: 72px;
     height: 72px;

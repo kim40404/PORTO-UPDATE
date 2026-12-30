@@ -5,8 +5,8 @@
    ========================================================================== */
 
 :root {
-  --ff-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-  --ff-serif: 'Newsreader', Georgia, serif;
+  --ff-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ff-serif: 'Instrument Serif', Georgia, serif;
   --ff-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --ff-mono: 'JetBrains Mono', ui-monospace, monospace;
   --e-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -257,18 +257,19 @@ code, .mono { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; }
 
 .hero-display {
   font-family: var(--ff-display);
-  font-size: clamp(2.65rem, 5.2vw, 4.85rem);
+  font-size: clamp(2.65rem, 5.1vw, 4.7rem);
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  line-height: 1.01;
+  letter-spacing: -0.03em;
   margin-top: 16px;
 }
 .hero-display em {
   font-family: var(--ff-serif);
-  font-weight: 500;
+  font-weight: 400;
   font-style: italic;
   color: var(--mint);
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
+  font-size: 1.06em;
 }
 
 .hero-lead {
@@ -636,7 +637,7 @@ code, .mono { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; }
 /* ==================== SPACIOUS FOOTER (CLEAR OF FLOATING DOCK!) ==================== */
 .site-footer {
   border-top: 1px solid var(--line);
-  padding: clamp(4rem, 7vw, 6rem) 0 124px;
+  padding: clamp(4rem, 7vw, 6rem) 0 72px;
   background: var(--bg-alt);
 }
 
@@ -770,11 +771,15 @@ code, .mono { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; }
 
 .sheet-shot {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: contain;
+  background: #06070A;
+  padding: 8px;
   border-radius: 12px;
   border: 1px solid var(--line-strong);
   margin-bottom: 20px;
+  display: block;
 }
 .sheet-title {
   font-family: var(--ff-display);
@@ -912,11 +917,14 @@ code, .mono { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; }
   .footer-links { grid-template-columns: repeat(2, 1fr); }
 }
 
+@media (max-width: 900px) {
+  .site-footer { padding-bottom: 140px; }
+}
+
 @media (max-width: 680px) {
   .hide-sm, .hide-xs { display: none; }
   .top-bar { height: 60px; }
   .hero-metrics { grid-template-columns: 1fr; gap: 12px; }
   .search-pill { width: 100%; }
   .footer-links, .sheet-kv { grid-template-columns: 1fr; }
-  .site-footer { padding-bottom: 136px; }
 }

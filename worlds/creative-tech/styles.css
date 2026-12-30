@@ -5,8 +5,8 @@
    ========================================================================== */
 
 :root {
-  --ff-display: 'Big Shoulders Display', sans-serif;
-  --ff-serif: 'Cormorant Garamond', Georgia, serif;
+  --ff-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ff-serif: 'Instrument Serif', Georgia, serif;
   --ff-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --ff-mono: 'JetBrains Mono', ui-monospace, monospace;
   --e-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -150,9 +150,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .ct-brand-copy strong {
   font-family: var(--ff-display);
-  font-size: 1.28rem;
-  font-weight: 900;
-  letter-spacing: 0.03em;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -217,9 +217,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .ct-poster-title {
   font-family: var(--ff-display);
-  font-size: clamp(3.2rem, 8.2vw, 7.2rem);
-  font-weight: 900;
-  line-height: 0.92;
+  font-size: clamp(3.2rem, 7.6vw, 6.6rem);
+  font-weight: 800;
+  line-height: 0.94;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   margin-top: 12px;
@@ -227,16 +227,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ct-poster-title em {
   font-family: var(--ff-serif);
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
   text-transform: none;
   color: var(--verm);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 .ct-poster-sub {
   margin-top: 12px;
-  font-family: var(--ff-serif);
-  font-style: italic;
-  font-size: clamp(1.22rem, 2vw, 1.65rem);
+  font-family: var(--ff-sans);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
   color: var(--muted);
 }
 
@@ -269,7 +268,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .r-tab:hover { color: #FFFFFF; border-color: var(--verm); }
 .r-tab.active { background: var(--verm); color: #FFFFFF; border-color: var(--verm); font-weight: 600; }
 
-.theater-video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
+.theater-video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; display: block; background: #000; }
 .theater-foot {
   padding: 12px 18px;
   background: #131210;
@@ -355,8 +354,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .compare-stage {
   position: relative;
+  max-width: 980px;
+  margin: 0 auto;
   width: 100%;
-  height: clamp(300px, 42vw, 460px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 280px;
   border-radius: 14px;
   border: 1px solid var(--line-strong);
   overflow: hidden;
@@ -364,7 +367,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   user-select: none;
   cursor: ew-resize;
 }
-.compare-right-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.compare-right-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0B0A09; display: block; }
 .compare-left-code {
   position: absolute;
   inset: 0;
@@ -405,7 +408,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: transform 0.24s var(--e-out), border-color 0.2s ease;
 }
 .poster-tile:hover { transform: translateY(-4px); border-color: var(--verm); }
-.poster-tile img { width: 100%; height: 132px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+.poster-tile img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: contain; background: #09090C; display: block; border-bottom: 1px solid var(--line); }
 .pt-meta { padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
 .pt-meta strong { font-size: 0.95rem; }
 .pt-meta span { font-size: 0.7rem; color: var(--muted); }
@@ -433,15 +436,33 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ex-offset { transform: translateY(24px); }
 .ex-offset:hover { transform: translateY(18px); }
 
-.ex-img { position: relative; height: 235px; overflow: hidden; border-bottom: 1px solid var(--line); }
-.ex-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s var(--e-out); }
-.ex-card:hover .ex-img img { transform: scale(1.03); }
+.ex-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  padding: 10px;
+  background: #09090C;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ex-img img { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; display: block; transition: transform 0.35s var(--e-out); }
+.ex-card:hover .ex-img img { transform: scale(1.015); }
+.ex-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .ex-pill {
-  position: absolute; top: 12px; right: 12px;
-  padding: 5px 10px; border-radius: 6px;
-  background: rgba(7, 7, 9, 0.88); color: #FF7A40;
-  border: 1px solid rgba(240, 90, 26, 0.45);
-  font-size: 0.68rem; font-weight: 600;
+  padding: 4px 9px; border-radius: 6px;
+  background: var(--verm-soft); color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--verm) 42%, transparent);
+  font-size: 0.67rem; font-weight: 600;
+  white-space: nowrap;
 }
 
 .ex-body { padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -479,7 +500,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ==================== CINEMA FOOTER (CLEAR OF FLOATING DOCK!) ==================== */
 .ct-footer {
   border-top: 1px solid var(--line);
-  padding: clamp(4rem, 7vw, 6rem) 0 126px;
+  padding: clamp(4rem, 7vw, 6rem) 0 72px;
   background: var(--bg-alt);
 }
 .ctf-top {
@@ -540,7 +561,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .detail-sheet.is-open { transform: translate3d(0, 0, 0); }
 .sheet-top { padding: 18px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
 .sheet-body { padding: 24px 24px 110px; overflow-y: auto; flex: 1; }
-.sheet-shot { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line-strong); margin-bottom: 20px; }
+.sheet-shot { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: contain; background: #09090C; padding: 8px; border-radius: 10px; border: 1px solid var(--line-strong); margin-bottom: 20px; display: block; }
 .sheet-title { font-family: var(--ff-display); font-size: 2.1rem; font-weight: 900; line-height: 1.02; }
 .sheet-sub { margin-top: 10px; font-size: 0.95rem; color: var(--muted); line-height: 1.62; }
 
@@ -573,8 +594,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .ex-span-7, .ex-span-5 { grid-column: span 12; }
   .ex-offset { transform: none; }
 }
+@media (max-width: 900px) {
+  .ct-footer { padding-bottom: 140px; }
+}
 @media (max-width: 680px) {
   .hide-sm, .hide-xs { display: none; }
   .studio-stats, .posters-row, .ctf-links { grid-template-columns: 1fr; }
-  .ct-footer { padding-bottom: 138px; }
 }
