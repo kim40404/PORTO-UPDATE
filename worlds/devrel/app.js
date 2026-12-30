@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Kimsang Silalahi — AI Developer Advocate (Awwwards Full-Motion Engine)
-   Lenis + GSAP ScrollTrigger + 60fps Audio/Adoption Waveform Canvas
+   Kimsang Silalahi — AI Developer Advocate (Awwwards Broadsheet Engine v19)
+   Lenis + GSAP ScrollTrigger + Bottom Dock ScrollSpy + 60fps Gold Waveform
    ========================================================================== */
 
 (function () {
@@ -46,9 +46,9 @@
         .triad-oopif-cursor.is-hover { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; background: rgba(255,255,255,0.12); }
         .triad-oopif-cursor.is-down { width: 16px !important; height: 16px !important; margin-left: -8px !important; margin-top: -8px !important; background: rgba(255,255,255,0.72); }
       }
-      @media (pointer: coarse) { .triad-oopif-cursor { display: none !important; } header, .site-nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
+      @media (pointer: coarse) { .triad-oopif-cursor { display: none !important; } }
       .cursor-dot, .cursor-ring, #cursor-dot, #cursor-ring { display: none !important; }
-      footer.footer { padding-bottom: 84px !important; }
+      footer.footer { padding-bottom: 92px !important; }
     `;
     document.head.appendChild(st);
     if (!isCoarse) {
@@ -130,8 +130,8 @@
     if (typeof window.gsap === "undefined" || prefersReduced) return;
     const gsap = window.gsap;
     gsap.killTweensOf([".hero .line", "[data-fade]"]);
-    gsap.fromTo(".hero .line", { yPercent: 112 }, { yPercent: 0, duration: 1.05, stagger: 0.09, ease: "power4.out" });
-    gsap.fromTo("[data-fade]", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.07, delay: 0.14, ease: "power3.out" });
+    gsap.fromTo(".hero .line", { yPercent: 112 }, { yPercent: 0, duration: 1.0, stagger: 0.08, ease: "power4.out" });
+    gsap.fromTo("[data-fade]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.06, delay: 0.12, ease: "power3.out" });
   }
   if (!inIframe) runHeroEntrance();
 
@@ -173,12 +173,29 @@
     });
   });
 
+  // 2. Bottom Chapter Dock Progress & ScrollSpy
   const scrollProg = document.getElementById("scroll-progress");
   window.addEventListener("scroll", () => {
     if (!scrollProg) return;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     scrollProg.style.width = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
   }, { passive: true });
+
+  const spyLinks = Array.from(document.querySelectorAll(".dock-link[data-spy]"));
+  if (spyLinks.length && typeof window.IntersectionObserver === "function") {
+    const activateSpy = (id) => {
+      spyLinks.forEach((lnk) => lnk.classList.toggle("is-active", lnk.getAttribute("data-spy") === id));
+    };
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.target.id) activateSpy(entry.target.id);
+      });
+    }, { rootMargin: "-32% 0px -52% 0px", threshold: 0 });
+    ["top", "dx", "quickstarts", "talks", "contact"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) spyObserver.observe(el);
+    });
+  }
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (e) => {
@@ -187,14 +204,13 @@
       const targetEl = document.querySelector(targetSel);
       if (!targetEl) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(targetEl, { offset: -64 });
+      if (lenis) lenis.scrollTo(targetEl, { offset: -20 });
       else targetEl.scrollIntoView({ behavior: "smooth" });
     });
   });
 
   if (typeof window.gsap !== "undefined" && !prefersReduced) {
     const gsap = window.gsap;
-
     if (typeof window.ScrollTrigger !== "undefined") {
       const ScrollTrigger = window.ScrollTrigger;
       document.querySelectorAll("[data-bg]").forEach((sec) => {
@@ -215,52 +231,23 @@
         const prefix = el.getAttribute("data-prefix") || "";
         ScrollTrigger.create({
           trigger: el,
-          start: "top 86%",
+          start: "top 90%",
           once: true,
           onEnter: () => {
             const obj = { v: 0 };
             gsap.to(obj, {
               v: target,
-              duration: 1.4,
+              duration: 1.35,
               ease: "power3.out",
-              onUpdate: () => (el.textContent = prefix + obj.v.toFixed(decimals) + suffix)
+              onUpdate: () => {
+                const formatted = decimals > 0 ? obj.v.toFixed(decimals) : Math.round(obj.v).toLocaleString("en-US");
+                el.textContent = prefix + formatted + suffix;
+              }
             });
           }
         });
       });
     }
-  }
-
-  // 2. Velocity Marquee (Zero forced layout reflows inside rAF!)
-  const track = document.getElementById("ticker-track");
-  if (track && !prefersReduced) {
-    let x = 0;
-    let marqueeRunning = false;
-    let cachedHalf = track.scrollWidth / 2;
-    window.addEventListener("resize", () => { cachedHalf = track.scrollWidth / 2; }, { passive: true });
-    function step() {
-      if (worldPaused) {
-        marqueeRunning = false;
-        return;
-      }
-      if (triadMotionOn) {
-        if (!cachedHalf) cachedHalf = track.scrollWidth / 2;
-        const v = lenis ? Math.min(3.2, Math.abs(lenis.velocity || 0) * 0.04) : 0;
-        x -= 0.6 + v;
-        if (cachedHalf > 0 && Math.abs(x) >= cachedHalf) x = 0;
-        track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-      }
-      requestAnimationFrame(step);
-    }
-    function startMarquee() {
-      cachedHalf = track.scrollWidth / 2;
-      if (!marqueeRunning && !worldPaused) {
-        marqueeRunning = true;
-        requestAnimationFrame(step);
-      }
-    }
-    resumeCallbacks.push(startMarquee);
-    startMarquee();
   }
 
   // 3. Custom Cursor (Standalone only) + Magnetic CTAs
@@ -281,22 +268,23 @@
   document.querySelectorAll("[data-magnetic]").forEach((btn) => {
     btn.addEventListener("mousemove", (e) => {
       const r = btn.getBoundingClientRect();
-      btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.2}px, ${(e.clientY - (r.top + r.height / 2)) * 0.2}px)`;
+      btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.18}px, ${(e.clientY - (r.top + r.height / 2)) * 0.18}px)`;
     });
     btn.addEventListener("mouseleave", () => (btn.style.transform = "translate(0,0)"));
   });
 
-  // 4. Hero 1080p Voiced Tutorial Switcher + 60fps Jade Waveform Canvas
+  // 4. Media-Left 1080p Voiced Broadcast Switcher + 60fps Gold/Ivory Waveform Canvas
   const VIDEOS = [
-    { src: "assets/agentwall-motion.mp4", poster: "assets/agentwall-sol.jpg", cmd: "npx -y agentwall-cli install", title: "01 · Agent Security in 0.06 ms (0:39)" },
-    { src: "assets/prove-it-motion.mp4", poster: "assets/prove-it-sol.jpg", cmd: 'npx -y prove-it-cli init --from-git 5', title: "02 · Honest Git-Worktree Evals (0:44)" },
-    { src: "assets/api-anything-motion.mp4", poster: "assets/api-anything-sol.jpg", cmd: "npx -y api-anything-cli compile session.har", title: "03 · 60s HAR → SDK & Safe MCP (0:43)" },
-    { src: "assets/remake-anything-motion.mp4", poster: "assets/remake-anything-sol.jpg", cmd: "npx -y remake-anything analyze ref.mp4", title: "04 · Video → Remotion TSX (0:43)" },
-    { src: "assets/intro-doodle.mp4", poster: "assets/frame_intro.jpg", cmd: "open https://www.tiktok.com/@fable6_", title: "05 · High-Retention Educator Hook (0:34)" }
+    { src: "assets/agentwall-motion.mp4", poster: "assets/agentwall-sol.jpg", cmd: "npx -y agentwall-cli install", ep: "EP 01 / 05 · 0:39" },
+    { src: "assets/prove-it-motion.mp4", poster: "assets/prove-it-sol.jpg", cmd: "npx -y prove-it-cli init --from-git 5", ep: "EP 02 / 05 · 0:44" },
+    { src: "assets/api-anything-motion.mp4", poster: "assets/api-anything-sol.jpg", cmd: "npx -y api-anything-cli compile session.har", ep: "EP 03 / 05 · 0:43" },
+    { src: "assets/remake-anything-motion.mp4", poster: "assets/remake-anything-sol.jpg", cmd: "npx -y remake-anything analyze ref.mp4", ep: "EP 04 / 05 · 0:43" },
+    { src: "assets/intro-doodle.mp4", poster: "assets/frame_intro.jpg", cmd: "open https://www.tiktok.com/@fable6_", ep: "EP 05 / 05 · 0:34" }
   ];
 
   const vid = document.getElementById("hero-video");
   const cmdText = document.getElementById("stage-cmd");
+  const epText = document.getElementById("stage-ep");
   const copyStageBtn = document.getElementById("stage-copy");
 
   document.querySelectorAll(".vid-tab").forEach((btn) => {
@@ -313,6 +301,7 @@
         vid.load();
       }
       if (cmdText) cmdText.textContent = "$ " + item.cmd;
+      if (epText) epText.textContent = item.ep;
       if (copyStageBtn) copyStageBtn.setAttribute("data-cmd", item.cmd);
     });
   });
@@ -332,7 +321,7 @@
     const wctx = waveCanvas.getContext("2d");
     let wt = 0;
     let waveW = 300;
-    let waveH = 60;
+    let waveH = 44;
     let waveInView = true;
     function resizeWave() {
       const r = waveCanvas.parentElement.getBoundingClientRect();
@@ -363,13 +352,13 @@
       }
       if (triadMotionOn) wt += vid && !vid.paused ? 0.14 : 0.045;
       wctx.clearRect(0, 0, waveW, waveH);
-      const bars = Math.floor(waveW / 8);
+      const bars = Math.floor(waveW / 7);
       for (let i = 0; i < bars; i++) {
         const amp = (Math.sin(i * 0.28 + wt) * 0.5 + 0.5) * (Math.cos(i * 0.11 - wt * 0.7) * 0.5 + 0.5);
-        const bh = Math.max(4, amp * (waveH - 12));
-        wctx.fillStyle = i % 9 === 0 ? "#E2C064" : "#F5F5F7";
-        wctx.globalAlpha = 0.4 + amp * 0.58;
-        wctx.fillRect(i * 8 + 4, (waveH - bh) / 2, 3, bh);
+        const bh = Math.max(3, amp * (waveH - 10));
+        wctx.fillStyle = i % 7 === 0 ? "#E2C064" : "#F5F5F7";
+        wctx.globalAlpha = 0.36 + amp * 0.6;
+        wctx.fillRect(i * 7 + 3, (waveH - bh) / 2, 2.5, bh);
       }
       wctx.globalAlpha = 1;
       if (!prefersReduced) requestAnimationFrame(drawWave);

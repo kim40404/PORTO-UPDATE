@@ -291,72 +291,398 @@ button {
   will-change: transform;
 }
 
-/* FIXED MINIMAL ARCHITECTURAL NAV */
-.site-nav {
+/* ==========================================================================
+   WORLD 01 // APPLIED AI ENGINEER — RAUNO / LINEAR SWISS LEFT-RAIL DATASHEET
+   - Persistent Left Architectural Command Rail (272px) + Live "/" System Filter
+   - Authentic "K" Brand Mark + Exposed 1px Hairline Blueprint Cells + "+" Fiducials
+   ========================================================================== */
+
+.swiss-rail {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  height: var(--nav-h);
-  z-index: 500;
-  padding: 0 var(--gutter);
+  bottom: 0;
+  width: 272px;
+  z-index: 600;
+  background: var(--bg-elev);
+  border-right: 1px solid var(--line-strong);
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
-  background: color-mix(in srgb, var(--bg) 84%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  padding: 20px 18px 18px;
+  overflow-y: auto;
 }
 
-.scroll-progress {
+.rail-progress {
   position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  top: 0;
+  right: -1px;
+  width: 2px;
+  height: 0%;
+  background: var(--accent-2);
   pointer-events: none;
-  transition: width 0.08s linear;
+  transition: height 0.08s linear;
 }
 
-.brand-mark {
+.rail-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rail-brand {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.monogram {
-  width: 30px;
-  height: 30px;
+
+.k-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
   border: 1px solid var(--line-strong);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.rail-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.rail-brand-text strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.rail-brand-text .label {
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.rail-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.61rem;
+  color: var(--accent-2);
+}
+
+.rail-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  height: 34px;
+  padding: 0 8px;
+  gap: 7px;
+}
+.rail-search-wrap:focus-within {
+  border-color: var(--accent-2);
+}
+.rail-search-key {
+  padding: 1px 5px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.64rem;
+  color: var(--muted);
+  background: var(--surface);
+}
+.rail-search {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--fg);
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  outline: none;
+}
+.rail-search::placeholder {
+  color: var(--faint);
+}
+.rail-match {
+  font-size: 0.64rem;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 16px 0;
+}
+.rail-link {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: center;
+  padding: 10px 8px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
+  transition: color 0.18s ease, background-color 0.18s ease, border-left-color 0.18s ease, padding-left 0.18s ease;
+}
+.rail-link:last-child {
+  border-bottom: 0;
+}
+.rail-link:hover {
+  color: var(--fg);
+  background: var(--surface);
+  padding-left: 12px;
+}
+.rail-link.is-active {
+  color: var(--fg);
+  border-left-color: var(--accent-2);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.rail-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 44px;
+}
+
+.rail-doc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.rail-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
   font-family: var(--ff-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.rail-btn:hover {
+  border-color: var(--accent-2);
+  background: var(--surface);
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 26px;
+.rail-hub-btn {
+  height: 32px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.6rem;
+  text-align: center;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
-.nav-links a {
-  position: relative;
-  opacity: 0.72;
-  transition: opacity 0.2s ease;
-}
-.nav-links a:hover {
-  opacity: 1;
-  color: var(--accent);
+.rail-hub-btn:hover {
+  color: var(--fg);
+  border-color: var(--fg);
 }
 
-.nav-docs {
+.swiss-workspace {
+  margin-left: 272px;
+  width: calc(100% - 272px);
+  min-width: 0;
+}
+
+/* SWISS SPECIFICATION HERO — TOP TELEMETRY BAR + ASYMMETRIC HEADER + FULL-BLEED PLATE */
+.swiss-hero {
+  min-height: auto;
+  padding: 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.swiss-telemetry-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+}
+.st-cell {
+  padding: 13px 20px;
+  border-right: 1px solid var(--line);
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 3px;
+}
+.st-cell:last-child {
+  border-right: 0;
+}
+.st-cell .label {
+  font-size: 0.59rem;
+  color: var(--faint);
+}
+.st-cell strong {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.swiss-title-split {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  padding: clamp(2rem, 4.2vw, 3.6rem) var(--gutter) clamp(1.5rem, 2.8vw, 2.4rem);
+  align-items: end;
+  border-bottom: 1px solid var(--line);
+}
+
+.swiss-rev-tag {
+  color: var(--accent-2);
+  margin-bottom: 14px;
+  font-size: 0.65rem;
+}
+
+.swiss-display {
+  font-size: clamp(2.35rem, 5.4vw, 5.4rem);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+
+.swiss-lead-col .hero-hook {
+  margin-top: 0;
+  font-size: clamp(0.96rem, 1.18vw, 1.12rem);
+  line-height: 1.5;
+  max-width: 48ch;
+}
+.swiss-lead-col .hero-actions {
+  margin-top: 20px;
+}
+
+.swiss-full-stage {
+  padding: clamp(1.25rem, 2.5vw, 2.2rem) var(--gutter) clamp(1.8rem, 3.4vw, 2.8rem);
+  background: color-mix(in srgb, var(--bg-elev) 60%, var(--bg));
+}
+
+.swiss-plate {
+  border-radius: 0 !important;
+  min-height: 390px;
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+
+/* Swiss Crosshair Fiducial Marks on Blueprint Plate */
+.fid {
+  position: absolute;
+  font-family: var(--ff-mono);
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--accent-2);
+  pointer-events: none;
+  z-index: 4;
+}
+.fid--tl { top: 5px; left: 7px; }
+.fid--tr { top: 5px; right: 7px; }
+.fid--bl { bottom: 5px; left: 7px; }
+.fid--br { bottom: 5px; right: 7px; }
+
+.mode-btn {
+  border-radius: 2px !important;
+}
+
+@media (max-width: 1080px) {
+  .swiss-rail {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    padding: 10px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-strong);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    overflow: visible;
+  }
+  .rail-progress {
+    top: auto;
+    bottom: -1px;
+    left: 0;
+    right: auto;
+    height: 2px;
+    width: 0%;
+  }
+  .rail-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .rail-status,
+  .rail-nav,
+  .rail-hub-btn {
+    display: none;
+  }
+  .rail-search-wrap {
+    max-width: 220px;
+  }
+  .rail-bottom {
+    padding-bottom: 0;
+  }
+  .rail-doc-grid {
+    display: flex;
+    gap: 5px;
+  }
+  .swiss-workspace {
+    margin-left: 0;
+    width: 100%;
+  }
+  .swiss-title-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .swiss-telemetry-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .st-cell {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .rail-search-wrap {
+    display: none;
+  }
+  .rail-brand-text .label {
+    display: none;
+  }
+  .k-brand-logo {
+    width: 30px;
+    height: 30px;
+  }
+  .rail-btn {
+    height: 26px;
+    padding: 0 6px;
+    font-size: 0.55rem;
+  }
+  .swiss-telemetry-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .st-cell {
+    padding: 10px 12px;
+  }
+  .st-cell strong {
+    font-size: 0.84rem;
+  }
 }
 
 /* BUTTONS — ARCHITECTURAL HAIRLINE + MAGNETIC */

@@ -14,15 +14,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
-<body>
+<body class="layout-swiss-rail">
   <a class="skip-link" href="#systems">Skip to systems</a>
 
   <!-- FAST TELEMETRY PRELOADER -->
   <div id="preloader" class="preloader" aria-hidden="true">
-    <div class="label" style="display:flex;justify-content:space-between;">
-      <span>KIMSANG SILALAHI // APPLIED_AI_RUNTIME</span>
+    <div class="label" style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="display:inline-flex;align-items:center;gap:10px;"><img src="icon-192.png" alt="" style="width:24px;height:24px;border-radius:5px;" /> KIMSANG SILALAHI // APPLIED_AI_RUNTIME</span>
       <span id="pre-pct" class="num">000%</span>
     </div>
     <div>
@@ -42,119 +42,149 @@
     </div>
   </div>
 
-  <!-- FIXED ARCHITECTURAL NAV -->
-  <header class="site-nav">
-    <a href="#top" class="brand-mark">
-      <span class="monogram">KS</span>
-      <span class="label" style="letter-spacing:0.1em;">Kimsang Silalahi</span>
-    </a>
+  <!-- ==================== PERSISTENT LEFT SWISS ARCHITECTURAL COMMAND RAIL ==================== -->
+  <aside class="swiss-rail" aria-label="Swiss engineering index and quick filter">
+    <div id="scroll-progress" class="rail-progress" aria-hidden="true"></div>
 
-    <nav class="nav-links label" aria-label="Primary">
-      <a href="#thesis">01 Thesis</a>
-      <a href="#systems">02 Systems (12)</a>
-      <a href="#dossier">03 Dossier &amp; Skills</a>
-      <a href="#contact">04 Contact</a>
+    <div class="rail-top">
+      <a href="#top" class="rail-brand">
+        <img class="k-brand-logo" src="icon-192.png" alt="Kimsang Silalahi K logo" />
+        <div class="rail-brand-text">
+          <strong>Kimsang Silalahi</strong>
+          <span class="label">01 // APPLIED AI ENGINEER</span>
+        </div>
+      </a>
+
+      <div class="rail-status label">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>MEDAN · UTC+7 · 0.06 MS</span>
+      </div>
+
+      <!-- Rauno / Linear Quick Command Filter -->
+      <div class="rail-search-wrap">
+        <span class="rail-search-key num">/</span>
+        <input id="rail-search" class="rail-search" type="search" placeholder="Filter 12 systems (mcp, duckdb...)" aria-label="Filter 12 engineering systems" autocomplete="off" />
+        <span id="rail-match-count" class="rail-match num">12</span>
+      </div>
+    </div>
+
+    <nav class="rail-nav label" aria-label="Datasheet sections">
+      <a href="#top" class="rail-link is-active" data-spy="top"><span>00</span><span>Runtime Walkthrough</span></a>
+      <a href="#thesis" class="rail-link" data-spy="thesis"><span>01</span><span>Thesis &amp; Proof</span></a>
+      <a href="#systems" class="rail-link" data-spy="systems"><span>02</span><span>12 Systems Ledger</span></a>
+      <a href="#architecture" class="rail-link" data-spy="architecture"><span>03</span><span>3-Gate Architecture</span></a>
+      <a href="#dossier" class="rail-link" data-spy="dossier"><span>04</span><span>Verified Dossier (18)</span></a>
+      <a href="#contact" class="rail-link" data-spy="contact"><span>05</span><span>Direct Dispatch</span></a>
     </nav>
 
-    <div class="nav-docs">
-      <a class="btn-hairline btn-compact" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
-      <a class="btn-hairline btn-compact" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a>
-      <a class="btn-hairline btn-compact" href="docs/Kimsang_Silalahi_Deck_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">16:9 Deck ↗</a>
-      <button type="button" id="theme-toggle" class="btn-hairline btn-compact">Light</button>
+    <div class="rail-bottom">
+      <div class="rail-doc-grid">
+        <a class="rail-btn" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">Blueprint PDF ↗</a>
+        <a class="rail-btn" href="docs/Kimsang_Silalahi_Deck_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">16:9 Deck ↗</a>
+        <a class="rail-btn" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">CV PDF ↗</a>
+        <button type="button" id="theme-toggle" class="rail-btn">Light</button>
+      </div>
+      <button type="button" class="rail-hub-btn label" data-triad-jump="hub">← Return to 3 Dots Hub</button>
     </div>
-    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
-  </header>
+  </aside>
 
-  <main>
-    <!-- ==================== 00 // FULL-VIEWPORT HERO ==================== -->
-    <section id="top" class="hero" data-bg="dark">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="label" style="display:flex;align-items:center;gap:10px;opacity:0.85;" data-hero-fade>
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Applied AI Engineer — Medan · Remote</span>
+  <main class="swiss-workspace">
+    <!-- ==================== 00 // SWISS SPECIFICATION HEADER + FULL-BLEED WALKTHROUGH ==================== -->
+    <section id="top" class="hero swiss-hero" data-bg="dark">
+      <!-- Top 4-Cell Architectural Telemetry Strip -->
+      <div class="swiss-telemetry-bar">
+        <div class="st-cell">
+          <span class="label">PRETOOLUSE FIREWALL</span>
+          <strong class="num">0.06 ms</strong>
+        </div>
+        <div class="st-cell">
+          <span class="label">~79M-ROW DUCKDB RANKER</span>
+          <strong class="num">0.24 → 0.74 P@50</strong>
+        </div>
+        <div class="st-cell">
+          <span class="label">GIT-WORKTREE A/B LIFT</span>
+          <strong class="num">+38.0 pts</strong>
+        </div>
+        <div class="st-cell">
+          <span class="label">ANTHROPIC ACADEMY</span>
+          <strong class="num">18 / 18 VERIFIED</strong>
+        </div>
+      </div>
+
+      <!-- Asymmetric Specification Title Block -->
+      <div class="swiss-title-split">
+        <div class="swiss-headline-col">
+          <div class="label swiss-rev-tag" data-hero-fade>
+            <span>SPEC // REV 2026.12 · PRODUCTION AGENT &amp; ML INFRASTRUCTURE</span>
           </div>
-
-          <h1 class="display" style="margin-top:22px;">
-            <span class="mask"><span class="line">Agents that</span></span>
-            <span class="mask"><span class="line">hold in <span class="serif" style="color:var(--accent);">production.</span></span></span>
+          <h1 class="display swiss-display">
+            <span class="mask"><span class="line">Agents that hold</span></span>
+            <span class="mask"><span class="line">in <span class="serif" style="color:var(--accent-2);">production.</span></span></span>
           </h1>
+        </div>
 
-          <p class="hero-hook" data-hero-fade>
-            <strong>0.06 ms</strong> MCP guardrails, git-worktree A/B evals, and <strong>~79M-row</strong> search ranking ML.
+        <div class="swiss-lead-col" data-hero-fade>
+          <p class="hero-hook">
+            Deterministic <strong>0.06 ms</strong> coding-agent firewalls, statistical git-worktree A/B harnesses, out-of-core <strong>~79M-row</strong> search ranking pipelines, and resilient FastAPI/LiteLLM systems.
           </p>
-
-          <div class="hero-actions" data-hero-fade>
-            <a class="btn-solid" href="#systems" data-magnetic>
+          <div class="hero-actions">
+            <a class="btn-solid" href="#systems">
               <span class="btn-dot"></span>
               <span>Inspect 12 Systems ↓</span>
             </a>
-            <a class="btn-hairline" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener" data-magnetic>
+            <a class="btn-hairline" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">
               <span>3-Page Blueprint PDF ↗</span>
             </a>
           </div>
         </div>
+      </div>
 
-        <!-- CLEAR & GENTLE INTERACTIVE SYSTEM WALKTHROUGH -->
-        <div class="hero-stage" data-hero-fade>
-          <div class="canvas-plate">
-            <div class="plate-head">
-              <div class="plate-title-group">
-                <span class="plate-dot" aria-hidden="true"></span>
-                <span class="plate-title">Interactive System Walkthrough</span>
-              </div>
-              <div class="mode-pills" role="group" aria-label="Switch system walkthrough">
-                <button type="button" class="mode-btn active" data-mode="firewall">Agent Firewall</button>
-                <button type="button" class="mode-btn" data-mode="worktree">A/B Skill Test</button>
-                <button type="button" class="mode-btn" data-mode="ranker">79M Search ML</button>
-                <button type="button" id="inject-attack-btn" class="mode-btn mode-btn--attack" title="Send a test .env leak attempt through the firewall">Test Secret Leak</button>
-              </div>
+      <!-- FULL-WIDTH ARCHITECTURAL BLUEPRINT PLATE (SHARP FIDUCIAL CORNERS) -->
+      <div class="hero-stage swiss-full-stage" data-hero-fade>
+        <div class="canvas-plate swiss-plate">
+          <span class="fid fid--tl" aria-hidden="true">+</span>
+          <span class="fid fid--tr" aria-hidden="true">+</span>
+          <span class="fid fid--bl" aria-hidden="true">+</span>
+          <span class="fid fid--br" aria-hidden="true">+</span>
+
+          <div class="plate-head">
+            <div class="plate-title-group">
+              <span class="plate-dot" aria-hidden="true"></span>
+              <span class="plate-title label">LIVE RUNTIME SPECIFICATION // INTERACTIVE WALKTHROUGH</span>
             </div>
-
-            <p id="sim-guide" class="sim-guide">
-              <strong>agentwall:</strong> Filters every AI agent command in <strong>0.06 ms</strong> — letting safe calls pass, masking exposed API keys, and stopping <code class="num">.env</code> leaks before they leave your machine.
-            </p>
-
-            <div class="canvas-wrap">
-              <canvas id="telemetry-canvas" aria-label="Interactive visual walkthrough of AI systems"></canvas>
+            <div class="mode-pills" role="group" aria-label="Switch system walkthrough">
+              <button type="button" class="mode-btn active" data-mode="firewall">01 · Agent Firewall</button>
+              <button type="button" class="mode-btn" data-mode="worktree">02 · A/B Skill Test</button>
+              <button type="button" class="mode-btn" data-mode="ranker">03 · 79M Search ML</button>
+              <button type="button" id="inject-attack-btn" class="mode-btn mode-btn--attack" title="Send a test .env leak attempt through the firewall">⚡ Test Secret Leak</button>
             </div>
+          </div>
 
-            <div class="plate-foot">
-              <div>
-                <span class="foot-kicker">Speed</span>
-                <span id="hud-m1" class="num foot-val">0.06 ms per call</span>
-              </div>
-              <div>
-                <span class="foot-kicker">Proof</span>
-                <span id="hud-m2" class="num foot-val">104 / 104 tests passed</span>
-              </div>
-              <div>
-                <span class="foot-kicker">Status</span>
-                <span id="hud-state" class="foot-val foot-status">● Active protection</span>
-              </div>
+          <p id="sim-guide" class="sim-guide">
+            <strong>agentwall:</strong> Filters every AI agent command in <strong>0.06 ms</strong> — letting safe calls pass, masking exposed API keys, and stopping <code class="num">.env</code> leaks before they leave your machine.
+          </p>
+
+          <div class="canvas-wrap">
+            <canvas id="telemetry-canvas" aria-label="Interactive visual walkthrough of AI systems"></canvas>
+          </div>
+
+          <div class="plate-foot">
+            <div>
+              <span class="foot-kicker label">LATENCY</span>
+              <span id="hud-m1" class="num foot-val">0.06 ms per call</span>
+            </div>
+            <div>
+              <span class="foot-kicker label">VERIFICATION</span>
+              <span id="hud-m2" class="num foot-val">104 / 104 tests passed</span>
+            </div>
+            <div>
+              <span class="foot-kicker label">RUNTIME STATE</span>
+              <span id="hud-state" class="foot-val foot-status">● Active protection</span>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- VELOCITY-REACTIVE INFINITE TICKER -->
-    <div class="ticker-band" aria-hidden="true">
-      <div id="ticker-track" class="ticker-track">
-        <span class="ticker-item"><b>0.06 MS</b> AGENTWALL FIREWALL</span>
-        <span class="ticker-item"><b>0.24 → 0.74</b> PRECISION@50 ON 79M ROWS</span>
-        <span class="ticker-item"><b>+38 PTS</b> GIT-WORKTREE SKILL LIFT</span>
-        <span class="ticker-item"><b>9 MS</b> COMPILED HAR-TO-SDK REPLAY</span>
-        <span class="ticker-item"><b>18 / 18</b> ANTHROPIC ACADEMY</span>
-        <span class="ticker-item"><b>B.SC. CS</b> CUM LAUDE (3.78)</span>
-        <span class="ticker-item"><b>0.06 MS</b> AGENTWALL FIREWALL</span>
-        <span class="ticker-item"><b>0.24 → 0.74</b> PRECISION@50 ON 79M ROWS</span>
-        <span class="ticker-item"><b>+38 PTS</b> GIT-WORKTREE SKILL LIFT</span>
-        <span class="ticker-item"><b>9 MS</b> COMPILED HAR-TO-SDK REPLAY</span>
-        <span class="ticker-item"><b>18 / 18</b> ANTHROPIC ACADEMY</span>
-        <span class="ticker-item"><b>B.SC. CS</b> CUM LAUDE (3.78)</span>
-      </div>
-    </div>
 
     <!-- ==================== 01 // THESIS & MONUMENTAL METRICS ==================== -->
     <section id="thesis" class="chapter" data-bg="dark">
@@ -1074,8 +1104,8 @@
         </a>
       </div>
 
-      <div class="label" style="padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:0.6;">
-        <span>© 2026 Kimsang Silalahi · Applied AI Engineer</span>
+      <div class="label" style="padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;opacity:0.65;">
+        <span style="display:inline-flex;align-items:center;gap:8px;"><img src="icon-192.png" alt="" style="width:18px;height:18px;border-radius:4px;" /> © 2026 Kimsang Silalahi · Applied AI Engineer</span>
         <span>Medan <span id="medan-clock" class="num">--:--:-- WIB</span></span>
         <span><a href="llms.txt" target="_blank">llms.txt</a> · <a href="resume.json" target="_blank">resume.json</a></span>
       </div>
@@ -1087,6 +1117,6 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

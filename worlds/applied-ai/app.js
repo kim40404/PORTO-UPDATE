@@ -202,13 +202,60 @@
     });
   });
 
-  // Top Scroll-Progress Hairline + History-Safe Smooth Anchor Links (keeps Browser Back clean!)
+  // Top/Rail Scroll-Progress + Swiss Rail Active Section Spy + "/" Live Command Filter!
   const scrollProg = document.getElementById("scroll-progress");
+  const railLinks = document.querySelectorAll(".rail-link[data-spy]");
+  const spySections = Array.from(railLinks).map((a) => document.getElementById(a.getAttribute("data-spy"))).filter(Boolean);
+
   window.addEventListener("scroll", () => {
-    if (!scrollProg) return;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    scrollProg.style.width = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
+    const pct = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
+    if (scrollProg) {
+      if (window.innerWidth > 1080) {
+        scrollProg.style.height = pct;
+        scrollProg.style.width = "2px";
+      } else {
+        scrollProg.style.width = pct;
+        scrollProg.style.height = "2px";
+      }
+    }
+    if (spySections.length) {
+      let activeId = spySections[0].id;
+      const yMark = window.scrollY + window.innerHeight * 0.28;
+      for (let i = 0; i < spySections.length; i++) {
+        if (spySections[i].offsetTop <= yMark) activeId = spySections[i].id;
+      }
+      railLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("data-spy") === activeId));
+    }
   }, { passive: true });
+
+  const railSearch = document.getElementById("rail-search");
+  const railMatchCount = document.getElementById("rail-match-count");
+  if (railSearch) {
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== railSearch && !/INPUT|TEXTAREA/.test((document.activeElement && document.activeElement.tagName) || "")) {
+        e.preventDefault();
+        railSearch.focus();
+      }
+    });
+    railSearch.addEventListener("input", () => {
+      const q = railSearch.value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll(".proj-item").forEach((item) => {
+        const match = !q || item.textContent.toLowerCase().includes(q);
+        item.hidden = !match;
+        if (match) shown++;
+      });
+      if (railMatchCount) railMatchCount.textContent = String(shown);
+      if (q) {
+        const sysEl = document.getElementById("systems");
+        if (sysEl && sysEl.getBoundingClientRect().top > window.innerHeight * 0.75) {
+          if (lenis) lenis.scrollTo(sysEl, { offset: -24 });
+          else sysEl.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+  }
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (e) => {

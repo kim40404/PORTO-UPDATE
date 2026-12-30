@@ -14,136 +14,123 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
-<body>
+<body class="layout-cinema-viewfinder">
   <a class="skip-link" href="#craft">Skip to creative showcase</a>
   <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
 
-  <header class="site-nav">
-    <a href="#top" class="brand">
-      <span class="ks-stamp">KS</span>
-      <span class="label">Kimsang Silalahi · Studio</span>
-    </a>
-
-    <nav class="nav-links label" aria-label="Primary">
-      <a href="#craft">01 Code ↔ Frame</a>
-      <a href="#works">02 Works &amp; 3D</a>
-      <a href="#studio-dossier">03 Studio Dossier</a>
-      <a href="#contact">04 Commission</a>
-    </nav>
-
-    <div class="nav-actions">
-      <a class="btn-editorial btn-sm" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
-      <a class="btn-editorial btn-sm" href="docs/Kimsang_Silalahi_Portfolio_AI_Creative_Technologist.pdf" target="_blank" rel="noopener">Lookbook PDF ↗</a>
-      <a class="btn-editorial btn-sm" href="docs/Kimsang_Silalahi_Deck_AI_Creative_Technologist.pdf" target="_blank" rel="noopener">16:9 Deck ↗</a>
-      <button type="button" id="theme-toggle" class="btn-editorial btn-sm">Paper</button>
+  <!-- ==================== 4-CORNER FLOATING DIRECTOR'S VIEWFINDER HUD ==================== -->
+  <header class="viewfinder-hud" aria-label="Director viewfinder header">
+    <div class="vf-plate vf-tl">
+      <a href="#top" class="vf-brand">
+        <img class="k-brand-logo" src="icon-192.png" alt="Kimsang Silalahi K logo" />
+        <div class="vf-brand-copy">
+          <strong>STUDIO FABLE6</strong>
+          <span class="label">KIMSANG SILALAHI · 03</span>
+        </div>
+      </a>
     </div>
-    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <div class="vf-plate vf-tr label">
+      <span class="rec-pill"><span class="rec-dot"></span>REC · 60.0 FPS</span>
+      <span id="live-tc" class="mono vf-tc">00:00:14:22</span>
+      <a class="vf-btn" href="docs/Kimsang_Silalahi_Portfolio_AI_Creative_Technologist.pdf" target="_blank" rel="noopener">Lookbook PDF ↗</a>
+      <a class="vf-btn" href="docs/Kimsang_Silalahi_Deck_AI_Creative_Technologist.pdf" target="_blank" rel="noopener">16:9 Deck ↗</a>
+      <a class="vf-btn vf-hide-sm" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+      <button type="button" id="theme-toggle" class="vf-btn vf-btn--stock">Paper</button>
+    </div>
   </header>
 
+  <!-- ==================== RIGHT-EDGE VERTICAL FILM-FRAME CHAPTER SCRUBBER ==================== -->
+  <nav class="film-scrubber label" aria-label="Film reel chapters">
+    <div class="scrubber-track" aria-hidden="true">
+      <div id="scroll-progress" class="scrubber-fill"></div>
+    </div>
+    <a href="#top" class="scrubber-tick is-active" data-spy="top"><span class="st-code">F.00</span><span class="st-name">SHOWREEL</span></a>
+    <a href="#craft" class="scrubber-tick" data-spy="craft"><span class="st-code">F.01</span><span class="st-name">ANATOMY</span></a>
+    <a href="#works" class="scrubber-tick" data-spy="works"><span class="st-code">F.02</span><span class="st-name">WORKS &amp; 3D</span></a>
+    <a href="#studio-dossier" class="scrubber-tick" data-spy="studio-dossier"><span class="st-code">F.03</span><span class="st-name">DOSSIER</span></a>
+    <a href="#contact" class="scrubber-tick" data-spy="contact"><span class="st-code">F.04</span><span class="st-name">COMMISSION</span></a>
+  </nav>
+
   <main>
-    <!-- ==================== 00 // FULL-VIEWPORT POSTER & 1080P CINEMA HERO ==================== -->
-    <section id="top" class="hero" data-bg="cinema">
-      <div class="hero-grid">
-        <div class="hero-left">
-          <div class="label" style="color:var(--accent-text);" data-fade>
-            AI Creative Technologist · Motion, Content OS &amp; 3D
-          </div>
-
-          <h1 class="display hero-title" style="margin-top:14px;">
-            <span class="mask"><span class="line">EVERY FRAME</span></span>
-            <span class="mask"><span class="line">IS <span style="color:var(--vermilion);">CODE.</span></span></span>
-          </h1>
-
-          <p class="serif hero-serif" data-fade>
-            60fps films, 3D worlds &amp; 10-channel media engines — watched 860,000+ times.
-          </p>
-
-          <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;" data-fade>
-            <a class="btn-verm" href="#craft" data-magnetic>Slide Code ↔ Frame ↓</a>
-            <a class="btn-editorial" href="docs/Kimsang_Silalahi_Portfolio_AI_Creative_Technologist.pdf" target="_blank" rel="noopener" data-magnetic>3-Page Lookbook PDF ↗</a>
-          </div>
+    <!-- ==================== 00 // CENTERED MONUMENTAL POSTER + WIDESCREEN 16:9 THEATER ==================== -->
+    <section id="top" class="hero cinema-hero" data-bg="cinema">
+      <div class="poster-lockup">
+        <div class="label poster-slate" data-fade>
+          <span>SCENE 00 // PROGRAMMATIC 60FPS MOTION STUDIO · 10-CH CONTENT OS · 3D WORLDS</span>
         </div>
 
-        <!-- ABOVE-THE-FOLD 1080P SHOWREEL MONITOR -->
-        <div class="hero-right" data-fade>
-          <div class="cinema-monitor">
-            <div class="monitor-hud label">
-              <span class="rec-pill"><span class="rec-dot"></span>REC · 1080P 60.0 FPS</span>
-              <span id="live-tc" class="mono">00:00:14:22</span>
-            </div>
+        <h1 class="display poster-headline">
+          <span class="mask"><span class="line">EVERY FRAME IS <span style="color:var(--vermilion);">CODE.</span></span></span>
+        </h1>
 
-            <div class="reel-strip" role="tablist" aria-label="Switch 1080p film">
-              <button type="button" class="r-tab active" data-idx="0">01 Master 75s (VO + BGM)</button>
-              <button type="button" class="r-tab" data-idx="1">02 Kinetic 60s (BGM)</button>
-              <button type="button" class="r-tab" data-idx="2">03 remake-anything</button>
-              <button type="button" class="r-tab" data-idx="3">04 agentwall</button>
-              <button type="button" class="r-tab" data-idx="4">05 prove-it</button>
-              <button type="button" class="r-tab" data-idx="5">06 api-anything</button>
-              <button type="button" class="r-tab" data-idx="6">07 2D Doodle</button>
-            </div>
+        <p class="serif poster-subline" data-fade>
+          Compiling TypeScript into −14 LUFS broadcast films, 10-channel AI media engines &amp; 1,000+ DAU 3D worlds.
+        </p>
 
-            <video id="cinema-video" class="monitor-video" controls preload="none" poster="assets/frame_75_a.jpg" src="assets/Kimsang_Silalahi_Showreel_2026.mp4"></video>
+        <!-- 35MM FILM-LEADER INLINE PROOF STRIP (REPLACES GENERIC RIBBON & DUPLICATE STATS) -->
+        <div class="film-proof-bar" data-fade>
+          <div class="fp-cell">
+            <span class="label">F.01 · @FABLE6_ STUDIO</span>
+            <strong class="display fp-num" data-count="860" data-prefix="~" data-suffix="K+">~860K+</strong>
+            <span class="label fp-sub">ORGANIC VIEWS</span>
+          </div>
+          <div class="fp-cell">
+            <span class="label">F.02 · BREAKOUT REEL</span>
+            <strong class="display fp-num" data-count="459" data-suffix="K">459K</strong>
+            <span class="label fp-sub">TOP SINGLE FILM</span>
+          </div>
+          <div class="fp-cell">
+            <span class="label">F.03 · CONTENT OS</span>
+            <strong class="display fp-num" data-count="10" data-suffix=" CH.">10 CH.</strong>
+            <span class="label fp-sub">TELEGRAM HITL GATE</span>
+          </div>
+          <div class="fp-cell">
+            <span class="label">F.04 · ROBLOX 3D</span>
+            <strong class="display fp-num" data-count="1000" data-suffix="+">1000+</strong>
+            <span class="label fp-sub">DAILY ACTIVE PLAYERS</span>
+          </div>
+        </div>
+      </div>
 
-            <div class="monitor-foot label">
-              <span id="reel-caption">01 · 75s Studio Master — Voiceover, Background Music &amp; SFX (1:15 · 1080p 60fps)</span>
-              <a href="assets/Kimsang_Silalahi_Showreel_2026.mp4" download style="color:#FB923C;">DOWNLOAD MP4 ↓</a>
+      <!-- CENTERPIECE WIDESCREEN 16:9 DIRECTOR'S SCREENING THEATER -->
+      <div class="cinema-theater-wrap" data-fade>
+        <i class="vf-reticle vf-reticle--tl" aria-hidden="true"></i>
+        <i class="vf-reticle vf-reticle--tr" aria-hidden="true"></i>
+        <i class="vf-reticle vf-reticle--bl" aria-hidden="true"></i>
+        <i class="vf-reticle vf-reticle--br" aria-hidden="true"></i>
+
+        <div class="cinema-monitor">
+          <div class="reel-strip" role="tablist" aria-label="Switch 1080p film">
+            <button type="button" class="r-tab active" data-idx="0">01 Master 75s (VO + BGM)</button>
+            <button type="button" class="r-tab" data-idx="1">02 Kinetic 60s (BGM)</button>
+            <button type="button" class="r-tab" data-idx="2">03 remake-anything</button>
+            <button type="button" class="r-tab" data-idx="3">04 agentwall</button>
+            <button type="button" class="r-tab" data-idx="4">05 prove-it</button>
+            <button type="button" class="r-tab" data-idx="5">06 api-anything</button>
+            <button type="button" class="r-tab" data-idx="6">07 2D Doodle</button>
+          </div>
+
+          <video id="cinema-video" class="monitor-video" controls preload="none" poster="assets/frame_75_a.jpg" src="assets/Kimsang_Silalahi_Showreel_2026.mp4"></video>
+
+          <div class="monitor-foot label">
+            <span id="reel-caption">01 · 75s Studio Master — Voiceover, Background Music &amp; SFX (1:15 · 1080p 60fps)</span>
+            <div class="monitor-foot-actions">
+              <a href="#craft" style="color:#F3EFE6;opacity:0.85;">ANATOMY SLIDER ↓</a>
+              <a id="reel-dl" href="assets/Kimsang_Silalahi_Showreel_2026.mp4" download style="color:#FF854D;">DOWNLOAD MP4 ↓</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VERMILION VELOCITY RIBBON -->
-    <div class="verm-ribbon" aria-hidden="true">
-      <div id="ticker-track" class="ticker-track">
-        <span class="ticker-item">~860K+ ORGANIC VIEWS</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">459K TOP BREAKOUT FILM</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">10-PLATFORM CONTENT OS</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">91/100 PERCEPTUAL REMOTION</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">1,000+ DAU 3D VIRTUAL MALL</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">~860K+ ORGANIC VIEWS</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">459K TOP BREAKOUT FILM</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">10-PLATFORM CONTENT OS</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">91/100 PERCEPTUAL REMOTION</span>
-        <span class="ticker-item">·</span>
-        <span class="ticker-item">1,000+ DAU 3D VIRTUAL MALL</span>
-      </div>
-    </div>
-
-    <!-- ==================== 01 // INTERACTIVE CODE <-> FRAME SLIDER & 5 IDENTITIES ==================== -->
+    <!-- ==================== 01 // INTERACTIVE CODE <-> FRAME SLIDER & STAGGERED CONTACT SHEET ==================== -->
     <section id="craft" class="chapter chapter-elev" data-bg="cinema">
-      <div class="stats-4">
-        <div>
-          <div class="label" style="opacity:0.65;">TikTok Studio (@fable6_)</div>
-          <div class="display poster-num" data-count="860" data-prefix="~" data-suffix="K+">~860K+</div>
-        </div>
-        <div>
-          <div class="label" style="opacity:0.65;">Top Breakout Film</div>
-          <div class="display poster-num" data-count="459" data-suffix="K">459K</div>
-        </div>
-        <div>
-          <div class="label" style="opacity:0.65;">Content OS Fan-Out</div>
-          <div class="display poster-num" data-count="10" data-suffix=" CH.">10 CH.</div>
-        </div>
-        <div>
-          <div class="label" style="opacity:0.65;">3D Virtual Mall Players</div>
-          <div class="display poster-num" data-count="1000" data-suffix="+ DAU">1000+ DAU</div>
-        </div>
-      </div>
-
       <div class="split-header">
         <div>
-          <div class="label" style="color:var(--accent-text);margin-bottom:8px;">01 — Interactive Studio Anatomy (Move cursor across frame)</div>
+          <div class="label" style="color:var(--accent-text);margin-bottom:8px;">FRAME 01 — INTERACTIVE DARKROOM ANATOMY (DRAG OR ARROW KEYS ACROSS FRAME)</div>
           <h2 class="display" style="font-size:clamp(2.2rem,4.5vw,3.8rem);">TYPESCRIPT IN. 60FPS CINEMA OUT.</h2>
         </div>
         <div class="shot-pills" role="group" aria-label="Choose scene breakdown">
@@ -153,10 +140,10 @@
         </div>
       </div>
 
-      <div id="compare-stage" class="compare-stage" aria-label="Interactive split comparison between Remotion TypeScript code and compiled 1080p frame">
+      <div id="compare-stage" class="compare-stage" tabindex="0" role="slider" aria-valuemin="10" aria-valuemax="90" aria-valuenow="52" aria-label="Interactive split comparison between Remotion TypeScript code and compiled 1080p frame">
         <img id="compare-img" class="compare-right-img" src="assets/frame_75_a.jpg" alt="Compiled 60fps 1080p frame" />
         <div id="compare-left" class="compare-left-code">
-          <div class="label" style="color:#FB923C;margin-bottom:10px;">REMOTION TSX + ELEVENLABS WORD TIMESTAMPS</div>
+          <div class="label" style="color:#FF854D;margin-bottom:10px;">REMOTION TSX + ELEVENLABS WORD TIMESTAMPS</div>
           <pre id="compare-pre">// Shot 01 · Word-Synced Editorial Typography (60.0 fps)
 export const EditorialShot = ({ frame }) =&gt; {
   const y = (1 - spring({ frame, fps: 60, stiffness: 140 })) * 42;
@@ -175,37 +162,42 @@ export const EditorialShot = ({ frame }) =&gt; {
         </div>
       </div>
 
-      <!-- 5 Launch Film Posters (Click to screen in 1080p Cinema Monitor or open live demo) -->
-      <div style="margin-top:40px;">
-        <div class="label" style="opacity:0.65;margin-bottom:12px;">ART DIRECTION — 5 DISTINCT PRODUCT LAUNCH FILMS (CLICK POSTER TO PLAY IN MONITOR)</div>
+      <!-- ASYMMETRIC STAGGERED 35MM CONTACT-SHEET POSTERS -->
+      <div style="margin-top:46px;">
+        <div class="label" style="opacity:0.68;margin-bottom:14px;">35MM CONTACT SHEET — 5 PRODUCT LAUNCH IDENTITIES (CLICK ANY FRAME TO SCREEN IN THEATER)</div>
         <div class="posters-5">
           <button type="button" class="poster-card" data-play-reel="3" style="text-align:left;">
+            <div class="poster-edge label"><span>35MM // 01A</span><span>0:39</span></div>
             <img src="assets/agentwall-poster.png" alt="agentwall film" />
-            <div><strong>▶ agentwall</strong><br/><span class="label" style="opacity:0.6;">Crimson · 0:39 · Play</span></div>
+            <div class="poster-meta"><strong>▶ agentwall</strong><span class="label" style="opacity:0.6;">Crimson · Screen Reel</span></div>
           </button>
-          <button type="button" class="poster-card" data-play-reel="4" style="text-align:left;">
+          <button type="button" class="poster-card poster-card--offset" data-play-reel="4" style="text-align:left;">
+            <div class="poster-edge label"><span>35MM // 02A</span><span>0:44</span></div>
             <img src="assets/prove-it-poster.png" alt="prove-it film" />
-            <div><strong>▶ prove-it</strong><br/><span class="label" style="opacity:0.6;">Emerald · 0:44 · Play</span></div>
+            <div class="poster-meta"><strong>▶ prove-it</strong><span class="label" style="opacity:0.6;">Emerald · Screen Reel</span></div>
           </button>
           <button type="button" class="poster-card" data-play-reel="5" style="text-align:left;">
+            <div class="poster-edge label"><span>35MM // 03A</span><span>0:43</span></div>
             <img src="assets/api-anything-poster.png" alt="api-anything film" />
-            <div><strong>▶ api-anything</strong><br/><span class="label" style="opacity:0.6;">Cobalt · 0:43 · Play</span></div>
+            <div class="poster-meta"><strong>▶ api-anything</strong><span class="label" style="opacity:0.6;">Cobalt · Screen Reel</span></div>
           </button>
-          <a class="poster-card" href="https://kimsang-agent-suite.vercel.app/#qa-anything" target="_blank" rel="noopener">
+          <a class="poster-card poster-card--offset" href="https://kimsang-agent-suite.vercel.app/#qa-anything" target="_blank" rel="noopener">
+            <div class="poster-edge label"><span>35MM // 04A</span><span>0:41</span></div>
             <img src="assets/qa-anything-poster.png" alt="qa-anything film" />
-            <div><strong>qa-anything ↗</strong><br/><span class="label" style="opacity:0.6;">Violet · 0:41 · Demo</span></div>
+            <div class="poster-meta"><strong>qa-anything ↗</strong><span class="label" style="opacity:0.6;">Violet · Live Demo</span></div>
           </a>
           <button type="button" class="poster-card" data-play-reel="2" style="text-align:left;">
+            <div class="poster-edge label"><span>35MM // 05A</span><span>0:43</span></div>
             <img src="assets/remake-anything-poster.png" alt="remake-anything film" />
-            <div><strong>▶ remake-anything</strong><br/><span class="label" style="opacity:0.6;">Rose · 0:43 · Play</span></div>
+            <div class="poster-meta"><strong>▶ remake-anything</strong><span class="label" style="opacity:0.6;">Rose · Screen Reel</span></div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 02 // ASYMMETRIC BENTO SHOWCASE (CINEMA DARK CHAPTER) ==================== -->
+    <!-- ==================== 02 // CONTENT OS & ALTERNATING ASYMMETRIC SHOWCASE ==================== -->
     <section id="works" class="chapter" data-bg="cinema">
-      <div class="label" style="color:var(--accent-text);margin-bottom:8px;">02 — Selected Creative Engines, Brand Films &amp; 3D Worlds</div>
+      <div class="label" style="color:var(--accent-text);margin-bottom:8px;">FRAME 02 — SELECTED CREATIVE ENGINES, BRAND FILMS &amp; 3D SPATIAL WORLDS</div>
       <h2 class="display" style="font-size:clamp(2.2rem,4.5vw,3.8rem);">BUILT TO STOP THE SCROLL.</h2>
 
       <!-- INTERACTIVE CONTENT OS 10-PLATFORM PIPELINE -->
@@ -233,12 +225,13 @@ export const EditorialShot = ({ frame }) =&gt; {
         </div>
       </div>
 
+      <!-- ALTERNATING 7:5 & 5:7 ASYMMETRIC MONOGRAPH PLATES -->
       <div class="bento-works">
         <article class="b-card b-span-7">
           <img src="assets/remake-anything-sol.jpg" alt="remake-anything perceptual video compiler" />
           <div class="b-body">
             <div>
-              <span class="label" style="color:var(--accent-text);">OPEN-SOURCE MOTION ENGINE · NPM: REMAKE-ANYTHING</span>
+              <span class="label" style="color:var(--accent-text);">PLATE 01 · OPEN-SOURCE MOTION ENGINE (NPM: REMAKE-ANYTHING)</span>
               <h3 style="font-size:1.45rem;font-weight:700;margin:8px 0 6px;">Reference Video → Typed Remotion TSX (91/100)</h3>
               <p style="font-size:0.9rem;color:var(--muted);">FFmpeg scene cuts, CIELAB L*a*b* palettes, and 8kHz audio beats compiled into modular TSX shots.</p>
             </div>
@@ -253,7 +246,7 @@ export const EditorialShot = ({ frame }) =&gt; {
           <img src="assets/frame_75_b.jpg" alt="BangunWeb & @fable6_ films" />
           <div class="b-body">
             <div>
-              <span class="label" style="color:var(--accent-text);">COMMERCIAL &amp; EDITORIAL FILMS</span>
+              <span class="label" style="color:var(--accent-text);">PLATE 02 · COMMERCIAL &amp; EDITORIAL FILMS</span>
               <h3 style="font-size:1.35rem;font-weight:700;margin:8px 0 6px;">BangunWeb (23.8K+) &amp; @fable6_</h3>
               <p style="font-size:0.9rem;color:var(--muted);">60s product UI brand film plus ~860K+ organic views powered by Content OS (10 platforms + Telegram gate).</p>
             </div>
@@ -264,12 +257,12 @@ export const EditorialShot = ({ frame }) =&gt; {
           </div>
         </article>
 
-        <article class="b-card b-span-6">
+        <article class="b-card b-span-5">
           <img src="assets/growmate-800.webp" alt="3D Virtual Mall & GrowMate" />
           <div class="b-body">
             <div>
-              <span class="label" style="color:var(--accent-text);">3D SPATIAL DESIGN · 1,000+ DAILY ACTIVE PLAYERS</span>
-              <h3 style="font-size:1.35rem;font-weight:700;margin:8px 0 6px;">Exstore.id 3D Virtual Mall, Gunung Gila &amp; GrowMate</h3>
+              <span class="label" style="color:var(--accent-text);">PLATE 03 · 3D SPATIAL DESIGN (1,000+ DAU)</span>
+              <h3 style="font-size:1.35rem;font-weight:700;margin:8px 0 6px;">Exstore.id 3D Virtual Mall &amp; Gunung Gila</h3>
               <p style="font-size:0.9rem;color:var(--muted);">Designed “BEST OUTFITS” 3D retail interiors &amp; spatial UX plus “GUNUNG GILA” progressive Lua mechanics on Roblox, alongside GrowMate's social discovery UI.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -280,11 +273,11 @@ export const EditorialShot = ({ frame }) =&gt; {
           </div>
         </article>
 
-        <article class="b-card b-span-6">
+        <article class="b-card b-span-7">
           <img src="assets/citeready-live-800.webp" alt="CiteReady editorial UI" />
           <div class="b-body">
             <div>
-              <span class="label" style="color:var(--accent-text);">INTERACTIVE WEB DESIGN, DATA VIZ &amp; CONTENT SYSTEMS</span>
+              <span class="label" style="color:var(--accent-text);">PLATE 04 · INTERACTIVE WEB DESIGN, DATA VIZ &amp; CONTENT SYSTEMS</span>
               <h3 style="font-size:1.35rem;font-weight:700;margin:8px 0 6px;">CiteReady UI, CareerVerse (−40% Load) &amp; D3.js Viz</h3>
               <p style="font-size:0.9rem;color:var(--muted);">Next.js 15 + Framer Motion GEO dashboard, −80% FlyRank editorial pipelines, −40% load-time React/Tailwind UI (CareerVerse), D3.js tactical pitch &amp; BeeMy live UI.</p>
             </div>
@@ -297,6 +290,7 @@ export const EditorialShot = ({ frame }) =&gt; {
         </article>
       </div>
 
+      <!-- ==================== 03 // STUDIO DIRECTOR DOSSIER ==================== -->
       <div id="studio-dossier" class="director-row">
         <div class="director-card">
           <img src="assets/cutout-800.webp" alt="Kimsang Silalahi — Creative Technologist" />
@@ -318,7 +312,7 @@ export const EditorialShot = ({ frame }) =&gt; {
         <div class="ct-dossier">
           <div class="ct-head">
             <div>
-              <span class="label" style="color:var(--accent-text);">COMPLETE CREATIVE STUDIO &amp; LINKEDIN DOSSIER</span>
+              <span class="label" style="color:var(--accent-text);">FRAME 03 // COMPLETE CREATIVE STUDIO &amp; LINKEDIN DOSSIER</span>
               <h3 class="display" style="font-size:1.75rem;margin-top:4px;letter-spacing:0.02em;">CREATIVE HISTORY, STUDIO SPECS, 18 CREDENTIALS &amp; 70+ SKILLS</h3>
             </div>
             <div class="ct-tabs" role="tablist" aria-label="Creative Technologist profile sections">
@@ -476,6 +470,7 @@ export const EditorialShot = ({ frame }) =&gt; {
         </div>
       </div>
     </section>
+
     <!-- ==================== CONNECTED 3-PORTFOLIO ECOSYSTEM SWITCHER ==================== -->
     <section class="chapter ecosystem-bridge" data-bg="cinema">
       <div class="eco-head">
@@ -510,8 +505,8 @@ export const EditorialShot = ({ frame }) =&gt; {
 
   <footer id="contact" class="footer" data-bg="cinema">
     <div>
-      <div class="label" style="color:var(--accent-text);margin-bottom:14px;">03 — Commission or Full-Time Role</div>
-      <h2 class="display" style="font-size:clamp(2.35rem,7.2vw,6.8rem);max-width:14ch;">
+      <div class="label" style="color:var(--accent-text);margin-bottom:14px;">FRAME 04 — COMMISSION OR FULL-TIME ROLE</div>
+      <h2 class="display" style="font-size:clamp(2.35rem,7vw,6.4rem);max-width:14ch;">
         LET’S COMPILE YOUR <span style="color:var(--vermilion);">NEXT FILM.</span>
       </h2>
 
@@ -529,8 +524,11 @@ export const EditorialShot = ({ frame }) =&gt; {
         <a href="https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" target="_blank" rel="noopener"><strong>LinkedIn ↗</strong><span class="label" style="opacity:0.55;">7,077 Followers · Reels</span></a>
         <a href="https://github.com/kim40404/remake-anything" target="_blank" rel="noopener"><strong>remake-anything ↗</strong><span class="label" style="opacity:0.55;">Perceptual Video OSS</span></a>
       </div>
-      <div class="label" style="padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;opacity:0.6;">
-        <span>© 2026 Kimsang Silalahi · AI Creative Technologist</span>
+      <div class="footer-colophon label">
+        <span style="display:inline-flex;align-items:center;gap:10px;">
+          <img class="k-brand-logo k-brand-logo--sm" src="icon-192.png" alt="" />
+          <span>© 2026 Studio Fable6 · Kimsang Silalahi · AI Creative Technologist</span>
+        </span>
         <span>Medan, Indonesia · <a href="llms.txt" target="_blank">llms.txt</a> · <a href="resume.json" target="_blank">resume.json</a></span>
       </div>
     </div>
@@ -539,6 +537,6 @@ export const EditorialShot = ({ frame }) =&gt; {
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

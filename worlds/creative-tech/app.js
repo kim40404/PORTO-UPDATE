@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Kimsang Silalahi — AI Creative Technologist (Awwwards Full-Motion Engine)
-   Lenis + GSAP ScrollTrigger + Live 60fps Timecode + Code<->Frame Split Slider
+   Kimsang Silalahi — AI Creative Technologist (Awwwards Cinema Monograph v19)
+   Lenis + GSAP ScrollTrigger + Vertical Film Scrubber + 60fps Timecode + Split Slider
    ========================================================================== */
 
 (function () {
@@ -46,7 +46,7 @@
         .triad-oopif-cursor.is-hover { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; background: rgba(255,255,255,0.12); }
         .triad-oopif-cursor.is-down { width: 16px !important; height: 16px !important; margin-left: -8px !important; margin-top: -8px !important; background: rgba(255,255,255,0.72); }
       }
-      @media (pointer: coarse) { .triad-oopif-cursor { display: none !important; } header, .site-nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; } }
+      @media (pointer: coarse) { .triad-oopif-cursor { display: none !important; } }
       .cursor-dot, .cursor-ring, #cursor-dot, #cursor-ring { display: none !important; }
       footer.footer { padding-bottom: 84px !important; }
     `;
@@ -59,7 +59,7 @@
       window.addEventListener("pointermove", (e) => {
         ec.classList.add("is-vis");
         ec.style.transform = `translate3d(${e.clientX.toFixed(1)}px, ${e.clientY.toFixed(1)}px, 0)`;
-        const hit = e.target && e.target.closest && e.target.closest("a, button, video, [role='button'], [role='tab'], summary");
+        const hit = e.target && e.target.closest && e.target.closest("a, button, video, [role='button'], [role='tab'], [role='slider'], summary");
         ec.classList.toggle("is-hover", Boolean(hit));
       }, { passive: true });
       document.addEventListener("mouseleave", () => ec.classList.remove("is-vis"), { passive: true });
@@ -130,8 +130,8 @@
     if (typeof window.gsap === "undefined" || prefersReduced) return;
     const gsap = window.gsap;
     gsap.killTweensOf([".hero .line", "[data-fade]"]);
-    gsap.fromTo(".hero .line", { yPercent: 112 }, { yPercent: 0, duration: 1.05, stagger: 0.08, ease: "power4.out" });
-    gsap.fromTo("[data-fade]", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.07, delay: 0.15, ease: "power3.out" });
+    gsap.fromTo(".hero .line", { yPercent: 112 }, { yPercent: 0, duration: 1.0, stagger: 0.08, ease: "power4.out" });
+    gsap.fromTo("[data-fade]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.82, stagger: 0.06, delay: 0.12, ease: "power3.out" });
   }
   if (!inIframe) runHeroEntrance();
 
@@ -173,12 +173,29 @@
     });
   });
 
+  // 2. Vertical Film-Frame Scrubber Progress & ScrollSpy
   const scrollProg = document.getElementById("scroll-progress");
   window.addEventListener("scroll", () => {
     if (!scrollProg) return;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    scrollProg.style.width = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
+    scrollProg.style.height = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
   }, { passive: true });
+
+  const scrubberTicks = Array.from(document.querySelectorAll(".scrubber-tick[data-spy]"));
+  if (scrubberTicks.length && typeof window.IntersectionObserver === "function") {
+    const activateFrame = (id) => {
+      scrubberTicks.forEach((t) => t.classList.toggle("is-active", t.getAttribute("data-spy") === id));
+    };
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.target.id) activateFrame(entry.target.id);
+      });
+    }, { rootMargin: "-30% 0px -52% 0px", threshold: 0 });
+    ["top", "craft", "works", "studio-dossier", "contact"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  }
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (e) => {
@@ -187,14 +204,13 @@
       const targetEl = document.querySelector(targetSel);
       if (!targetEl) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(targetEl, { offset: -64 });
+      if (lenis) lenis.scrollTo(targetEl, { offset: -24 });
       else targetEl.scrollIntoView({ behavior: "smooth" });
     });
   });
 
   if (typeof window.gsap !== "undefined" && !prefersReduced) {
     const gsap = window.gsap;
-
     if (typeof window.ScrollTrigger !== "undefined") {
       const ScrollTrigger = window.ScrollTrigger;
       document.querySelectorAll("[data-bg]").forEach((sec) => {
@@ -203,7 +219,7 @@
           start: "top 52%",
           end: "bottom 52%",
           onToggle: (self) => {
-            if (self.isActive && !manualLock) setTheme(sec.getAttribute("data-bg") || "paper");
+            if (self.isActive && !manualLock) setTheme(sec.getAttribute("data-bg") || "cinema");
           }
         });
       });
@@ -214,13 +230,13 @@
         const suffix = el.getAttribute("data-suffix") || "";
         ScrollTrigger.create({
           trigger: el,
-          start: "top 86%",
+          start: "top 90%",
           once: true,
           onEnter: () => {
             const obj = { v: 0 };
             gsap.to(obj, {
               v: target,
-              duration: 1.35,
+              duration: 1.3,
               ease: "power3.out",
               onUpdate: () => (el.textContent = prefix + Math.round(obj.v) + suffix)
             });
@@ -228,38 +244,6 @@
         });
       });
     }
-  }
-
-  // 2. Velocity Filmstrip Ribbon (Zero forced layout reflows inside rAF!)
-  const track = document.getElementById("ticker-track");
-  if (track && !prefersReduced) {
-    let x = 0;
-    let ribbonRunning = false;
-    let cachedHalf = track.scrollWidth / 2;
-    window.addEventListener("resize", () => { cachedHalf = track.scrollWidth / 2; }, { passive: true });
-    function loopTicker() {
-      if (worldPaused) {
-        ribbonRunning = false;
-        return;
-      }
-      if (triadMotionOn) {
-        if (!cachedHalf) cachedHalf = track.scrollWidth / 2;
-        const v = lenis ? Math.min(3.5, Math.abs(lenis.velocity || 0) * 0.045) : 0;
-        x -= 0.7 + v;
-        if (cachedHalf > 0 && Math.abs(x) >= cachedHalf) x = 0;
-        track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-      }
-      requestAnimationFrame(loopTicker);
-    }
-    function startRibbon() {
-      cachedHalf = track.scrollWidth / 2;
-      if (!ribbonRunning && !worldPaused) {
-        ribbonRunning = true;
-        requestAnimationFrame(loopTicker);
-      }
-    }
-    resumeCallbacks.push(startRibbon);
-    startRibbon();
   }
 
   // 3. Cursor (Standalone only) + Magnetic CTAs
@@ -280,12 +264,12 @@
   document.querySelectorAll("[data-magnetic]").forEach((btn) => {
     btn.addEventListener("mousemove", (e) => {
       const r = btn.getBoundingClientRect();
-      btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.2}px, ${(e.clientY - (r.top + r.height / 2)) * 0.2}px)`;
+      btn.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.18}px, ${(e.clientY - (r.top + r.height / 2)) * 0.18}px)`;
     });
     btn.addEventListener("mouseleave", () => (btn.style.transform = "translate(0,0)"));
   });
 
-  // 4. Hero 1080p Cinema Monitor + Live 60fps Timecode HUD (7 Real 1080p Reels!)
+  // 4. Centerpiece Widescreen 1080p Cinema Theater + Live 60fps Timecode HUD (7 Real 1080p Reels!)
   const REELS = [
     { src: "assets/Kimsang_Silalahi_Showreel_2026.mp4", poster: "assets/frame_75_a.jpg", label: "01 · 75s Studio Master — Voiceover, Background Music & SFX (1:15 · 1080p 60fps)" },
     { src: "assets/kimsang-60-bgm.mp4", poster: "assets/frame_60_bgm.jpg", label: "02 · 60s Kinetic Portfolio Showreel — Electronic BGM & Beat SFX (1:00 · 1080p 60fps)" },
@@ -298,6 +282,7 @@
 
   const player = document.getElementById("cinema-video");
   const reelCaption = document.getElementById("reel-caption");
+  const reelDl = document.getElementById("reel-dl");
   const tcEl = document.getElementById("live-tc");
 
   function selectReel(idx, autoPlay) {
@@ -314,6 +299,7 @@
       if (autoPlay) player.play().catch(() => {});
     }
     if (reelCaption) reelCaption.textContent = r.label;
+    if (reelDl) reelDl.setAttribute("href", r.src);
   }
 
   document.querySelectorAll(".r-tab").forEach((tab) => {
@@ -322,7 +308,7 @@
     });
   });
 
-  // Click any Launch Film Poster to load & play straight in the 1080p Cinema Monitor!
+  // Click any 35mm Contact-Sheet Poster to load & play straight in the 1080p Cinema Theater!
   document.querySelectorAll("[data-play-reel]").forEach((card) => {
     card.addEventListener("click", () => {
       const idx = Number(card.getAttribute("data-play-reel") || 0);
@@ -346,7 +332,7 @@
     }, 50);
   }
 
-  // 5. Interactive Code <-> 60fps Frame Split Slider
+  // 5. Interactive Code <-> 60fps Frame Split Slider (Pointer + Keyboard Accessible)
   const SHOTS = [
     {
       img: "assets/frame_75_a.jpg",
@@ -367,11 +353,13 @@
   const codePre = document.getElementById("compare-pre");
   const rightImg = document.getElementById("compare-img");
   const divider = document.getElementById("compare-divider");
+  let currentSplit = 52;
 
   function setSplit(pct) {
-    const clamped = Math.max(10, Math.min(90, pct));
-    if (leftCode) leftCode.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
-    if (divider) divider.style.left = clamped + "%";
+    currentSplit = Math.max(10, Math.min(90, pct));
+    if (leftCode) leftCode.style.clipPath = `inset(0 ${100 - currentSplit}% 0 0)`;
+    if (divider) divider.style.left = currentSplit + "%";
+    if (stage) stage.setAttribute("aria-valuenow", String(Math.round(currentSplit)));
   }
 
   let sliderTouched = false;
@@ -385,8 +373,18 @@
     stage.addEventListener("touchmove", (e) => {
       if (e.touches[0]) onMove(e.touches[0].clientX);
     }, { passive: true });
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        sliderTouched = true;
+        setSplit(currentSplit - 5);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        sliderTouched = true;
+        setSplit(currentSplit + 5);
+      }
+    });
 
-    // Subtle auto-breathing demo sweep ONLY when visible in viewport & until user interacts!
     if (!prefersReduced) {
       let demoPhase = 0;
       let splitRunning = false;
