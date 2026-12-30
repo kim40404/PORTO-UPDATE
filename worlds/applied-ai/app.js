@@ -243,6 +243,7 @@
       let shown = 0;
       document.querySelectorAll(".proj-item").forEach((item) => {
         const match = !q || item.textContent.toLowerCase().includes(q);
+        if (q && match) item.classList.remove("is-extra-hidden");
         item.hidden = !match;
         if (match) shown++;
       });
@@ -454,11 +455,34 @@
       trig.addEventListener("click", () => {
         const open = item.classList.toggle("is-open");
         trig.setAttribute("aria-expanded", open ? "true" : "false");
+        const pill = trig.querySelector(".proj-detail-pill");
+        if (pill) pill.textContent = open ? "Close −" : "Detail +";
         if (open && preview) preview.classList.remove("is-active");
         if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 120);
       });
     }
   });
+
+  let allSystemsExpanded = false;
+  const moreSystemsBtn = document.getElementById("toggle-more-systems");
+  if (moreSystemsBtn) {
+    moreSystemsBtn.addEventListener("click", () => {
+      allSystemsExpanded = !allSystemsExpanded;
+      moreSystemsBtn.setAttribute("aria-expanded", allSystemsExpanded ? "true" : "false");
+      const firstSpan = moreSystemsBtn.querySelector("span");
+      if (firstSpan) {
+        firstSpan.textContent = allSystemsExpanded
+          ? "− SHOW TOP 06 FLAGSHIP SYSTEMS ONLY"
+          : "+ VIEW ALL 12 SYSTEMS (06 MORE ARCHIVED)";
+      }
+      projItems.forEach((item) => {
+        if (item.getAttribute("data-extra") === "1") {
+          item.classList.toggle("is-extra-hidden", !allSystemsExpanded);
+        }
+      });
+      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 100);
+    });
+  }
 
   document.querySelectorAll(".filter-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -467,11 +491,34 @@
       tab.classList.add("active");
       projItems.forEach((item) => {
         const ig = item.getAttribute("data-group");
+        if (g !== "all") {
+          item.classList.remove("is-extra-hidden");
+        } else if (!allSystemsExpanded && item.getAttribute("data-extra") === "1") {
+          item.classList.add("is-extra-hidden");
+        }
         item.hidden = !(g === "all" || ig === g);
       });
+      if (moreSystemsBtn) moreSystemsBtn.parentElement.hidden = g !== "all";
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     });
   });
+
+  const dossierToggleBtn = document.getElementById("toggle-dossier-vault");
+  const dossierVault = document.getElementById("dossier-vault");
+  const dossierBtnLabel = document.getElementById("dossier-btn-label");
+  if (dossierToggleBtn && dossierVault) {
+    dossierToggleBtn.addEventListener("click", () => {
+      const collapsed = dossierVault.classList.toggle("is-collapsed");
+      const isOpen = !collapsed;
+      dossierToggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      if (dossierBtnLabel) {
+        dossierBtnLabel.textContent = isOpen
+          ? "− Close Full Dossier"
+          : "+ Open Full Dossier (9 Roles · 18 Certs · 70+ Skills)";
+      }
+      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 100);
+    });
+  }
 
   // Copy CLI commands
   document.querySelectorAll("[data-copy]").forEach((btn) => {
@@ -530,22 +577,22 @@
 
     const MODE_COPY = {
       firewall: {
-        guide: '<strong>agentwall:</strong> Filters every AI agent command in <strong>0.06 ms</strong> — letting safe calls pass, masking exposed API keys, and stopping <code class="num">.env</code> leaks before they leave your machine.',
-        m1: "0.06 ms per call",
+        guide: '<strong>agentwall:</strong> Blocks <code class="num">.env</code> leaks &amp; masks API keys in <strong>0.06 ms</strong>.',
+        m1: "0.06 ms / call",
         m2: () => blockedCount + " leaks blocked",
-        state: "● Active protection"
+        state: "● Active"
       },
       worktree: {
-        guide: "<strong>prove-it:</strong> Tests AI coding skills on real Git bugfixes inside clean worktrees — lifting task pass rate from <strong>44% → 82% (+38%)</strong> while cutting token cost in half.",
-        m1: "+38% higher pass rate",
-        m2: () => "50% lower token cost",
-        state: "● 95% confidence proven"
+        guide: "<strong>prove-it:</strong> Clean git-worktree A/B tests (<strong>44% → 82% pass</strong>, −50% cost).",
+        m1: "+38% pass lift",
+        m2: () => "−50% token cost",
+        state: "● 95% CI proven"
       },
       ranker: {
-        guide: "<strong>FlyRank Search ML:</strong> Ranks <strong>~79M Google Search rows</strong> out-of-core in DuckDB — tripling top-50 accuracy from <strong>24% → 74% (3×)</strong> over manual rules.",
-        m1: "0.24 → 0.74 (3× lift)",
-        m2: () => "~79M rows in DuckDB",
-        state: "● Zero client leakage"
+        guide: "<strong>FlyRank ML:</strong> ~79M-row DuckDB ranker (<strong>24% → 74% top-50 accuracy</strong>).",
+        m1: "0.24 → 0.74 (3×)",
+        m2: () => "~79M DuckDB rows",
+        state: "● Client holdout"
       }
     };
 
@@ -959,4 +1006,16 @@
     resumeCallbacks.push(startCanvas);
     startCanvas();
   }
+
+  document.querySelectorAll("details.mini-fold, details.swiss-fold").forEach((det) => {
+    const sum = det.querySelector("summary");
+    if (!sum) return;
+    const pill = sum.querySelector(".fold-pill");
+    const orig = pill ? pill.textContent : sum.textContent;
+    det.addEventListener("toggle", () => {
+      if (pill) pill.textContent = det.open ? "CLOSE −" : orig;
+      else sum.textContent = det.open ? "Close −" : orig;
+      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
+    });
+  });
 })();

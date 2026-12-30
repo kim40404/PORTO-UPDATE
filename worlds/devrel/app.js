@@ -450,16 +450,36 @@
     });
   }
 
-  // 6. Quickstart Accordion Rows & 4-Tab DevRel Dossier Switcher
+  // 6. Quickstart Accordion Rows & Collapsible DevRel Dossier Vault
   document.querySelectorAll(".q-item").forEach((item) => {
     const btn = item.querySelector(".q-btn");
     if (btn) {
       btn.addEventListener("click", () => {
-        item.classList.toggle("is-open");
+        const open = item.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        const pill = btn.querySelector(".q-detail-pill");
+        if (pill) pill.textContent = open ? "Close −" : "Detail +";
         if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 120);
       });
     }
   });
+
+  const drVaultBtn = document.getElementById("toggle-dr-vault");
+  const drVault = document.getElementById("dr-vault");
+  const drVaultLabel = document.getElementById("dr-vault-label");
+  if (drVaultBtn && drVault) {
+    drVaultBtn.addEventListener("click", () => {
+      const collapsed = drVault.classList.toggle("is-collapsed");
+      const open = !collapsed;
+      drVaultBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (drVaultLabel) {
+        drVaultLabel.textContent = open
+          ? "− Close Full Dossier"
+          : "+ Open Full Dossier (Track · 18 Certs · Press · 70+ Skills)";
+      }
+      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 100);
+    });
+  }
 
   document.querySelectorAll("[data-dr-tab]").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -468,6 +488,16 @@
       document.querySelectorAll("[data-dr-pane]").forEach((p) => {
         p.classList.toggle("is-active", p.getAttribute("data-dr-pane") === key);
       });
+      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
+    });
+  });
+
+  document.querySelectorAll("details.mini-fold").forEach((det) => {
+    const sum = det.querySelector("summary");
+    if (!sum) return;
+    const orig = sum.textContent;
+    det.addEventListener("toggle", () => {
+      sum.textContent = det.open ? "Close −" : orig;
       if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
     });
   });

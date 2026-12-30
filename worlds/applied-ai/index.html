@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body class="layout-swiss-rail">
   <a class="skip-link" href="#systems">Skip to systems</a>
@@ -22,11 +22,10 @@
   <!-- FAST TELEMETRY PRELOADER -->
   <div id="preloader" class="preloader" aria-hidden="true">
     <div class="label" style="display:flex;justify-content:space-between;align-items:center;">
-      <span style="display:inline-flex;align-items:center;gap:10px;"><img src="icon-192.png" alt="" style="width:24px;height:24px;border-radius:5px;" /> KIMSANG SILALAHI // APPLIED_AI_RUNTIME</span>
+      <span style="display:inline-flex;align-items:center;gap:10px;"><img src="icon-192.png" alt="" style="width:24px;height:24px;border-radius:5px;" /> KIMSANG SILALAHI // APPLIED_AI</span>
       <span id="pre-pct" class="num">000%</span>
     </div>
     <div>
-      <div class="label" style="opacity:0.55;margin-bottom:12px;">INITIALIZING 3-PLANE MCP FIREWALL &amp; 79M DUCKDB TELEMETRY</div>
       <div class="preloader-bar"><div id="pre-fill" class="preloader-fill"></div></div>
     </div>
   </div>
@@ -37,8 +36,8 @@
   <div id="hover-preview" class="hover-preview" aria-hidden="true">
     <img id="hover-preview-img" src="assets/agentwall-sol.jpg" alt="" />
     <div class="hover-preview-cap">
-      <span id="hover-preview-cap">CLICK ROW TO INSPECT SPEC</span>
-      <span>↗</span>
+      <span id="hover-preview-cap">CLICK TO OPEN DETAIL</span>
+      <span>+</span>
     </div>
   </div>
 
@@ -51,71 +50,68 @@
         <img class="k-brand-logo" src="icon-192.png" alt="Kimsang Silalahi K logo" />
         <div class="rail-brand-text">
           <strong>Kimsang Silalahi</strong>
-          <span class="label">01 // APPLIED AI ENGINEER</span>
+          <span class="label">01 // AI ENGINEER</span>
         </div>
       </a>
 
       <div class="rail-status label">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>MEDAN · UTC+7 · 0.06 MS</span>
+        <span>MEDAN · 0.06 MS</span>
       </div>
 
-      <!-- Rauno / Linear Quick Command Filter -->
+      <!-- Quick Command Filter -->
       <div class="rail-search-wrap">
         <span class="rail-search-key num">/</span>
-        <input id="rail-search" class="rail-search" type="search" placeholder="Filter 12 systems (mcp, duckdb...)" aria-label="Filter 12 engineering systems" autocomplete="off" />
+        <input id="rail-search" class="rail-search" type="search" placeholder="Filter 12 systems..." aria-label="Filter 12 engineering systems" autocomplete="off" />
         <span id="rail-match-count" class="rail-match num">12</span>
       </div>
     </div>
 
     <nav class="rail-nav label" aria-label="Datasheet sections">
-      <a href="#top" class="rail-link is-active" data-spy="top"><span>00</span><span>Runtime Walkthrough</span></a>
-      <a href="#thesis" class="rail-link" data-spy="thesis"><span>01</span><span>Thesis &amp; Proof</span></a>
-      <a href="#systems" class="rail-link" data-spy="systems"><span>02</span><span>12 Systems Ledger</span></a>
-      <a href="#architecture" class="rail-link" data-spy="architecture"><span>03</span><span>3-Gate Architecture</span></a>
-      <a href="#dossier" class="rail-link" data-spy="dossier"><span>04</span><span>Verified Dossier (18)</span></a>
-      <a href="#contact" class="rail-link" data-spy="contact"><span>05</span><span>Direct Dispatch</span></a>
+      <a href="#top" class="rail-link is-active" data-spy="top"><span>00</span><span>Live Runtime</span></a>
+      <a href="#systems" class="rail-link" data-spy="systems"><span>01</span><span>12 Systems</span></a>
+      <a href="#architecture" class="rail-link" data-spy="architecture"><span>02</span><span>3-Gate Specs</span></a>
+      <a href="#dossier" class="rail-link" data-spy="dossier"><span>03</span><span>Full Dossier</span></a>
+      <a href="#contact" class="rail-link" data-spy="contact"><span>04</span><span>Contact</span></a>
     </nav>
 
     <div class="rail-bottom">
       <div class="rail-doc-grid">
-        <a class="rail-btn" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">Blueprint PDF ↗</a>
-        <a class="rail-btn" href="docs/Kimsang_Silalahi_Deck_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">16:9 Deck ↗</a>
-        <a class="rail-btn" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">CV PDF ↗</a>
+        <a class="rail-btn" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">PDF ↗</a>
+        <a class="rail-btn" href="docs/Kimsang_Silalahi_Deck_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">Deck ↗</a>
+        <a class="rail-btn" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
         <button type="button" id="theme-toggle" class="rail-btn">Light</button>
       </div>
-      <button type="button" class="rail-hub-btn label" data-triad-jump="hub">← Return to 3 Dots Hub</button>
+      <button type="button" class="rail-hub-btn label" data-triad-jump="hub">← 3 Dots Hub</button>
     </div>
   </aside>
 
   <main class="swiss-workspace">
-    <!-- ==================== 00 // SWISS SPECIFICATION HEADER + FULL-BLEED WALKTHROUGH ==================== -->
+    <!-- ==================== 00 // SWISS TELEMETRY + ESSENCE HEADER + LIVE WALKTHROUGH ==================== -->
     <section id="top" class="hero swiss-hero" data-bg="dark">
-      <!-- Top 4-Cell Architectural Telemetry Strip -->
       <div class="swiss-telemetry-bar">
         <div class="st-cell">
-          <span class="label">PRETOOLUSE FIREWALL</span>
+          <span class="label">MCP FIREWALL</span>
           <strong class="num">0.06 ms</strong>
         </div>
         <div class="st-cell">
-          <span class="label">~79M-ROW DUCKDB RANKER</span>
-          <strong class="num">0.24 → 0.74 P@50</strong>
+          <span class="label">~79M DUCKDB ML</span>
+          <strong class="num">0.24 → 0.74</strong>
         </div>
         <div class="st-cell">
-          <span class="label">GIT-WORKTREE A/B LIFT</span>
+          <span class="label">WORKTREE A/B</span>
           <strong class="num">+38.0 pts</strong>
         </div>
         <div class="st-cell">
-          <span class="label">ANTHROPIC ACADEMY</span>
-          <strong class="num">18 / 18 VERIFIED</strong>
+          <span class="label">ANTHROPIC</span>
+          <strong class="num">18 / 18</strong>
         </div>
       </div>
 
-      <!-- Asymmetric Specification Title Block -->
       <div class="swiss-title-split">
         <div class="swiss-headline-col">
           <div class="label swiss-rev-tag" data-hero-fade>
-            <span>SPEC // REV 2026.12 · PRODUCTION AGENT &amp; ML INFRASTRUCTURE</span>
+            <span>01 // APPLIED AI &amp; AGENT INFRASTRUCTURE</span>
           </div>
           <h1 class="display swiss-display">
             <span class="mask"><span class="line">Agents that hold</span></span>
@@ -125,21 +121,21 @@
 
         <div class="swiss-lead-col" data-hero-fade>
           <p class="hero-hook">
-            Deterministic <strong>0.06 ms</strong> coding-agent firewalls, statistical git-worktree A/B harnesses, out-of-core <strong>~79M-row</strong> search ranking pipelines, and resilient FastAPI/LiteLLM systems.
+            <strong>0.06 ms</strong> agent guardrails, git-worktree evals &amp; <strong>79M-row</strong> search ML.
           </p>
           <div class="hero-actions">
             <a class="btn-solid" href="#systems">
               <span class="btn-dot"></span>
-              <span>Inspect 12 Systems ↓</span>
+              <span>12 Systems ↓</span>
             </a>
             <a class="btn-hairline" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">
-              <span>3-Page Blueprint PDF ↗</span>
+              <span>Blueprint PDF ↗</span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- FULL-WIDTH ARCHITECTURAL BLUEPRINT PLATE (SHARP FIDUCIAL CORNERS) -->
+      <!-- FULL-WIDTH ARCHITECTURAL BLUEPRINT PLATE -->
       <div class="hero-stage swiss-full-stage" data-hero-fade>
         <div class="canvas-plate swiss-plate">
           <span class="fid fid--tl" aria-hidden="true">+</span>
@@ -150,18 +146,18 @@
           <div class="plate-head">
             <div class="plate-title-group">
               <span class="plate-dot" aria-hidden="true"></span>
-              <span class="plate-title label">LIVE RUNTIME SPECIFICATION // INTERACTIVE WALKTHROUGH</span>
+              <span class="plate-title label">LIVE RUNTIME SIMULATOR</span>
             </div>
             <div class="mode-pills" role="group" aria-label="Switch system walkthrough">
-              <button type="button" class="mode-btn active" data-mode="firewall">01 · Agent Firewall</button>
-              <button type="button" class="mode-btn" data-mode="worktree">02 · A/B Skill Test</button>
-              <button type="button" class="mode-btn" data-mode="ranker">03 · 79M Search ML</button>
-              <button type="button" id="inject-attack-btn" class="mode-btn mode-btn--attack" title="Send a test .env leak attempt through the firewall">⚡ Test Secret Leak</button>
+              <button type="button" class="mode-btn active" data-mode="firewall">01 · Firewall</button>
+              <button type="button" class="mode-btn" data-mode="worktree">02 · A/B Evals</button>
+              <button type="button" class="mode-btn" data-mode="ranker">03 · 79M Ranker</button>
+              <button type="button" id="inject-attack-btn" class="mode-btn mode-btn--attack">⚡ Test Leak</button>
             </div>
           </div>
 
           <p id="sim-guide" class="sim-guide">
-            <strong>agentwall:</strong> Filters every AI agent command in <strong>0.06 ms</strong> — letting safe calls pass, masking exposed API keys, and stopping <code class="num">.env</code> leaks before they leave your machine.
+            <strong>agentwall:</strong> Blocks <code class="num">.env</code> leaks &amp; masks API keys in <strong>0.06 ms</strong>.
           </p>
 
           <div class="canvas-wrap">
@@ -171,120 +167,70 @@
           <div class="plate-foot">
             <div>
               <span class="foot-kicker label">LATENCY</span>
-              <span id="hud-m1" class="num foot-val">0.06 ms per call</span>
+              <span id="hud-m1" class="num foot-val">0.06 ms / call</span>
             </div>
             <div>
-              <span class="foot-kicker label">VERIFICATION</span>
-              <span id="hud-m2" class="num foot-val">104 / 104 tests passed</span>
+              <span class="foot-kicker label">VERIFIED</span>
+              <span id="hud-m2" class="num foot-val">104 / 104 tests</span>
             </div>
             <div>
-              <span class="foot-kicker label">RUNTIME STATE</span>
-              <span id="hud-state" class="foot-val foot-status">● Active protection</span>
+              <span class="foot-kicker label">STATUS</span>
+              <span id="hud-state" class="foot-val foot-status">● Active</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 01 // THESIS & MONUMENTAL METRICS ==================== -->
-    <section id="thesis" class="chapter" data-bg="dark">
-      <div class="grid-12">
-        <div class="col-label label">
-          <span style="opacity:0.45;">01</span> — Approach
-        </div>
-        <div class="col-main">
-          <p class="thesis-text">
-            <span class="thesis-word lit">Map</span>
-            <span class="thesis-word lit">the</span>
-            <span class="thesis-word lit">workflow.</span>
-            <span class="thesis-word">Guard</span>
-            <span class="thesis-word">the</span>
-            <span class="thesis-word">runtime.</span>
-            <span class="thesis-word">Prove</span>
-            <span class="thesis-word">lift</span>
-            <span class="thesis-word">in</span>
-            <span class="thesis-word">clean</span>
-            <span class="thesis-word">git</span>
-            <span class="thesis-word">worktrees</span>
-            <span class="thesis-word">—</span>
-            <span class="thesis-word">before</span>
-            <span class="thesis-word">it</span>
-            <span class="thesis-word">ships</span>
-            <span class="thesis-word">to</span>
-            <span class="thesis-word serif" style="color:var(--accent);">production.</span>
-          </p>
-
-          <div class="counters-grid">
-            <div>
-              <div class="label" style="opacity:0.6;">Precision@50 (~79M Rows)</div>
-              <div class="counter-num num" data-count="0.74" data-decimals="2" data-suffix=" (3×)">0.74 (3×)</div>
-            </div>
-            <div>
-              <div class="label" style="opacity:0.6;">PreToolUse Firewall</div>
-              <div class="counter-num num" data-count="0.06" data-decimals="2" data-suffix=" ms">0.06 ms</div>
-            </div>
-            <div>
-              <div class="label" style="opacity:0.6;">Zero-Dep npm &amp; MCP CLIs</div>
-              <div class="counter-num num" data-count="5" data-decimals="0" data-suffix=" OSS">5 OSS</div>
-            </div>
-            <div>
-              <div class="label" style="opacity:0.6;">Anthropic Academy</div>
-              <div class="counter-num num" data-count="18" data-decimals="0" data-suffix="/18">18/18</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 02 // INTERACTIVE SYSTEMS ARCHIVE (RAVEN OBSIDIAN CHAPTER) ==================== -->
+    <!-- ==================== 01 // ESSENCE-FIRST SYSTEMS LEDGER (CLICK ANY ROW FOR FULL SPEC) ==================== -->
     <section id="systems" class="chapter chapter-elev" data-bg="dark">
       <div class="archive-bar">
         <div>
-          <div class="label" style="margin-bottom:10px;"><span style="opacity:0.45;">02</span> — Selected Systems (Click any row to inspect)</div>
-          <h2 class="h2">Production Agents &amp; <span class="serif" style="color:var(--accent);">ML Pipelines.</span></h2>
+          <div class="label" style="margin-bottom:8px;"><span style="opacity:0.45;">01</span> — Selected Systems (Click row for full spec)</div>
+          <h2 class="h2">Production Agents &amp; <span class="serif" style="color:var(--accent);">ML.</span></h2>
         </div>
 
         <div class="filter-tabs" role="group" aria-label="Filter engineering systems">
           <button type="button" class="filter-tab active" data-filter="all">All (12)</button>
-          <button type="button" class="filter-tab" data-filter="agents">Agent &amp; MCP Infra (06)</button>
-          <button type="button" class="filter-tab" data-filter="mlops">Search, ML &amp; Systems (06)</button>
+          <button type="button" class="filter-tab" data-filter="agents">Agents &amp; MCP (06)</button>
+          <button type="button" class="filter-tab" data-filter="mlops">Search &amp; ML (06)</button>
         </div>
       </div>
 
       <div class="archive-list">
-        <!-- 01 AGENTWALL (PRE-OPENED FOR IMMEDIATE PROOF) -->
-        <article class="proj-item is-open" data-group="agents" data-shot="assets/agentwall-sol.jpg" data-cap="agentwall · 0.06 ms hook & MCP firewall">
-          <button type="button" class="proj-trigger" aria-expanded="true">
+        <!-- 01 AGENTWALL -->
+        <article class="proj-item" data-group="agents" data-shot="assets/agentwall-sol.jpg" data-cap="agentwall · 0.06 ms MCP firewall">
+          <button type="button" class="proj-trigger" aria-expanded="false">
             <span class="proj-idx label">01</span>
             <span>
               <span class="proj-name">agentwall</span>
-              <span class="proj-one">Sub-millisecond runtime firewall for AI coding agents &amp; stdio MCP</span>
+              <span class="proj-one">Agent &amp; stdio MCP runtime firewall</span>
             </span>
             <span class="proj-cat label">npm · Security</span>
             <span class="proj-metric num">0.06 ms</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/agentwall-sol.jpg" alt="agentwall enforcement telemetry" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
                   Intercepts Claude Code PreToolUse/PostToolUse hooks and wraps JSON-RPC stdio MCP servers—blocking <code class="num">.env</code> / <code class="num">~/.ssh</code> exfiltration and redacting leaked API keys before execution.
                 </p>
                 <dl class="spec-kv">
-                  <div><dt>Latency</dt><dd class="num">~0.06 ms · 0 runtime deps</dd></div>
-                  <div><dt>Test Suite</dt><dd class="num">104 passing (Win / Mac / Linux)</dd></div>
-                  <div><dt>Planes</dt><dd>PreToolUse · PostToolUse · MCP Proxy</dd></div>
-                  <div><dt>Static Audit</dt><dd>Scans SKILL.md prompt injection</dd></div>
+                  <div><dt>Latency</dt><dd class="num">~0.06 ms · 0 deps</dd></div>
+                  <div><dt>Test Suite</dt><dd class="num">104 passing (Win/Mac/Linux)</dd></div>
+                  <div><dt>Planes</dt><dd>PreToolUse · PostToolUse · MCP</dd></div>
+                  <div><dt>Static Audit</dt><dd>SKILL.md prompt injection scan</dd></div>
                 </dl>
                 <div class="cmd-strip">
-                  <span>$ npx -y agentwall-cli install &amp;&amp; npx -y agentwall-cli scan</span>
+                  <span>$ npx -y agentwall-cli install</span>
                   <button type="button" class="cmd-copy" data-copy="npx -y agentwall-cli install">Copy</button>
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                   <a class="btn-solid btn-compact" href="https://kimsang-agent-suite.vercel.app/#agentwall" target="_blank" rel="noopener">Live Simulator ↗</a>
                   <a class="btn-hairline btn-compact" href="https://github.com/kim40404/agentwall" target="_blank" rel="noopener">GitHub ↗</a>
-                  <a class="btn-hairline btn-compact" href="https://www.npmjs.com/package/agentwall-cli" target="_blank" rel="noopener">npm v0.1.3 ↗</a>
+                  <a class="btn-hairline btn-compact" href="https://www.npmjs.com/package/agentwall-cli" target="_blank" rel="noopener">npm ↗</a>
                 </div>
               </div>
             </div>
@@ -297,31 +243,31 @@
             <span class="proj-idx label">02</span>
             <span>
               <span class="proj-name">prove-it</span>
-              <span class="proj-one">Ephemeral git-worktree A/B harness with held-out test diffs</span>
+              <span class="proj-one">Git-worktree A/B skill benchmark</span>
             </span>
             <span class="proj-cat label">npm · Evals</span>
             <span class="proj-metric num">+38 pts</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/prove-it-sol.jpg" alt="prove-it confidence intervals" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
                   Mines real bugfix commits from git history (<code class="num">--from-git</code>), locks test diffs out of agent reach in clean git worktrees, and computes Wilson &amp; 95% bootstrap confidence intervals.
                 </p>
                 <dl class="spec-kv">
-                  <div><dt>Measured Lift</dt><dd class="num">+38 pts pass rate · −50% cost</dd></div>
+                  <div><dt>Measured Lift</dt><dd class="num">+38 pts pass · −50% cost</dd></div>
                   <div><dt>Isolation</dt><dd>Disposable git worktrees</dd></div>
                   <div><dt>Statistics</dt><dd>Wilson + 95% Bootstrap CIs</dd></div>
                   <div><dt>Verdicts</dt><dd>PROVEN · MIXED · HURTS</dd></div>
                 </dl>
                 <div class="cmd-strip">
-                  <span>$ npx -y prove-it-cli init --from-git 5 --verify "npm test"</span>
-                  <button type="button" class="cmd-copy" data-copy='npx -y prove-it-cli init --from-git 5 --verify "npm test"'>Copy</button>
+                  <span>$ npx -y prove-it-cli init --from-git 5</span>
+                  <button type="button" class="cmd-copy" data-copy="npx -y prove-it-cli init --from-git 5">Copy</button>
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-solid btn-compact" href="https://kimsang-agent-suite.vercel.app/demos/prove-it-report.html" target="_blank" rel="noopener">Interactive CI Report ↗</a>
+                  <a class="btn-solid btn-compact" href="https://kimsang-agent-suite.vercel.app/demos/prove-it-report.html" target="_blank" rel="noopener">Live CI Report ↗</a>
                   <a class="btn-hairline btn-compact" href="https://github.com/kim40404/prove-it" target="_blank" rel="noopener">GitHub ↗</a>
                 </div>
               </div>
@@ -335,28 +281,28 @@
             <span class="proj-idx label">03</span>
             <span>
               <span class="proj-name">api-anything</span>
-              <span class="proj-one">60s browser HAR compiler to 0-dep TS/Python SDKs &amp; write-safe MCP</span>
+              <span class="proj-one">HAR-to-SDK &amp; safe MCP compiler</span>
             </span>
             <span class="proj-cat label">npm · Compiler</span>
             <span class="proj-metric num">9 ms</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/api-anything-sol.jpg" alt="api-anything compiler pipeline" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
                   Collapses dynamic REST/GraphQL traces into parameterized schemas, strips 100% of Bearer/Cookie tokens on disk, and emits a 12-file SDK + MCP bundle replaying in 9 ms (down from 10.4s browser boot).
                 </p>
                 <dl class="spec-kv">
-                  <div><dt>Wire Replay</dt><dd class="num">~9 ms vs 10,420 ms headless</dd></div>
-                  <div><dt>Emitted Bundle</dt><dd>TS ESM · Python 3.9+ · OpenAPI 3.1</dd></div>
-                  <div><dt>Secret Hygiene</dt><dd class="num">0 tokens persisted on disk</dd></div>
+                  <div><dt>Wire Replay</dt><dd class="num">~9 ms vs 10,420 ms browser</dd></div>
+                  <div><dt>Bundle</dt><dd>TS ESM · Python · OpenAPI 3.1</dd></div>
+                  <div><dt>Hygiene</dt><dd class="num">0 tokens persisted on disk</dd></div>
                   <div><dt>MCP Safety</dt><dd>Write mutations env-gated</dd></div>
                 </dl>
                 <div class="cmd-strip">
-                  <span>$ npx -y api-anything-cli compile session.har --out ./sdk</span>
-                  <button type="button" class="cmd-copy" data-copy="npx -y api-anything-cli compile session.har --out ./sdk">Copy</button>
+                  <span>$ npx -y api-anything-cli compile session.har</span>
+                  <button type="button" class="cmd-copy" data-copy="npx -y api-anything-cli compile session.har">Copy</button>
                 </div>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                   <a class="btn-solid btn-compact" href="https://kimsang-agent-suite.vercel.app/#api-anything" target="_blank" rel="noopener">Codegen Explorer ↗</a>
@@ -373,24 +319,24 @@
             <span class="proj-idx label">04</span>
             <span>
               <span class="proj-name">qa-anything</span>
-              <span class="proj-one">Adversarial form fuzzer, DOM XSS canary &amp; Playwright test synthesizer</span>
+              <span class="proj-one">DOM XSS fuzzer &amp; Playwright codegen</span>
             </span>
             <span class="proj-cat label">npm · QA Agent</span>
             <span class="proj-metric num">Spec.ts</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/qa-anything-sol.jpg" alt="qa-anything synthesized Playwright tests" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  Crawls reachable routes, bypasses HTML5 validation to fuzz forms with live DOM XSS canaries (0 regex false positives), checks 390px overflow, and writes failing <code class="num">qa-anything.spec.ts</code> tests.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  Crawls reachable routes, fuzzes forms with live DOM XSS canaries (0 regex false positives), checks 390px overflow, and synthesizes reproducible <code class="num">qa-anything.spec.ts</code> tests.
                 </p>
                 <dl class="spec-kv">
-                  <div><dt>XSS Precision</dt><dd>Live DOM canary (0 false pos)</dd></div>
-                  <div><dt>CI Artifacts</dt><dd>Playwright spec · SARIF 2.1.0 · JUnit</dd></div>
-                  <div><dt>Layout Gate</dt><dd>1280px &amp; 390px overflow + WCAG</dd></div>
-                  <div><dt>Safety Lock</dt><dd>Remote URLs force read-only</dd></div>
+                  <div><dt>XSS Canary</dt><dd>Live DOM execution (0 FP)</dd></div>
+                  <div><dt>Artifacts</dt><dd>Playwright · SARIF 2.1.0 · JUnit</dd></div>
+                  <div><dt>Layout Gate</dt><dd>1280px &amp; 390px + WCAG</dd></div>
+                  <div><dt>Safety Lock</dt><dd>Remote URLs read-only</dd></div>
                 </dl>
                 <div class="cmd-strip">
                   <span>$ npx -y qa-anything http://localhost:3000 --synthesize</span>
@@ -410,22 +356,22 @@
           <button type="button" class="proj-trigger" aria-expanded="false">
             <span class="proj-idx label">05</span>
             <span>
-              <span class="proj-name">FlyRank Search Ranking ML</span>
-              <span class="proj-one">Out-of-core DuckDB refresh ranking across ~79M Google Search rows</span>
+              <span class="proj-name">FlyRank Search ML</span>
+              <span class="proj-one">~79M-row DuckDB out-of-core ranker</span>
             </span>
-            <span class="proj-cat label">DuckDB · Search ML</span>
+            <span class="proj-cat label">DuckDB · ML</span>
             <span class="proj-metric num">0.24→0.74</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/huggingface-800.webp" alt="FlyRank search ranking pipeline" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  Engineered during my FlyRank AI ML Internship: strict client-holdout validation preventing cross-tenant leakage, lifting Precision@50 by ~3× over heuristic rules while querying ~79M rows directly via DuckDB.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  Engineered at FlyRank AI: strict client-holdout validation preventing cross-tenant leakage, lifting Precision@50 by ~3× over heuristic rules across ~79M Google Search rows in DuckDB.
                 </p>
                 <dl class="spec-kv">
-                  <div><dt>Precision@50</dt><dd class="num">0.24 baseline → 0.74 learned</dd></div>
+                  <div><dt>Precision@50</dt><dd class="num">0.24 → 0.74 (~3× lift)</dd></div>
                   <div><dt>Dataset Scale</dt><dd class="num">~79M rows · 44 features</dd></div>
                   <div><dt>Validation</dt><dd>Strict client-holdout split</dd></div>
                   <div><dt>LLM Ops</dt><dd>−80% report drafting time</dd></div>
@@ -444,22 +390,22 @@
             <span class="proj-idx label">06</span>
             <span>
               <span class="proj-name">CiteReady</span>
-              <span class="proj-one">Dual-tier FastAPI + Llama 3.1 auditor scoring AI search citation readiness</span>
+              <span class="proj-one">FastAPI + Llama 3.1 GEO scorer</span>
             </span>
             <span class="proj-cat label">FastAPI · LiteLLM</span>
             <span class="proj-metric num">$0 / run</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/citeready-live-800.webp" alt="CiteReady live dashboard" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  Combines deterministic HTML/JSON-LD extraction with local Llama 3.1 semantic scoring (Authority, Fact Density, Clarity) wrapped in LiteLLM + Tenacity retries with graceful baseline fallback.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  Combines deterministic HTML/JSON-LD extraction with local Llama 3.1 semantic scoring wrapped in LiteLLM + Tenacity retries with graceful baseline fallback.
                 </p>
                 <dl class="spec-kv">
                   <div><dt>Inference Spend</dt><dd class="num">$0 local Ollama + cloud proxy</dd></div>
-                  <div><dt>Resilience</dt><dd>LiteLLM + Tenacity graceful degrade</dd></div>
+                  <div><dt>Resilience</dt><dd>LiteLLM + Tenacity fallback</dd></div>
                   <div><dt>Backend</dt><dd>FastAPI · SQLAlchemy · Cloud Run</dd></div>
                   <div><dt>Frontend</dt><dd>Next.js 15 · Recharts · Vercel</dd></div>
                 </dl>
@@ -472,30 +418,28 @@
           </div>
         </article>
 
-        <!-- 07 TELCO CHURN MLOPS -->
-        <article class="proj-item" data-group="mlops" data-shot="assets/churn-dashboard-800.webp" data-cap="Telco Churn MLOps · XGBoost + SHAP + Grafana">
+        <!-- 07..12 EXTRA ARCHIVE SYSTEMS (COLLAPSED BEHIND "SHOW ALL 12 SYSTEMS" MENU BY DEFAULT) -->
+        <article class="proj-item is-extra-hidden" data-extra="1" data-group="mlops" data-shot="assets/churn-dashboard-800.webp" data-cap="Telco Churn MLOps · XGBoost + SHAP + Grafana">
           <button type="button" class="proj-trigger" aria-expanded="false">
             <span class="proj-idx label">07</span>
             <span>
-              <span class="proj-name">Telco Churn &amp; LTV MLOps</span>
-              <span class="proj-one">Containerized XGBoost + CoxPH survival pipeline with SHAP &amp; Grafana drift</span>
+              <span class="proj-name">Telco Churn MLOps</span>
+              <span class="proj-one">XGBoost + CoxPH + SHAP + Grafana</span>
             </span>
             <span class="proj-cat label">Docker · MLflow</span>
             <span class="proj-metric num">7,043</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/churn-dashboard-800.webp" alt="Telco Churn MLOps dashboard" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  Pairs SMOTE-balanced XGBoost churn probability with Cox proportional-hazards tenure survival to rank revenue-at-risk—tracked in MLflow, served via Docker Compose, and scraped by Prometheus/Grafana.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  Pairs SMOTE-balanced XGBoost churn probability with Cox proportional-hazards tenure survival—tracked in MLflow, served via Docker Compose, and monitored by Prometheus/Grafana.
                 </p>
                 <dl class="spec-kv">
                   <div><dt>Models</dt><dd>XGBoost + CoxPHFitter + SMOTE</dd></div>
-                  <div><dt>Explainability</dt><dd>Per-customer SHAP impact drivers</dd></div>
-                  <div><dt>Observability</dt><dd>MLflow · Prometheus · Grafana</dd></div>
-                  <div><dt>CI Gate</dt><dd>GitHub Actions · Pytest + Flake8</dd></div>
+                  <div><dt>Observability</dt><dd>SHAP · MLflow · Grafana</dd></div>
                 </dl>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                   <a class="btn-solid btn-compact" href="https://github.com/kim40404/mlops-churn-dicoding" target="_blank" rel="noopener">GitHub Repo ↗</a>
@@ -505,30 +449,25 @@
           </div>
         </article>
 
-        <!-- 08 LOLOSPCPM + REMAKE-ANYTHING -->
-        <article class="proj-item" data-group="agents" data-shot="assets/remake-anything-sol.jpg" data-cap="remake-anything · 6-axis signal compiler (91/100)">
+        <article class="proj-item is-extra-hidden" data-extra="1" data-group="agents" data-shot="assets/remake-anything-sol.jpg" data-cap="remake-anything · 6-axis signal compiler (91/100)">
           <button type="button" class="proj-trigger" aria-expanded="false">
             <span class="proj-idx label">08</span>
             <span>
               <span class="proj-name">remake-anything</span>
-              <span class="proj-one">Deterministic FFmpeg + CIELAB ΔE + 8kHz signal-to-TSX compiler</span>
+              <span class="proj-one">FFmpeg + CIELAB ΔE to TSX compiler</span>
             </span>
             <span class="proj-cat label">npm · Signal AI</span>
             <span class="proj-metric num">91 / 100</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/remake-anything-sol.jpg" alt="remake-anything 6-axis convergence" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  Replaces blind multimodal prompting with FFmpeg cut detection, k-means++ CIELAB L*a*b* clustering, and 8kHz RMS beat extraction—grading emitted TypeScript compositions across 6 perceptual SSIM axes.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  FFmpeg scene cut detection, k-means++ CIELAB L*a*b* clustering, and 8kHz RMS beat extraction graded across 6 perceptual SSIM axes.
                 </p>
-                <dl class="spec-kv">
-                  <div><dt>Convergence</dt><dd class="num">91 / 100 across 6 SSIM/ΔE axes</dd></div>
-                  <div><dt>Dependencies</dt><dd class="num">0 npm deps + local FFmpeg</dd></div>
-                </dl>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
                   <a class="btn-solid btn-compact" href="https://kimsang-agent-suite.vercel.app/demos/remake-score.html" target="_blank" rel="noopener">6-Axis Score Diff ↗</a>
                   <a class="btn-hairline btn-compact" href="https://github.com/kim40404/remake-anything" target="_blank" rel="noopener">GitHub ↗</a>
                 </div>
@@ -537,91 +476,78 @@
           </div>
         </article>
 
-        <!-- 09 LOLOSPCPM & BILINGUAL AGENTIC DATA -->
-        <article class="proj-item" data-group="mlops" data-shot="assets/lolos-pcpm-800.webp" data-cap="LolosPCPM & 2.1K+ HF Bilingual Agentic Dataset">
+        <article class="proj-item is-extra-hidden" data-extra="1" data-group="mlops" data-shot="assets/lolos-pcpm-800.webp" data-cap="LolosPCPM & 2.1K+ HF Bilingual Agentic Dataset">
           <button type="button" class="proj-trigger" aria-expanded="false">
             <span class="proj-idx label">09</span>
             <span>
-              <span class="proj-name">LolosPCPM &amp; ID–EN Agentic Dataset</span>
-              <span class="proj-one">4-subsystem AI simulator w/ DB token quotas + 2,100+ DL Polars dataset</span>
+              <span class="proj-name">LolosPCPM &amp; ID–EN Dataset</span>
+              <span class="proj-one">DB token-gated AI app + 2.1K HF dataset</span>
             </span>
             <span class="proj-cat label">Supabase · Polars</span>
             <span class="proj-metric num">2.1K+ DL</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/lolos-pcpm-800.webp" alt="LolosPCPM AI platform" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  Multi-agent macroeconomic policy &amp; interview simulator enforcing per-user daily LLM token budgets in PostgreSQL/Prisma, paired with our 1,182-pair Polars-validated Indonesian–English agentic dataset on Hugging Face.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  Multi-agent simulator enforcing daily PostgreSQL/Prisma token quotas (120+ users in &lt;24h at $0 budget), paired with our 1,182-pair Polars-validated Indonesian–English agentic dataset on Hugging Face.
                 </p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
                   <a class="btn-solid btn-compact" href="https://lolos-pcpm-ai.vercel.app" target="_blank" rel="noopener">LolosPCPM Live ↗</a>
-                  <a class="btn-hairline btn-compact" href="https://huggingface.co/datasets/Kimsang766/agentic-ai-instructions-id-en-cleaned" target="_blank" rel="noopener">HF Dataset (2.1K+ DL) ↗</a>
+                  <a class="btn-hairline btn-compact" href="https://huggingface.co/datasets/Kimsang766/agentic-ai-instructions-id-en-cleaned" target="_blank" rel="noopener">HF Dataset ↗</a>
                 </div>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- 10 JOB APPLICATION AI AGENT -->
-        <article class="proj-item" data-group="agents" data-shot="assets/agentwall-sol.jpg" data-cap="Job Application AI Agent · 694 Scraped → ≥80% Match Gate at $0">
+        <article class="proj-item is-extra-hidden" data-extra="1" data-group="agents" data-shot="assets/agentwall-sol.jpg" data-cap="Job Application AI Agent · 694 Scraped → ≥80% Match Gate">
           <button type="button" class="proj-trigger" aria-expanded="false">
             <span class="proj-idx label">10</span>
             <span>
               <span class="proj-name">Job Application AI Agent</span>
-              <span class="proj-one">Autonomous 07:45 Playwright scraper + Groq LLM CV-alignment gate (≥80%)</span>
+              <span class="proj-one">Playwright scraper + Groq ≥80% CV gate</span>
             </span>
             <span class="proj-cat label">Playwright · Groq</span>
             <span class="proj-metric num">$0 · 694</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/agentwall-sol.jpg" alt="Job Application AI Agent pipeline" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  Scheduled daily on GitHub Actions: scrapes multi-portal listings via Playwright, scores semantic CV fit with Groq LLMs, actions only roles scoring ≥80% (694 listings → 22 top actions in &lt;2 days at $0 cost), and streams telemetry to a personal mobile dashboard.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  Daily GitHub Actions Playwright scraper scoring CV fit via Groq LLMs (694 listings → 22 ≥80% matches in 48h at $0 runtime cost) with mobile telemetry.
                 </p>
-                <dl class="spec-kv">
-                  <div><dt>Throughput</dt><dd class="num">694 roles scored in 48h</dd></div>
-                  <div><dt>Precision Gate</dt><dd class="num">≥80% CV match threshold</dd></div>
-                  <div><dt>Runtime Cost</dt><dd class="num">$0 / Rp 0 (GH Actions + Groq)</dd></div>
-                  <div><dt>Monitoring</dt><dd>Mobile web telemetry dashboard</dd></div>
-                </dl>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-solid btn-compact" href="https://www.linkedin.com/feed/update/urn:li:activity:7514296434008080384/" target="_blank" rel="noopener">Architecture Infographic Post ↗</a>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                  <a class="btn-solid btn-compact" href="https://www.linkedin.com/feed/update/urn:li:activity:7514296434008080384/" target="_blank" rel="noopener">Architecture Post ↗</a>
                 </div>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- 11 EPL PASSING NETWORKS WITH CONDITIONAL GANS -->
-        <article class="proj-item" data-group="mlops" data-shot="assets/churn-dashboard-800.webp" data-cap="EPL Tactical Passing Networks · PyTorch Conditional GANs + D3.js">
+        <article class="proj-item is-extra-hidden" data-extra="1" data-group="mlops" data-shot="assets/churn-dashboard-800.webp" data-cap="EPL Tactical Passing Networks · PyTorch Conditional GANs">
           <button type="button" class="proj-trigger" aria-expanded="false">
             <span class="proj-idx label">11</span>
             <span>
               <span class="proj-name">EPL Passing Conditional GAN</span>
-              <span class="proj-one">PyTorch Conditional GAN synthesizing Premier League tactical passing graphs + D3.js UI</span>
+              <span class="proj-one">PyTorch CGAN tactical graphs + D3.js</span>
             </span>
             <span class="proj-cat label">PyTorch · D3.js</span>
             <span class="proj-metric num">CGAN</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/churn-dashboard-800.webp" alt="EPL Conditional GAN tactical pitch dashboard" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  Processed large Premier League player-tracking datasets in PyTorch using Conditional GANs to generate synthetic passing networks, paired with an interactive React/D3.js &amp; Streamlit pitch explorer presented to local football clubs.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  PyTorch Conditional GAN synthesizing Premier League passing networks paired with an interactive React/D3.js &amp; Streamlit pitch explorer presented to football clubs.
                 </p>
-                <dl class="spec-kv">
-                  <div><dt>Deep Learning</dt><dd>PyTorch Conditional GANs</dd></div>
-                  <div><dt>Interactive Viz</dt><dd>React · D3.js · Streamlit Pitch</dd></div>
-                </dl>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
                   <a class="btn-solid btn-compact" href="https://siahaanplaymaker.streamlit.app/" target="_blank" rel="noopener">Live CGAN App ↗</a>
                 </div>
               </div>
@@ -629,51 +555,52 @@
           </div>
         </article>
 
-        <!-- 12 BEEMY IOT K-NN & PLAYER CLUSTERING ML -->
-        <article class="proj-item" data-group="mlops" data-shot="assets/growmate-800.webp" data-cap="BeeMy ESP32 IoT K-NN (92%) & K-Means/DBSCAN Analytics">
+        <article class="proj-item is-extra-hidden" data-extra="1" data-group="mlops" data-shot="assets/growmate-800.webp" data-cap="BeeMy ESP32 IoT K-NN (92%) & DBSCAN Analytics">
           <button type="button" class="proj-trigger" aria-expanded="false">
             <span class="proj-idx label">12</span>
             <span>
-              <span class="proj-name">BeeMy Edge IoT &amp; Clustering ML</span>
-              <span class="proj-one">ESP32 + Firebase real-time K-NN classifier (92% acc) &amp; 245-player DBSCAN analytics</span>
+              <span class="proj-name">BeeMy Edge IoT &amp; DBSCAN ML</span>
+              <span class="proj-one">ESP32 K-NN (92% acc) &amp; clustering</span>
             </span>
             <span class="proj-cat label">ESP32 · Scikit</span>
             <span class="proj-metric num">92% Acc</span>
-            <span class="proj-plus">+</span>
+            <span class="proj-detail-pill label">Detail +</span>
           </button>
           <div class="proj-drawer">
             <div class="drawer-grid">
               <img class="drawer-shot" src="assets/growmate-800.webp" alt="BeeMy IoT and ML analytics dashboards" />
               <div>
-                <p style="font-size:0.95rem;color:var(--muted);max-width:60ch;">
-                  End-to-end ESP32 sensor + Firebase + React monitoring system running a 92%-accurate K-NN honey-quality classifier with SMS/email alerts, alongside a 245+ player K-Means &amp; DBSCAN clustering analytics platform on Streamlit Cloud.
+                <p style="font-size:0.92rem;color:var(--muted);max-width:58ch;">
+                  ESP32 sensor + Firebase + React monitoring running a 92%-accurate K-NN classifier alongside a 245+ player K-Means &amp; DBSCAN analytics app.
                 </p>
-                <dl class="spec-kv">
-                  <div><dt>Edge ML</dt><dd class="num">92% K-NN · ESP32 + Firebase</dd></div>
-                  <div><dt>Clustering</dt><dd class="num">K-Means + DBSCAN (245+ profiles)</dd></div>
-                </dl>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                  <a class="btn-solid btn-compact" href="https://beemy-fe0b9.web.app/" target="_blank" rel="noopener">BeeMy Live Dashboard ↗</a>
-                  <a class="btn-hairline btn-compact" href="https://growmate-app.vercel.app/" target="_blank" rel="noopener">GrowMate Web App ↗</a>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                  <a class="btn-solid btn-compact" href="https://beemy-fe0b9.web.app/" target="_blank" rel="noopener">BeeMy Live ↗</a>
+                  <a class="btn-hairline btn-compact" href="https://growmate-app.vercel.app/" target="_blank" rel="noopener">GrowMate ↗</a>
                 </div>
               </div>
             </div>
           </div>
         </article>
       </div>
+
+      <div class="more-systems-wrap">
+        <button type="button" id="toggle-more-systems" class="swiss-expand-btn label" aria-expanded="false">
+          <span>+ VIEW ALL 12 SYSTEMS (06 MORE ARCHIVED)</span>
+          <span class="num">07 — 12</span>
+        </button>
+      </div>
     </section>
 
-    <!-- ==================== 03 // ARCHITECTURE & TRACK RECORD (DARK CHAPTER) ==================== -->
+    <!-- ==================== 02 // 3-GATE SCHEMATICS + ON-DEMAND BENCHMARK DRAWER ==================== -->
     <section id="architecture" class="chapter" data-bg="dark">
-      <div class="label" style="margin-bottom:14px;"><span style="opacity:0.45;">03</span> — Architecture &amp; Track Record</div>
-      <h2 class="h2" style="margin-bottom:40px;">Three gates every system <span class="serif" style="color:var(--accent);">passes.</span></h2>
+      <div class="label" style="margin-bottom:10px;"><span style="opacity:0.45;">02</span> — Architecture</div>
+      <h2 class="h2" style="margin-bottom:28px;">Three gates every system <span class="serif" style="color:var(--accent);">passes.</span></h2>
 
       <div class="pillars-3">
         <div class="pillar">
           <div>
-            <span class="label" style="color:var(--accent);">01 // INTERCEPT</span>
-            <h3 style="font-size:1.45rem;margin:10px 0 8px;">Deterministic Guardrails</h3>
-            <p style="font-size:0.9rem;color:var(--muted);">Fail-closed PreToolUse hooks, secret redaction, and per-user DB token quotas.</p>
+            <span class="label" style="color:var(--accent-2);">01 // INTERCEPT</span>
+            <h3 style="font-size:1.3rem;margin:8px 0 0;">Deterministic Guardrails</h3>
           </div>
           <svg viewBox="0 0 260 80" fill="none" aria-hidden="true">
             <line x1="10" y1="40" x2="250" y2="40" stroke="rgba(245,245,247,0.28)" stroke-dasharray="4 4" />
@@ -682,13 +609,16 @@
             <circle cx="214" cy="40" r="5" fill="#34D399" />
             <text x="103" y="44" fill="#F5F5F7" font-family="IBM Plex Mono" font-size="10">0.06 MS</text>
           </svg>
+          <details class="mini-fold">
+            <summary class="label">Spec Detail +</summary>
+            <p>Fail-closed PreToolUse hooks, stdio MCP secret redaction, and PostgreSQL per-user token quotas.</p>
+          </details>
         </div>
 
         <div class="pillar">
           <div>
-            <span class="label" style="color:var(--accent);">02 // BENCHMARK</span>
-            <h3 style="font-size:1.45rem;margin:10px 0 8px;">Held-Out Verification</h3>
-            <p style="font-size:0.9rem;color:var(--muted);">Client-holdout splits on 79M rows and ephemeral git-worktree bootstrap CIs.</p>
+            <span class="label" style="color:var(--accent-2);">02 // BENCHMARK</span>
+            <h3 style="font-size:1.3rem;margin:8px 0 0;">Held-Out Verification</h3>
           </div>
           <svg viewBox="0 0 260 80" fill="none" aria-hidden="true">
             <rect x="24" y="22" width="64" height="14" fill="rgba(245,245,247,0.24)" />
@@ -696,223 +626,238 @@
             <text x="96" y="33" fill="#A1A1AA" font-family="IBM Plex Mono" font-size="10">0.24</text>
             <text x="218" y="57" fill="#FFFFFF" font-family="IBM Plex Mono" font-size="10">0.74</text>
           </svg>
+          <details class="mini-fold">
+            <summary class="label">Spec Detail +</summary>
+            <p>Strict client-holdout splits on ~79M DuckDB rows and locked-diff git-worktree 95% bootstrap CIs.</p>
+          </details>
         </div>
 
-        <div class="pillar" data-reveal>
+        <div class="pillar">
           <div>
-            <span class="label" style="color:var(--accent);">03 // OBSERVE</span>
-            <h3 style="font-size:1.45rem;margin:10px 0 8px;">Resilient Serving</h3>
-            <p style="font-size:0.9rem;color:var(--muted);">FastAPI, LiteLLM local/cloud fallbacks, SHAP drivers, MLflow &amp; Grafana drift.</p>
+            <span class="label" style="color:var(--accent-2);">03 // OBSERVE</span>
+            <h3 style="font-size:1.3rem;margin:8px 0 0;">Resilient Serving</h3>
           </div>
           <svg viewBox="0 0 260 80" fill="none" aria-hidden="true">
             <polyline points="16,58 64,46 112,50 160,28 208,32 246,18" stroke="#F5F5F7" stroke-width="2.2" fill="none" />
             <circle cx="160" cy="28" r="4" fill="#34D399" />
             <circle cx="246" cy="18" r="4" fill="#FFFFFF" />
           </svg>
+          <details class="mini-fold">
+            <summary class="label">Spec Detail +</summary>
+            <p>FastAPI, LiteLLM local/cloud $0 Ollama fallbacks, per-customer SHAP drivers, MLflow &amp; Grafana drift.</p>
+          </details>
         </div>
       </div>
 
-      <!-- MEASURED PRODUCTION LIFT & STACK MATRIX -->
-      <div class="bench-matrix" data-reveal>
-        <div class="bench-head">
-          <span class="label" style="color:var(--accent);">VERIFIED PRODUCTION DELTAS // BEFORE → AFTER</span>
-          <span class="label" style="opacity:0.55;">HELD-OUT BENCHMARKS &amp; RUNTIME TELEMETRY</span>
-        </div>
+      <!-- COLLAPSIBLE BENCHMARK & STACK SPECIFICATION MENU -->
+      <details class="swiss-fold">
+        <summary class="swiss-fold-summary label">
+          <span>+ BENCHMARKS &amp; TECH STACK SPECIFICATION (4 VERIFIED DELTAS)</span>
+          <span class="fold-pill">OPEN DETAIL +</span>
+        </summary>
+        <div class="bench-matrix" style="margin-top:0;border-top:0;">
+          <div class="bench-rows">
+            <div class="bench-row">
+              <div>
+                <strong>api-anything Wire Replay</strong>
+                <span class="label" style="display:block;opacity:0.55;margin-top:3px;">10,420 ms Browser → 9 ms Wire SDK</span>
+              </div>
+              <div class="bench-bars">
+                <div class="b-bar b-bar--after" style="--w:96%;"><span>1,150× FASTER · 0 SECRETS</span></div>
+              </div>
+              <span class="num bench-badge">9 ms</span>
+            </div>
 
-        <div class="bench-rows">
-          <div class="bench-row">
-            <div>
-              <strong>api-anything Wire Replay</strong>
-              <span class="label" style="display:block;opacity:0.55;margin-top:3px;">10,420 ms Headless Browser → 9 ms Compiled Wire SDK</span>
+            <div class="bench-row">
+              <div>
+                <strong>FlyRank ~79M-Row Search ML</strong>
+                <span class="label" style="display:block;opacity:0.55;margin-top:3px;">0.24 Heuristic → 0.74 DuckDB Ranker</span>
+              </div>
+              <div class="bench-bars">
+                <div class="b-bar b-bar--after" style="--w:84%;"><span>3.08× PRECISION@50</span></div>
+              </div>
+              <span class="num bench-badge">0.74 P@50</span>
             </div>
-            <div class="bench-bars">
-              <div class="b-bar b-bar--after" style="--w:96%;"><span>1,150× FASTER · 0 SECRETS ON DISK</span></div>
+
+            <div class="bench-row">
+              <div>
+                <strong>prove-it Git-Worktree Evals</strong>
+                <span class="label" style="display:block;opacity:0.55;margin-top:3px;">44% Baseline → 82% Worktree Pass</span>
+              </div>
+              <div class="bench-bars">
+                <div class="b-bar b-bar--after" style="--w:82%;"><span>+38 PTS · −50% COST</span></div>
+              </div>
+              <span class="num bench-badge">+38 pts</span>
             </div>
-            <span class="num bench-badge">9 ms</span>
+
+            <div class="bench-row">
+              <div>
+                <strong>agentwall Runtime Firewall</strong>
+                <span class="label" style="display:block;opacity:0.55;margin-top:3px;">Unprotected MCP → Fail-Closed Proxy</span>
+              </div>
+              <div class="bench-bars">
+                <div class="b-bar b-bar--after" style="--w:100%;"><span>104 / 104 TESTS · 0 DEPS</span></div>
+              </div>
+              <span class="num bench-badge">0.06 ms</span>
+            </div>
           </div>
 
-          <div class="bench-row">
-            <div>
-              <strong>FlyRank ~79M-Row Search ML</strong>
-              <span class="label" style="display:block;opacity:0.55;margin-top:3px;">0.24 Heuristic Rules → 0.74 Learned Out-of-Core DuckDB Ranker</span>
-            </div>
-            <div class="bench-bars">
-              <div class="b-bar b-bar--after" style="--w:84%;"><span>3.08× PRECISION@50 · CLIENT HOLDOUT</span></div>
-            </div>
-            <span class="num bench-badge">0.74 P@50</span>
-          </div>
-
-          <div class="bench-row">
-            <div>
-              <strong>prove-it Git-Worktree Evals</strong>
-              <span class="label" style="display:block;opacity:0.55;margin-top:3px;">44% Unverified Baseline → 82% Locked-Diff Worktree Pass Rate</span>
-            </div>
-            <div class="bench-bars">
-              <div class="b-bar b-bar--after" style="--w:82%;"><span>+38 PTS PASS LIFT · −50% TOKEN COST</span></div>
-            </div>
-            <span class="num bench-badge">+38 pts</span>
-          </div>
-
-          <div class="bench-row">
-            <div>
-              <strong>agentwall Runtime Firewall</strong>
-              <span class="label" style="display:block;opacity:0.55;margin-top:3px;">Unprotected Stdio MCP → Fail-Closed PreToolUse + PostToolUse Proxy</span>
-            </div>
-            <div class="bench-bars">
-              <div class="b-bar b-bar--after" style="--w:100%;"><span>104 / 104 CROSS-OS TESTS · 0 RUNTIME DEPS</span></div>
-            </div>
-            <span class="num bench-badge">0.06 ms</span>
-          </div>
-        </div>
-
-        <div class="stack-strip label">
-          <span><b>AGENT &amp; MCP:</b> Claude Code Hooks · JSON-RPC Stdio MCP · TypeScript · Playwright · SARIF 2.1.0</span>
-          <span><b>SEARCH &amp; MLOPS:</b> Python · DuckDB (79M) · Polars · XGBoost · SHAP · MLflow · Docker · Grafana</span>
-          <span><b>LLM SERVING:</b> FastAPI · LiteLLM · Ollama (Llama 3.1) · Next.js 15 · PostgreSQL / Supabase</span>
-        </div>
-      </div>
-
-      <div id="dossier" class="cred-split">
-        <div class="portrait-frame">
-          <img src="assets/portrait-formal-800.webp" alt="Kimsang Silalahi — Applied AI Engineer" />
-          <div class="label" style="margin-top:12px;display:flex;justify-content:space-between;">
-            <span>KIMSANG SILALAHI</span>
-            <span style="color:#6EE7B7;">● OPEN TO WORK</span>
-          </div>
-          <p class="portrait-quote">
-            “The limits of my language mean the limits of my world.” — Building invisible, deterministic AI systems that create measurable real-world lift.
-          </p>
-          <div class="portrait-stats label">
-            <div><span>B.Sc. CS (USU)</span><strong class="num">3.78 Cum Laude</strong></div>
-            <div><span>LinkedIn Network</span><strong class="num">7,077 Followers</strong></div>
-            <div><span>Anthropic Academy</span><strong class="num">18 / 18 Certs</strong></div>
-            <div><span>English (EF SET)</span><strong class="num">C1 (62 / 100)</strong></div>
+          <div class="stack-strip label">
+            <span><b>AGENTS:</b> Claude Hooks · Stdio MCP · TypeScript · Playwright · SARIF</span>
+            <span><b>ML &amp; DATA:</b> Python · DuckDB (79M) · Polars · PyTorch · XGBoost · MLflow</span>
+            <span><b>SERVING:</b> FastAPI · LiteLLM · Ollama · Next.js 15 · PostgreSQL / Docker</span>
           </div>
         </div>
+      </details>
 
-        <div class="dossier-hub">
+      <!-- ==================== 03 // COMPACT EXECUTIVE PROFILE + ON-DEMAND DOSSIER VAULT ==================== -->
+      <div id="dossier" class="exec-dossier-wrap">
+        <div class="exec-bar">
+          <div class="exec-identity">
+            <img class="exec-avatar" src="assets/portrait-formal-800.webp" alt="Kimsang Silalahi" />
+            <div>
+              <div class="label" style="color:var(--accent-2);">03 // VERIFIED ENGINEER PROFILE · OPEN TO WORK</div>
+              <h3 class="exec-name">Kimsang Silalahi</h3>
+              <div class="exec-tags label">
+                <span>B.Sc. CS Cum Laude (3.78)</span>
+                <span>·</span>
+                <span>FlyRank AI</span>
+                <span>·</span>
+                <span>18/18 Anthropic</span>
+                <span>·</span>
+                <span>EN C1 Advanced</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="toggle-dossier-vault" class="btn-solid btn-compact" aria-expanded="false">
+            <span id="dossier-btn-label">+ Open Full Dossier (9 Roles · 18 Certs · 70+ Skills)</span>
+          </button>
+        </div>
+
+        <div id="dossier-vault" class="dossier-hub is-collapsed">
           <div class="dossier-head">
-            <div>
-              <span class="label" style="opacity:0.58;">COMPLETE VERIFIED PROFILE &amp; LINKEDIN DOSSIER</span>
-              <h3 style="font-size:1.45rem;margin-top:4px;">Experience, 18 Certifications, 70+ Skills &amp; Publications</h3>
-            </div>
             <div class="dossier-tabs" role="tablist" aria-label="Engineering profile sections">
-              <button type="button" class="dossier-tab active" data-dossier-tab="history">01 Career &amp; Education (09)</button>
+              <button type="button" class="dossier-tab active" data-dossier-tab="history">01 Career (09)</button>
               <button type="button" class="dossier-tab" data-dossier-tab="certs">02 Certifications (18)</button>
-              <button type="button" class="dossier-tab" data-dossier-tab="skills">03 Technical Skills (70+)</button>
-              <button type="button" class="dossier-tab" data-dossier-tab="docs">04 Articles &amp; Research</button>
+              <button type="button" class="dossier-tab" data-dossier-tab="skills">03 Skills (70+)</button>
+              <button type="button" class="dossier-tab" data-dossier-tab="docs">04 Research &amp; Docs</button>
             </div>
           </div>
 
-          <!-- TAB 01: FULL CAREER, RESEARCH & ACADEMIC HISTORY -->
+          <!-- TAB 01: COMPACT EXPANDABLE CAREER ROLES -->
           <div class="dossier-pane is-active" data-dossier-pane="history">
             <div class="timeline-list">
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Sep 2026 — Present</span><span class="tl-tag">Remote · Founder &amp; OSS</span></div>
-                <div class="tl-body">
-                  <strong>Founder &amp; Open-Source AI Agent Infrastructure Author</strong>
-                  <p>Published 5 zero-dependency npm CLIs &amp; Glama stdio MCP servers (<code class="num">agentwall</code>, <code class="num">prove-it</code>, <code class="num">api-anything</code>, <code class="num">qa-anything</code>, <code class="num">remake-anything</code> · 104 tests), engineered Content OS (10 platforms behind Telegram HITL · ~860K+ views), and built the autonomous 07:45 Playwright + Groq Job Agent (694 roles scored at $0).</p>
-                </div>
-              </div>
+              <details class="role-fold" open>
+                <summary class="role-summary">
+                  <span class="label role-date">Sep 2026 — Now</span>
+                  <strong class="role-title">Founder &amp; OSS AI Agent Author (@fable6_ &amp; GitHub)</strong>
+                  <span class="num role-badge">5 npm/MCP · 104 Tests</span>
+                </summary>
+                <p class="role-detail">Published 5 zero-dependency npm CLIs &amp; Glama stdio MCP servers (<code class="num">agentwall</code>, <code class="num">prove-it</code>, <code class="num">api-anything</code>, <code class="num">qa-anything</code>, <code class="num">remake-anything</code>), engineered Content OS (10 platforms · ~860K+ views), and built the autonomous Playwright + Groq Job Agent (694 roles scored at $0).</p>
+              </details>
 
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Jul — Aug 2026</span><span class="tl-tag">Remote · Internship</span></div>
-                <div class="tl-body">
-                  <strong>AI Engineer Intern — FlyRank AI</strong>
-                  <p>Architected out-of-core DuckDB search refresh ranking over ~79M anonymized Google Search rows with strict client-holdout splits (<code class="num">0.24 → 0.74</code> Precision@50, ~3× lift) and built Claude reporting pipelines (−80% drafting time). <a class="inline-verify" href="https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang" target="_blank" rel="noopener">Verify Credential ↗</a></p>
-                </div>
-              </div>
+              <details class="role-fold">
+                <summary class="role-summary">
+                  <span class="label role-date">Jul — Aug 2026</span>
+                  <strong class="role-title">AI Engineer Intern — FlyRank AI (Remote)</strong>
+                  <span class="num role-badge">0.24 → 0.74 P@50</span>
+                </summary>
+                <p class="role-detail">Architected out-of-core DuckDB search refresh ranking over ~79M Google Search rows with strict client-holdout splits (~3× lift) and built Claude reporting pipelines (−80% drafting time). <a class="inline-verify" href="https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang" target="_blank" rel="noopener">Verify Credential ↗</a></p>
+              </details>
 
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Nov 2025 — Jan 2026</span><span class="tl-tag">Contract · Systems &amp; Lua</span></div>
-                <div class="tl-body">
-                  <strong>Systems &amp; Game Developer — Exstore.id (BEST OUTFITS &amp; GUNUNG GILA)</strong>
-                  <p>Engineered Lua movement physics, progressive obstacle mechanics, reward economies, backend SDK integration, and multi-device server stability across live worlds serving 1,000+ daily active players.</p>
-                </div>
-              </div>
+              <details class="role-fold">
+                <summary class="role-summary">
+                  <span class="label role-date">Nov 2025 — Jan 2026</span>
+                  <strong class="role-title">Systems &amp; Game Developer — Exstore.id (Roblox)</strong>
+                  <span class="num role-badge">1,000+ DAU</span>
+                </summary>
+                <p class="role-detail">Engineered Lua movement physics, progressive obstacle mechanics, reward economies, and multi-device stability across BEST OUTFITS &amp; GUNUNG GILA.</p>
+              </details>
 
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Oct 2025</span><span class="tl-tag">260 Hours · Certified</span></div>
-                <div class="tl-body">
-                  <strong>Certified Web Programmer — Kementerian Ketenagakerjaan RI (KEMNAKER)</strong>
-                  <p>Completed an intensive 260-hour government-certified full-stack SDLC program; designed, validated, and deployed a full CRUD Task Management System (JavaScript, PHP, MySQL, HTML5/CSS3) with official transcript.</p>
-                </div>
-              </div>
+              <details class="role-fold">
+                <summary class="role-summary">
+                  <span class="label role-date">Oct 2025</span>
+                  <strong class="role-title">Certified Web Programmer — KEMNAKER RI</strong>
+                  <span class="num role-badge">260h Gov Cert</span>
+                </summary>
+                <p class="role-detail">Completed intensive 260-hour government-certified full-stack SDLC program; built and deployed a validated CRUD Task Management System (JS, PHP, MySQL).</p>
+              </details>
 
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Feb — Sep 2025</span><span class="tl-tag">ICP HUB Indonesia</span></div>
-                <div class="tl-body">
-                  <strong>Hackathon 16 Frontend Engineer (CareerVerse) &amp; Hackathon 11 Team Leader (Decodream)</strong>
-                  <p>Cut initial load time by 40% on <em>CareerVerse</em> (React, TypeScript, WebSocket real-time matching &amp; GraphQL on DoraHacks); led a 3-engineer team on <em>Decodream</em> writing Motoko smart contracts &amp; AI dream-analysis APIs (100% deadline adherence).</p>
-                </div>
-              </div>
+              <details class="role-fold">
+                <summary class="role-summary">
+                  <span class="label role-date">Feb — Sep 2025</span>
+                  <strong class="role-title">ICP HUB Hackathon Lead (Decodream) &amp; Frontend (CareerVerse)</strong>
+                  <span class="num role-badge">−40% Load Time</span>
+                </summary>
+                <p class="role-detail">Cut initial load time by 40% on CareerVerse (React/TS/WebSocket/GraphQL on DoraHacks); led a 3-engineer team on Decodream writing Motoko smart contracts &amp; AI APIs.</p>
+              </details>
 
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Aug 2024 — Jun 2026</span><span class="tl-tag">Independent · AI &amp; ML</span></div>
-                <div class="tl-body">
-                  <strong>Independent AI, ML &amp; Data Systems Engineer</strong>
-                  <p>Shipped <code class="num">CiteReady</code> (FastAPI + LiteLLM + $0 Ollama GEO scorer), <code class="num">LolosPCPM</code> (120+ users in &lt;24h at $0 budget w/ PostgreSQL token quotas), <code class="num">Telco Churn MLOps</code> (XGBoost/CoxPH/SHAP/Grafana), <code class="num">EPL Conditional GAN</code> (PyTorch + D3.js), <code class="num">BeeMy</code> ESP32 IoT K-NN (92% acc), 245-player DBSCAN analytics, and the 1,182-pair Hugging Face Agentic Dataset (2,100+ DLs).</p>
-                </div>
-              </div>
+              <details class="role-fold">
+                <summary class="role-summary">
+                  <span class="label role-date">2024 — 2026</span>
+                  <strong class="role-title">Independent AI, ML &amp; Data Systems Engineer</strong>
+                  <span class="num role-badge">2,100+ HF DLs</span>
+                </summary>
+                <p class="role-detail">Shipped CiteReady ($0 Ollama GEO scorer), LolosPCPM (120+ users in &lt;24h), Telco Churn MLOps (XGBoost/SHAP/Grafana), EPL Conditional GAN (PyTorch/D3.js), BeeMy ESP32 K-NN (92%), and the 1,182-pair Hugging Face Agentic Dataset.</p>
+              </details>
 
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Jul — Aug 2024</span><span class="tl-tag">Medan · GovTech Intern</span></div>
-                <div class="tl-body">
-                  <strong>Software &amp; Digital Automation Intern — Kemenkumham RI (North Sumatra)</strong>
-                  <p>Built CodeIgniter4/PHP &amp; Word legal document automation tools cutting manual processing work by 60%, digitized legal archives into searchable databases, built the internship web portal, and trained staff on digital workflows. <a class="inline-verify" href="https://sumaker.kemenkumham.go.id/qrcode/read/s/55/d82129f30e6eac95d9ee7b6d843f575c3db620f1/15253813" target="_blank" rel="noopener">Verify Gov QR ↗</a></p>
-                </div>
-              </div>
+              <details class="role-fold">
+                <summary class="role-summary">
+                  <span class="label role-date">Jul — Aug 2024</span>
+                  <strong class="role-title">Software Automation Intern — Kemenkumham RI</strong>
+                  <span class="num role-badge">−60% Manual Work</span>
+                </summary>
+                <p class="role-detail">Built CodeIgniter4/PHP legal document automation cutting manual work by 60%, digitized archives, and built the internship portal. <a class="inline-verify" href="https://sumaker.kemenkumham.go.id/qrcode/read/s/55/d82129f30e6eac95d9ee7b6d843f575c3db620f1/15253813" target="_blank" rel="noopener">Verify Gov QR ↗</a></p>
+              </details>
 
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Oct 2023 — Jan 2024</span><span class="tl-tag">Malaysia · MBKM Scholar</span></div>
-                <div class="tl-body">
-                  <strong>International Student Mobility &amp; Tech Fellow — INTI International University &amp; Kampus Merdeka</strong>
-                  <p>Selected for cross-border technology &amp; humanitarian placement in Malaysia; facilitated cross-cultural digital literacy workshops with INTI University peers, taught full-time at KBRI Sanggar Bimbingan, and delivered final institutional reporting.</p>
-                </div>
-              </div>
+              <details class="role-fold">
+                <summary class="role-summary">
+                  <span class="label role-date">2023 — 2024</span>
+                  <strong class="role-title">MBKM Mobility Fellow — INTI University &amp; KBRI Malaysia</strong>
+                  <span class="num role-badge">Cross-Border Fellow</span>
+                </summary>
+                <p class="role-detail">Facilitated cross-cultural digital literacy workshops with INTI University peers and taught classroom lessons at KBRI Sanggar Bimbingan Malaysia.</p>
+              </details>
 
-              <div class="tl-item">
-                <div class="tl-meta label"><span>Aug 2021 — Aug 2025</span><span class="tl-tag">GPA 3.78 · Cum Laude</span></div>
-                <div class="tl-body">
-                  <strong>B.Sc. in Computer Science — Universitas Sumatera Utara (USU)</strong>
-                  <p>Graduated <em>Cum Laude</em> (GPA 3.78/4.00). Active in CS Student Association coding workshops &amp; hackathons; Security Committee Lead for Imilkom Sport Competition (500+ participants, 15 volunteers) &amp; Consumption Lead for CS Anniversary (300+ participants, −30% waste).</p>
-                </div>
-              </div>
+              <details class="role-fold">
+                <summary class="role-summary">
+                  <span class="label role-date">2021 — 2025</span>
+                  <strong class="role-title">B.Sc. Computer Science — Universitas Sumatera Utara (USU)</strong>
+                  <span class="num role-badge">3.78 Cum Laude</span>
+                </summary>
+                <p class="role-detail">Graduated Cum Laude (3.78/4.00); led 25+ volunteers across 500+ and 300+ attendee campus technology &amp; sports operations.</p>
+              </details>
             </div>
           </div>
 
-          <!-- TAB 02: 18 VERIFIED CERTIFICATIONS WITH DIRECT CREDENTIAL LINKS -->
+          <!-- TAB 02: 18 VERIFIED CERTIFICATIONS -->
           <div class="dossier-pane" data-dossier-pane="certs">
             <div class="cert-grid">
               <a class="cert-card" href="https://internship.flyrank.ai/verify/FR-D11-587CF-10A70?first_name=Kimsang" target="_blank" rel="noopener">
                 <span class="label cert-issuer">FlyRank AI · Sep 2026</span>
                 <strong>AI Internship — AI Fluency &amp; AI Marketing</strong>
-                <span class="num cert-id">ID: FR-D11-587CF-10A70 · Verify ↗</span>
+                <span class="num cert-id">ID: FR-D11-587CF-10A70 ↗</span>
               </a>
               <a class="cert-card" href="https://verify.skilljar.com/c/hfxf4vqwwny6" target="_blank" rel="noopener">
-                <span class="label cert-issuer">Anthropic Academy (18/18) · May 2026</span>
+                <span class="label cert-issuer">Anthropic Academy (18/18)</span>
                 <strong>Claude Code in Action (CLI, Hooks &amp; CI)</strong>
-                <span class="num cert-id">ID: hfxf4vqwwny6 · Skilljar ↗</span>
+                <span class="num cert-id">hfxf4vqwwny6 ↗</span>
               </a>
               <a class="cert-card" href="https://verify.skilljar.com/c/kv9cdruvd4tx" target="_blank" rel="noopener">
-                <span class="label cert-issuer">Anthropic Academy · May 2026</span>
-                <strong>Introduction to Model Context Protocol (MCP)</strong>
-                <span class="num cert-id">ID: kv9cdruvd4tx · Skilljar ↗</span>
+                <span class="label cert-issuer">Anthropic Academy</span>
+                <strong>Model Context Protocol (MCP) &amp; Subagents</strong>
+                <span class="num cert-id">kv9cdruvd4tx · v5p2x5rdnm3i ↗</span>
               </a>
               <a class="cert-card" href="https://verify.skilljar.com/c/s9jnie5shj2h" target="_blank" rel="noopener">
-                <span class="label cert-issuer">Anthropic Academy · May 2026</span>
+                <span class="label cert-issuer">Anthropic Academy</span>
                 <strong>Building with the Claude API (RAG &amp; Caching)</strong>
-                <span class="num cert-id">ID: s9jnie5shj2h · Skilljar ↗</span>
-              </a>
-              <a class="cert-card" href="https://verify.skilljar.com/c/v5p2x5rdnm3i" target="_blank" rel="noopener">
-                <span class="label cert-issuer">Anthropic Academy · May 2026</span>
-                <strong>Agent Skills &amp; Subagents (+14 More Courses)</strong>
-                <span class="num cert-id">ID: v5p2x5rdnm3i · Skilljar ↗</span>
+                <span class="num cert-id">s9jnie5shj2h ↗</span>
               </a>
               <a class="cert-card" href="https://www.credly.com/badges/790af1fc-467a-4afe-ae5d-93e3fbafb13e/linked_in_profile" target="_blank" rel="noopener">
                 <span class="label cert-issuer">Microsoft · Jun 2026</span>
                 <strong>Microsoft AI Skills Fest 2026 Badge</strong>
-                <span class="num cert-id">Credly Verified Badge ↗</span>
+                <span class="num cert-id">Credly Verified ↗</span>
               </a>
               <a class="cert-card" href="https://cert.efset.org/en/SNNQEs" target="_blank" rel="noopener">
                 <span class="label cert-issuer">EF SET · Apr 2026</span>
@@ -920,140 +865,100 @@
                 <span class="num cert-id">cert.efset.org/en/SNNQEs ↗</span>
               </a>
               <div class="cert-card">
-                <span class="label cert-issuer">Kemnaker RI · Oct 2025</span>
-                <strong>Certified Junior Web Programmer (260 Hours)</strong>
-                <span class="num cert-id">Ministry of Manpower Transcript</span>
-              </div>
-              <div class="cert-card">
-                <span class="label cert-issuer">ICP HUB Indonesia · Mar 2025</span>
-                <strong>Hackathon 11 — Decodream (Team Leader)</strong>
-                <span class="num cert-id">Web3 &amp; AI Architecture</span>
+                <span class="label cert-issuer">Kemnaker RI &amp; ICP HUB · 2025</span>
+                <strong>260h Certified Web Dev + Hackathon 11 Lead</strong>
+                <span class="num cert-id">Gov Transcript + Decodream</span>
               </div>
               <a class="cert-card" href="https://sumaker.kemenkumham.go.id/qrcode/read/s/55/d82129f30e6eac95d9ee7b6d843f575c3db620f1/15253813" target="_blank" rel="noopener">
-                <span class="label cert-issuer">Kemenkumham RI · Aug 2024</span>
-                <strong>Official IT &amp; PR Internship Certificate</strong>
-                <span class="num cert-id">ID: W.2-UM.01.01-26248 · Verify ↗</span>
-              </a>
-              <div class="cert-card">
-                <span class="label cert-issuer">Otoritas Jasa Keuangan · Oct 2023</span>
-                <strong>Karya Riset Ilmiah OJK Institute (KARISMA)</strong>
-                <span class="num cert-id">ID: 05/Karisma/OJKI-IV/2023</span>
-              </div>
-              <div class="cert-card">
-                <span class="label cert-issuer">Kampus Merdeka &amp; AWS/Dicoding</span>
-                <strong>MRPTNI Mobility + AWS AI &amp; 8 Dicoding ML Certs</strong>
-                <span class="num cert-id">USU · Game Dev &amp; UI/UX Certs</span>
-              </div>
-              <a class="cert-card" href="https://www.udemy.com/certificate/UC-042414f6-db26-43c6-b378-60a7ed6641bc/" target="_blank" rel="noopener">
-                <span class="label cert-issuer">Udemy · Nov 2024</span>
-                <strong>Machine Learning A-Z: Python, R &amp; AI Mastery</strong>
-                <span class="num cert-id">UC-042414f6 · Verify ↗</span>
-              </a>
-              <a class="cert-card" href="https://www.udemy.com/certificate/UC-8598bd61-6b43-41e6-b428-886a8751fe87/" target="_blank" rel="noopener">
-                <span class="label cert-issuer">Udemy · Nov 2024</span>
-                <strong>Data Science Mastery &amp; Full-Stack Bootcamps (+3)</strong>
-                <span class="num cert-id">UC-8598bd61 · Verify ↗</span>
+                <span class="label cert-issuer">Kemenkumham, OJK, AWS &amp; Udemy (+8)</span>
+                <strong>Gov IT Cert · OJK KARISMA · AWS AI · ML A-Z</strong>
+                <span class="num cert-id">Verify Gov QR ↗</span>
               </a>
             </div>
           </div>
 
-          <!-- TAB 03: COMPLETE 70+ SKILLS MATRIX (ALIGNED TO AI ENGINEERING) -->
+          <!-- TAB 03: 70+ SKILLS MATRIX -->
           <div class="dossier-pane" data-dossier-pane="skills">
             <div class="skill-groups">
               <div class="skill-box">
-                <span class="label">01 // LLM, AGENTS &amp; MCP INFRA</span>
+                <span class="label">01 // AGENTS &amp; MCP</span>
                 <div class="chip-wrap">
-                  <span>Claude API</span><span>Claude Code Hooks</span><span>Model Context Protocol (MCP)</span><span>Subagent Orchestration</span><span>RAG Pipelines</span><span>Prompt Caching</span><span>LiteLLM</span><span>Ollama (Llama 3.1)</span><span>Groq Inference</span><span>OpenAI / GPT</span><span>GEO Citation Scoring</span>
+                  <span>Claude API</span><span>Claude Hooks</span><span>Stdio MCP</span><span>Subagents</span><span>RAG</span><span>Prompt Caching</span><span>LiteLLM</span><span>Ollama</span><span>Groq</span><span>GEO Scoring</span>
                 </div>
               </div>
               <div class="skill-box">
-                <span class="label">02 // MACHINE LEARNING &amp; DATA SCIENCE</span>
+                <span class="label">02 // ML &amp; DATA SCIENCE</span>
                 <div class="chip-wrap">
-                  <span>Python</span><span>PyTorch</span><span>Conditional GANs</span><span>XGBoost</span><span>CoxPH Survival</span><span>SHAP Explainability</span><span>K-NN (92% Edge)</span><span>K-Means</span><span>DBSCAN</span><span>Scikit-Learn</span><span>SMOTE</span><span>Statistical Bootstrap CIs</span>
+                  <span>Python</span><span>PyTorch</span><span>Conditional GANs</span><span>XGBoost</span><span>CoxPH</span><span>SHAP</span><span>K-NN (92%)</span><span>K-Means / DBSCAN</span><span>Bootstrap CIs</span>
                 </div>
               </div>
               <div class="skill-box">
-                <span class="label">03 // BIG DATA, MLOPS &amp; QA SECURITY</span>
+                <span class="label">03 // DATA, MLOPS &amp; QA</span>
                 <div class="chip-wrap">
-                  <span>DuckDB (~79M Rows)</span><span>Polars</span><span>Pandas</span><span>Docker Compose</span><span>MLflow</span><span>Prometheus</span><span>Grafana</span><span>Playwright Synthesis</span><span>DOM XSS Fuzzing</span><span>SARIF 2.1.0</span><span>GitHub Actions CI</span><span>Git Worktrees</span><span>Pytest</span>
+                  <span>DuckDB (~79M)</span><span>Polars</span><span>Docker</span><span>MLflow</span><span>Prometheus / Grafana</span><span>Playwright</span><span>DOM XSS Canary</span><span>SARIF 2.1.0</span><span>Git Worktrees</span>
                 </div>
               </div>
               <div class="skill-box">
-                <span class="label">04 // BACKEND, APIS, IOT &amp; WEB3</span>
+                <span class="label">04 // BACKEND &amp; FULL-STACK</span>
                 <div class="chip-wrap">
-                  <span>FastAPI</span><span>TypeScript</span><span>Node.js (0-Dep CLIs)</span><span>PostgreSQL</span><span>Supabase</span><span>Prisma</span><span>GraphQL</span><span>WebSocket</span><span>OpenAPI 3.1</span><span>MySQL</span><span>PHP / CodeIgniter4</span><span>ESP32 IoT + Firebase</span><span>Motoko / ICP DApps</span><span>Lua</span>
-                </div>
-              </div>
-              <div class="skill-box">
-                <span class="label">05 // FRONTEND, VISUALIZATION &amp; MEDIA</span>
-                <div class="chip-wrap">
-                  <span>Next.js 15</span><span>React</span><span>Tailwind CSS</span><span>D3.js</span><span>Recharts</span><span>Streamlit</span><span>FFmpeg Signal Analysis</span><span>CIELAB Perceptual ΔE</span><span>Remotion TSX</span><span>HTML5 / CSS3</span>
-                </div>
-              </div>
-              <div class="skill-box">
-                <span class="label">06 // LEADERSHIP, LANGUAGES &amp; OPS</span>
-                <div class="chip-wrap">
-                  <span>English (C1 Advanced)</span><span>Indonesian (Native)</span><span>System Architecture</span><span>SDLC</span><span>Team Leadership</span><span>Cross-Cultural Collaboration</span><span>Technical Documentation</span><span>Risk &amp; Project Management</span>
+                  <span>FastAPI</span><span>TypeScript</span><span>0-Dep Node CLIs</span><span>PostgreSQL / Supabase</span><span>Prisma</span><span>Next.js 15</span><span>D3.js</span><span>ESP32 IoT</span><span>English C1</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- TAB 04: ARTICLES, SCIENTIFIC RESEARCH & MACHINE-READABLE DOCS -->
+          <!-- TAB 04: RESEARCH & DOCS -->
           <div class="dossier-pane" data-dossier-pane="docs">
             <div class="doc-grid">
               <a class="doc-card" href="https://www.linkedin.com/feed/update/urn:li:activity:7502761782755786752/" target="_blank" rel="noopener">
-                <span class="label">LINKEDIN ENGINEERING ARTICLE</span>
-                <strong>Building an AI Web App in &lt;24 Hours: Getting 120+ Users with Zero Budget ↗</strong>
-                <p>Case study on shipping a free-tier Next.js + Supabase AI platform with DB token quotas under rapid traffic.</p>
+                <span class="label">ENGINEERING CASE STUDY</span>
+                <strong>AI Web App in &lt;24h: 120+ Users at $0 Budget ↗</strong>
               </a>
               <a class="doc-card" href="https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/recent-activity/articles/" target="_blank" rel="noopener">
-                <span class="label">LLM EVALUATION ESSAY</span>
-                <strong>People Guessed I Used Claude Opus 5.5. I Used a Free Model Instead ↗</strong>
-                <p>Practical routing, prompt structure, and cost-performance tradeoffs across frontier and zero-cost models.</p>
+                <span class="label">MODEL ROUTING ESSAY</span>
+                <strong>Opus-Level Output with Zero-Cost Model Routing ↗</strong>
               </a>
               <a class="doc-card" href="https://iao.usu.ac.id/id/berita/mahasiswa-usu-berpartisipasi-dalam-program-kemanusiaan-di-malaysia" target="_blank" rel="noopener">
-                <span class="label">UNIVERSITY PRESS &amp; OJK RESEARCH</span>
-                <strong>USU International Affairs Feature (Malaysia) &amp; OJK KARISMA Scientific Research ↗</strong>
-                <p>Official university coverage of cross-border digital literacy work + OJK Institute research credential (<code class="num">05/Karisma/OJKI-IV/2023</code>).</p>
+                <span class="label">PRESS &amp; OJK RESEARCH</span>
+                <strong>USU Malaysia Feature &amp; OJK KARISMA Paper ↗</strong>
               </a>
               <a class="doc-card" href="llms.txt" target="_blank" rel="noopener">
-                <span class="label">AGENT-READABLE SPECIFICATION</span>
-                <strong>llms.txt &amp; JSON Resume Schema (resume.json) ↗</strong>
-                <p>Complete structured telemetry, verified credentials, and repository index formatted for AI agents &amp; ATS parsers.</p>
+                <span class="label">MACHINE-READABLE</span>
+                <strong>llms.txt &amp; resume.json Schema ↗</strong>
               </a>
             </div>
           </div>
         </div>
       </div>
     </section>
+
     <!-- ==================== CONNECTED 3-PORTFOLIO ECOSYSTEM SWITCHER ==================== -->
     <section class="chapter ecosystem-bridge" data-bg="dark">
       <div class="eco-head">
         <div>
-          <div class="label" style="opacity:0.6;margin-bottom:8px;">CONNECTED PORTFOLIO ECOSYSTEM // 3 SPECIALIST WORLDS</div>
-          <h2 class="h2">Explore My Other <span class="serif">Disciplines.</span></h2>
+          <div class="label" style="opacity:0.6;margin-bottom:6px;">3 SPECIALIST WORLDS</div>
+          <h2 class="h2">Other <span class="serif">Disciplines.</span></h2>
         </div>
-        <button type="button" class="btn-hairline" data-triad-jump="hub">← Back to 3 Dots Hub</button>
+        <button type="button" class="btn-hairline btn-compact" data-triad-jump="hub">← 3 Dots Hub</button>
       </div>
 
       <div class="eco-cards">
         <div class="eco-card is-here">
-          <span class="label">01 · CURRENTLY VIEWING</span>
+          <span class="label">01 · VIEWING</span>
           <strong>AI Engineer</strong>
-          <p>0.06 ms MCP firewalls, git-worktree A/B evals, and ~79M-row DuckDB search ranking ML.</p>
+          <p class="label" style="opacity:0.65;">0.06 ms MCP · A/B Evals · 79M ML</p>
         </div>
 
         <button type="button" class="eco-card" data-triad-jump="devrel">
-          <span class="label">02 · SWITCH PORTFOLIO ↗</span>
+          <span class="label">02 · SWITCH ↗</span>
           <strong>AI Developer Advocate</strong>
-          <p>~860K+ organic tutorial views, 265.4K Claude Code guide, 5 OSS packages &amp; bilingual DevRel.</p>
+          <p class="label" style="opacity:0.65;">~860K+ Views · 265K Guide · 5 OSS</p>
         </button>
 
         <button type="button" class="eco-card" data-triad-jump="creative-tech">
-          <span class="label">03 · SWITCH PORTFOLIO ↗</span>
+          <span class="label">03 · SWITCH ↗</span>
           <strong>AI Creative Technologies</strong>
-          <p>60fps programmatic code cinema, 10-platform Content OS pipeline, and 1,000+ DAU 3D worlds.</p>
+          <p class="label" style="opacity:0.65;">60fps Code Film · 10-Ch OS · 3D</p>
         </button>
       </div>
     </section>
@@ -1062,24 +967,24 @@
   <!-- ==================== 04 // MONUMENTAL MAGNETIC FOOTER ==================== -->
   <footer id="contact" class="footer" data-bg="dark">
     <div>
-      <div class="label" style="margin-bottom:18px;"><span style="opacity:0.45;">04</span> — Direct Contact</div>
-      <h2 class="display" style="max-width:14ch;">
+      <div class="label" style="margin-bottom:14px;"><span style="opacity:0.45;">04</span> — Direct Contact</div>
+      <h2 class="display" style="max-width:13ch;">
         Let’s ship systems that <span class="serif" style="color:var(--accent);">hold.</span>
       </h2>
 
-      <div style="margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;">
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;">
         <a class="btn-solid" href="mailto:kimsilalahi@gmail.com" data-magnetic>
           <span class="btn-dot"></span>
           <span>kimsilalahi@gmail.com</span>
         </a>
-        <a class="btn-hairline" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener" data-magnetic>
-          <span>3-Page Portfolio PDF ↗</span>
+        <a class="btn-hairline" href="docs/Kimsang_Silalahi_Portfolio_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">
+          <span>Blueprint PDF ↗</span>
         </a>
-        <a class="btn-hairline" href="docs/Kimsang_Silalahi_Deck_Applied_AI_Engineer.pdf" target="_blank" rel="noopener" data-magnetic>
-          <span>8-Slide 16:9 Deck ↗</span>
+        <a class="btn-hairline" href="docs/Kimsang_Silalahi_Deck_Applied_AI_Engineer.pdf" target="_blank" rel="noopener">
+          <span>16:9 Deck ↗</span>
         </a>
         <a class="btn-hairline" href="docs/Kimsang_Silalahi_CV.pdf" target="_blank" rel="noopener">
-          <span>CV PDF ↗</span>
+          <span>CV ↗</span>
         </a>
       </div>
     </div>
@@ -1088,24 +993,24 @@
       <div class="social-4">
         <a href="https://github.com/kim40404" target="_blank" rel="noopener">
           <span style="display:flex;justify-content:space-between;font-weight:600;">GitHub <span>↗</span></span>
-          <span class="label" style="opacity:0.5;">github.com/kim40404</span>
+          <span class="label" style="opacity:0.5;">5 OSS Packages</span>
         </a>
         <a href="https://kimsang-agent-suite.vercel.app" target="_blank" rel="noopener">
-          <span style="display:flex;justify-content:space-between;font-weight:600;">5-Tool Workbench <span>↗</span></span>
-          <span class="label" style="opacity:0.5;">Live Agent Simulators</span>
+          <span style="display:flex;justify-content:space-between;font-weight:600;">Workbench <span>↗</span></span>
+          <span class="label" style="opacity:0.5;">Live Simulators</span>
         </a>
         <a href="https://huggingface.co/Kimsang766" target="_blank" rel="noopener">
           <span style="display:flex;justify-content:space-between;font-weight:600;">Hugging Face <span>↗</span></span>
-          <span class="label" style="opacity:0.5;">2,100+ Dataset Downloads</span>
+          <span class="label" style="opacity:0.5;">2,100+ Downloads</span>
         </a>
         <a href="https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" target="_blank" rel="noopener">
           <span style="display:flex;justify-content:space-between;font-weight:600;">LinkedIn <span>↗</span></span>
-          <span class="label" style="opacity:0.5;">7,077 Followers · 500+ Conn.</span>
+          <span class="label" style="opacity:0.5;">7,077 Followers</span>
         </a>
       </div>
 
-      <div class="label" style="padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;opacity:0.65;">
-        <span style="display:inline-flex;align-items:center;gap:8px;"><img src="icon-192.png" alt="" style="width:18px;height:18px;border-radius:4px;" /> © 2026 Kimsang Silalahi · Applied AI Engineer</span>
+      <div class="label" style="padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;opacity:0.65;">
+        <span style="display:inline-flex;align-items:center;gap:8px;"><img src="icon-192.png" alt="" style="width:18px;height:18px;border-radius:4px;" /> © 2026 Kimsang Silalahi · AI Engineer</span>
         <span>Medan <span id="medan-clock" class="num">--:--:-- WIB</span></span>
         <span><a href="llms.txt" target="_blank">llms.txt</a> · <a href="resume.json" target="_blank">resume.json</a></span>
       </div>
@@ -1117,6 +1022,6 @@
   <script src="vendor/lenis.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>

@@ -435,32 +435,38 @@
   // 6. Interactive Content OS 5-Stage Pipeline Explorer
   const COS_STAGES = [
     {
+      short: "01 · Hook & Beat-Sheet (−80% Draft Time)",
       title: "STAGE 01 // TREND RESEARCH & BILINGUAL HOOK SCRIPTING",
       desc: "Turns raw engineering changelogs or brand briefs into high-retention 3-second visual hooks, beat-sheet storyboards, and channel-native EN/ID copy (cutting drafting time by 80%+).",
       meta: "INPUT: Markdown Brief / Repo Diff → OUTPUT: Timed Beat-Sheet JSON + 10 Channel Captions"
     },
     {
+      short: "02 · 60.0 FPS Remotion TSX (91/100 SSIM)",
       title: "STAGE 02 // PROGRAMMATIC 60FPS REMOTION TSX COMPILATION",
       desc: "Compiles scenes from reusable kinetic typography, spring-physics UI mockups, and CIELAB perceptual color tokens—rendering deterministic 1080p 60.0 fps masters across 9:16, 4:5, and 16:9.",
       meta: "ENGINE: React + Remotion + FFmpeg · Perceptual Convergence 91/100 SSIM"
     },
     {
+      short: "03 · ElevenLabs Word-Sync + 48kHz Foley",
       title: "STAGE 03 // ELEVENLABS WORD-TIMESTAMP VOICE & 48KHZ FOLEY",
       desc: "Aligns custom ElevenLabs voice synthesis at millisecond word boundaries while mixing beat-synced 48kHz mechanical shutter, whoosh, and bass foley cues straight from TypeScript.",
       meta: "AUDIO: ElevenLabs Word-Timestamps + Frame-Exact WAV Foley + Ducking BGM"
     },
     {
+      short: "04 · Telegram 1-Tap Human Approval Gate",
       title: "STAGE 04 // TELEGRAM MAKER-CHECKER HUMAN APPROVAL GATE",
       desc: "Never blind-posts AI output: delivers rendered video previews, thumbnails, and platform copy to a private Telegram review bot with 1-tap Approve, Edit Caption, or Re-Render controls.",
       meta: "SAFETY: Human-in-the-Loop Maker-Checker Gate · Zero Unreviewed Posts"
     },
     {
+      short: "05 · 10-Platform Native Fan-Out (~860K+ Views)",
       title: "STAGE 05 // AUTOMATED 10-PLATFORM MULTI-FORMAT FAN-OUT",
       desc: "Dispatches approved masters natively across TikTok (@fable6_ ~860K+ views), Instagram Reels, YouTube Shorts, LinkedIn, X, Threads, DEV.to, Carousels, and partner channels.",
       meta: "IMPACT: ~860K+ Organic Views · 459K Top Breakout Film · 49K+ Likes"
     }
   ];
 
+  const cosShort = document.getElementById("cos-stage-short");
   const cosTitle = document.getElementById("cos-stage-title");
   const cosDesc = document.getElementById("cos-stage-desc");
   const cosMeta = document.getElementById("cos-stage-meta");
@@ -472,13 +478,30 @@
       if (!st) return;
       document.querySelectorAll(".cos-step").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
+      if (cosShort) cosShort.textContent = st.short;
       if (cosTitle) cosTitle.textContent = st.title;
       if (cosDesc) cosDesc.textContent = st.desc;
       if (cosMeta) cosMeta.textContent = st.meta;
     });
   });
 
-  // 7. Interactive 4-Tab Creative Studio Dossier Switcher
+  // 7. Collapsible Studio Dossier Vault + 4-Tab Switcher
+  const ctVaultBtn = document.getElementById("toggle-ct-vault");
+  const ctVault = document.getElementById("ct-vault");
+  const ctVaultLabel = document.getElementById("ct-vault-label");
+  if (ctVaultBtn && ctVault) {
+    ctVaultBtn.addEventListener("click", () => {
+      const collapsed = ctVault.classList.toggle("is-collapsed");
+      const open = !collapsed;
+      ctVaultBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (ctVaultLabel) {
+        ctVaultLabel.textContent = open
+          ? "− Close Studio Dossier"
+          : "+ Open Studio Dossier (History · Specs · 18 Certs · 70+ Tools)";
+      }
+      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 100);
+    });
+  }
   document.querySelectorAll("[data-ct-tab]").forEach((tab) => {
     tab.addEventListener("click", () => {
       const key = tab.getAttribute("data-ct-tab");
@@ -486,6 +509,16 @@
       document.querySelectorAll("[data-ct-pane]").forEach((p) => {
         p.classList.toggle("is-active", p.getAttribute("data-ct-pane") === key);
       });
+      if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
+    });
+  });
+
+  document.querySelectorAll("details.plate-fold").forEach((det) => {
+    const sum = det.querySelector("summary");
+    if (!sum) return;
+    const orig = sum.textContent;
+    det.addEventListener("toggle", () => {
+      sum.textContent = det.open ? "Close −" : orig;
       if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 80);
     });
   });
