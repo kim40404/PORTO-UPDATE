@@ -956,10 +956,12 @@ a:focus-visible {
 .triad-floating-dock {
   position: fixed;
   bottom: clamp(14px, 2.4vh, 24px);
-  left: 50%;
-  transform: translate3d(-50%, 0, 0);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
   z-index: 7500;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
@@ -970,7 +972,6 @@ a:focus-visible {
     0 22px 54px rgba(0, 0, 0, 0.82),
     0 0 0 1px rgba(255, 255, 255, 0.06) inset;
   max-width: calc(100vw - 20px);
-  will-change: transform, opacity;
 }
 
 .dock-home-btn {

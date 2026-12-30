@@ -1466,7 +1466,7 @@
         gsap.fromTo(stageControls, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.38, ease: "power2.out" });
       }
       if (floatingDock) {
-        gsap.to(floatingDock, { opacity: 1, y: 0, duration: 0.58, delay: 0.14, ease: "back.out(1.4)" });
+        gsap.to(floatingDock, { opacity: 1, y: 0, duration: 0.58, delay: 0.14, ease: "back.out(1.4)", clearProps: "transform" });
       }
       triggerConvergenceFlash(launchX, launchY);
       triggerShockwaveVeil(launchX, launchY, Math.max(22, maxRadius / 25), 0.85);
