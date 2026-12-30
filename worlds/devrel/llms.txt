@@ -6,10 +6,22 @@
 - DevRel Portfolio: https://kimsang-devrel.vercel.app
 - 5-Package DX Workbench: https://kimsang-agent-suite.vercel.app
 - TikTok Educator Channel (~860K+ Views · 30+ 60fps Films): https://www.tiktok.com/@fable6_
+- YouTube: https://www.youtube.com/@Kimsang_Silalahi
 - LinkedIn (7,077+ Followers · Technical Articles): https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/
 - DEV.to: https://dev.to/kimsang766
+- Medium: https://medium.com/@kimsilalahi
+- Hashnode: https://hashnode.com/@kim766
 - GitHub: https://github.com/kim40404
+- npm Registry: https://www.npmjs.com/~kimsang766
+- PyPI Registry: https://pypi.org/user/kim766/
 - Hugging Face (2,100+ Dataset Downloads): https://huggingface.co/Kimsang766
+- Google Scholar: https://scholar.google.com/citations?user=LfX4-5QAAAAJ
+- Kaggle: https://www.kaggle.com/kimsangsilalahi
+- Peerlist: https://peerlist.io/kimsilalahi
+- Product Hunt: https://www.producthunt.com/@kim40404
+- Contra: https://contra.com/kimsang_silalahi_akl5uz44
+- Behance: https://www.behance.net/122_kimsilalah
+- Credly: https://www.credly.com/users/kimsang-silalahi
 
 ## Developer Advocacy, Teaching & Engineering Track Record
 1. AI Developer Educator & Open-Source MCP Author (@fable6_ & GitHub, Sep 2026 – Present): Built a 60fps code-rendered video studio (30+ finished -14 LUFS technical films, ~860K+ views, 265.4K Claude Code guide, 459K top AI explainer, 23.8K+ BangunWeb partner API walkthrough) and published 5 zero-dep npm/MCP tools with 4-persona <30s onboarding (agentwall, prove-it, api-anything, qa-anything, remake-anything).

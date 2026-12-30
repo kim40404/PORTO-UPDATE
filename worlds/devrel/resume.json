@@ -9,11 +9,23 @@
     "summary": "AI Developer Advocate and B.Sc. Computer Science Cum Laude (3.78) engineer who ships zero-dependency npm/MCP tools and teaches complex agentic workflows to ~860,000+ viewers (265.4K Claude Code walkthrough) and 7,077+ LinkedIn followers. Former full-time classroom teacher at KBRI Malaysia & INTI University fellow.",
     "location": { "city": "Medan", "region": "North Sumatra", "countryCode": "ID" },
     "profiles": [
+      { "network": "YouTube", "username": "@Kimsang_Silalahi", "url": "https://www.youtube.com/@Kimsang_Silalahi" },
       { "network": "TikTok", "username": "@fable6_ (~860K+ views)", "url": "https://www.tiktok.com/@fable6_" },
-      { "network": "LinkedIn", "username": "kimsang-silalahi-3a8b13308 (7,077+ followers)", "url": "https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" },
       { "network": "GitHub", "username": "kim40404", "url": "https://github.com/kim40404" },
+      { "network": "npm", "username": "kimsang766", "url": "https://www.npmjs.com/~kimsang766" },
+      { "network": "PyPI", "username": "kim766", "url": "https://pypi.org/user/kim766/" },
       { "network": "DEV.to", "username": "kimsang766", "url": "https://dev.to/kimsang766" },
-      { "network": "Hugging Face", "username": "Kimsang766 (2,100+ DLs)", "url": "https://huggingface.co/Kimsang766" }
+      { "network": "Medium", "username": "kimsilalahi", "url": "https://medium.com/@kimsilalahi" },
+      { "network": "Hashnode", "username": "kim766", "url": "https://hashnode.com/@kim766" },
+      { "network": "Hugging Face", "username": "Kimsang766 (2,100+ DLs)", "url": "https://huggingface.co/Kimsang766" },
+      { "network": "Google Scholar", "username": "Kimsang Silalahi", "url": "https://scholar.google.com/citations?user=LfX4-5QAAAAJ" },
+      { "network": "Kaggle", "username": "kimsangsilalahi", "url": "https://www.kaggle.com/kimsangsilalahi" },
+      { "network": "Peerlist", "username": "kimsilalahi", "url": "https://peerlist.io/kimsilalahi" },
+      { "network": "Product Hunt", "username": "kim40404", "url": "https://www.producthunt.com/@kim40404" },
+      { "network": "Contra", "username": "kimsang_silalahi_akl5uz44", "url": "https://contra.com/kimsang_silalahi_akl5uz44" },
+      { "network": "Behance", "username": "122_kimsilalah", "url": "https://www.behance.net/122_kimsilalah" },
+      { "network": "Credly", "username": "kimsang-silalahi", "url": "https://www.credly.com/users/kimsang-silalahi" },
+      { "network": "LinkedIn", "username": "kimsang-silalahi-3a8b13308 (7,077+ followers)", "url": "https://www.linkedin.com/in/kimsang-silalahi-3a8b13308/" }
     ]
   },
   "work": [
